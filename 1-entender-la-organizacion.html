@@ -1,10 +1,10 @@
-<!DOCTYPE html>
+﻿<!DOCTYPE html>
 <html lang="es">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>1. Entendiendo la organización · Diagnóstico EIA · Syntra Consulting</title>
-  <meta name="description" content="Fase 1: Diagnóstico operativo de Emprendimientos Inmobiliarios Arenales S.A. (EIA). Madurez CMM, matriz MoSCoW y puntos críticos de riesgo.">
+  <title>1. Entendiendo la organización · Storytelling Completo · Syntra Consulting</title>
+  <meta name="description" content="Fase 1: Diagnóstico operativo integral de Emprendimientos Inmobiliarios Arenales S.A. (EIA). Procesos, madurez CMM, punto de fricción en traspaso y matriz MoSCoW.">
   
   <!-- Font Awesome Icons -->
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
@@ -14,7 +14,11 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,300;1,400;1,500;1,600;1,700&display=swap" rel="stylesheet">
 
+  <!-- Chart.js para visualización de CMM -->
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
   <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="eia-styles.css">
   <link rel="icon" type="image/svg+xml" href="assets/logo-symbol.svg">
 
   <!-- EIA Session Fast Auth Guard (Anti-Flicker) -->
@@ -38,6 +42,7 @@
   </script>
 </head>
 <body>
+  <div class="reading-progress-bar" id="readingProgressBar" aria-hidden="true"></div>
 
   <!-- Site Header -->
   <header class="site-header" role="banner">
@@ -63,7 +68,7 @@
             <div class="nav-dropdown-menu">
               <a href="eia.html" class="nav-dropdown-item">
                 <i class="fa-solid fa-folder-tree" style="color:var(--primary-blue);"></i>
-                <span>Índice General EIA</span>
+                <span>Resumen</span>
                 <span class="nav-dropdown-badge">Hub</span>
               </a>
               <a href="1-entender-la-organizacion.html" class="nav-dropdown-item active">
@@ -132,6 +137,18 @@
             Por favor, inicie sesión con la contraseña autorizada para desbloquear el trabajo completo.
           </p>
 
+          <!-- Asistencia APB para Evaluadores / Cátedra -->
+          <div class="apb-auth-helper">
+            <div class="apb-auth-helper-text">
+              <i class="fa-solid fa-key" style="color:var(--accent-terracotta);"></i>
+              <span>Credencial provista para evaluación: <code>Sog5ztjxyoYL@</code></span>
+            </div>
+            <button type="button" class="apb-auth-autofill-btn">
+              <i class="fa-solid fa-unlock"></i>
+              <span>Autocompletar y Entrar</span>
+            </button>
+          </div>
+
           <form class="eia-auth-form" id="eiaAuthForm" novalidate>
             <div class="eia-auth-field-group">
               <label for="eiaPasswordInput" class="eia-auth-label">Contraseña de acceso</label>
@@ -180,16 +197,16 @@
     <!-- EIA Protected Content Wrapper -->
     <div class="eia-protected-content">
 
-    <!-- Phase Hero Banner (Clean, Typographic, No Clutter) -->
+    <!-- Phase Hero Banner -->
     <section class="hero-section">
       <div class="ambient-glow"></div>
       <div class="container hero-with-illustration" style="position:relative; z-index:2;">
         
         <div>
-          <div style="display:inline-flex; align-items:center; gap:14px; background:#FFFFFF; padding:8px 18px; border-radius:14px; border:1px solid var(--border-card); margin-bottom:14px; box-shadow:0 4px 14px rgba(15,23,42,0.06);">
-            <img src="assets/madero-calidad.png" alt="Logo Madero Este · EIA" style="height:44px; width:auto; object-fit:contain; display:block;">
-            <div style="border-left:1px solid var(--border-subtle); padding-left:12px;">
-              <span style="font-size:0.6875rem; font-weight:700; text-transform:uppercase; letter-spacing:0.06em; color:var(--primary-blue); display:block;">Caso de Consultoría</span>
+          <div style="display:inline-flex; align-items:center; gap:14px; background:#FFFFFF; padding:8px 18px; border-radius:14px; border:1px solid var(--border-card); margin-top:24px; margin-bottom:16px; box-shadow:0 4px 14px rgba(15,23,42,0.06);">
+            <img src="assets/madero-calidad.png" alt="Logo Madero Este · EIA" style="height:36px; width:auto; object-fit:contain; display:block;">
+            <div style="border-left:1px solid var(--border-subtle); padding-left:12px; display:inline-flex; align-items:center; gap:8px; white-space:nowrap;">
+              <span style="font-size:0.6875rem; font-weight:700; text-transform:uppercase; letter-spacing:0.06em; color:var(--primary-blue);">Caso de Estudio ·</span>
               <strong style="font-size:0.875rem; color:var(--text-main); font-weight:700;">Madero Este · EIA</strong>
             </div>
           </div>
@@ -198,7 +215,7 @@
             Entendiendo la organización
           </h1>
           <p class="hero-lead" style="max-width:620px; margin-top:14px;">
-            Diagnóstico operativo sobre <strong>Emprendimientos Inmobiliarios Arenales S.A.</strong> (Madero Este): relevamiento de circuitos, nivel de madurez CMM, matriz MoSCoW y puntos críticos de control.
+            Diagnóstico operativo integral sobre <strong>Emprendimientos Inmobiliarios Arenales S.A.</strong>: relevamiento de procesos de negocio, dispersión documental, evaluación de madurez CMM, fricción de traspaso y priorización MoSCoW.
           </p>
         </div>
 
@@ -206,6 +223,82 @@
           <img src="assets/undraw_analytics.svg" alt="Ilustración Diagnóstico Operativo EIA" class="undraw-img">
         </div>
 
+      </div>
+    </section>
+
+    <!-- EIA Story Journey Tracker / Indicador de Recorrido -->
+    <section class="eia-journey-section">
+      <div class="container eia-journey-container">
+        <div class="eia-journey-topbar">
+          <div class="eia-journey-meta">
+            <span class="eia-journey-label"><i class="fa-solid fa-route"></i> Recorrido Metodológico EIA</span>
+            <span class="eia-journey-badge">Fase 01 de 05 · Diagnóstico Operativo & CMM</span>
+          </div>
+          <div class="eia-journey-progress-box">
+            <div class="eia-journey-progress-track">
+              <div class="eia-journey-progress-fill" style="width: 20%;"></div>
+            </div>
+            <span class="eia-journey-pct">20%</span>
+          </div>
+        </div>
+
+        <nav class="eia-journey-nav" aria-label="Recorrido de fases EIA">
+          <div class="eia-journey-step">
+            <a href="eia.html" class="eia-journey-link is-completed" title="Volver al Resumen EIA">
+              <span class="eia-journey-step-circle"><i class="fa-solid fa-check" style="font-size:0.65rem;"></i></span>
+              <div class="eia-journey-step-info">
+                <span class="eia-journey-step-phase">Inicio</span>
+                <span class="eia-journey-step-name">Resumen</span>
+              </div>
+            </a>
+          </div>
+          <div class="eia-journey-step">
+            <a href="1-entender-la-organizacion.html" class="eia-journey-link is-active" title="Estás en la Fase 01">
+              <span class="eia-journey-step-circle">01</span>
+              <div class="eia-journey-step-info">
+                <span class="eia-journey-step-phase">Fase 01</span>
+                <span class="eia-journey-step-name">Entender</span>
+              </div>
+              <span class="eia-journey-active-dot"></span>
+            </a>
+          </div>
+          <div class="eia-journey-step">
+            <a href="2-definir-el-cambio.html" class="eia-journey-link" title="Ir a Fase 02: Definiendo el cambio">
+              <span class="eia-journey-step-circle">02</span>
+              <div class="eia-journey-step-info">
+                <span class="eia-journey-step-phase">Fase 02</span>
+                <span class="eia-journey-step-name">Definir</span>
+              </div>
+            </a>
+          </div>
+          <div class="eia-journey-step">
+            <a href="3-evaluar-opciones.html" class="eia-journey-link" title="Ir a Fase 03: Evaluando opciones">
+              <span class="eia-journey-step-circle">03</span>
+              <div class="eia-journey-step-info">
+                <span class="eia-journey-step-phase">Fase 03</span>
+                <span class="eia-journey-step-name">Evaluar</span>
+              </div>
+            </a>
+          </div>
+          <div class="eia-journey-step">
+            <a href="4-explorar-innovacion.html" class="eia-journey-link" title="Ir a Fase 04: Explorando innovación">
+              <span class="eia-journey-step-circle">04</span>
+              <div class="eia-journey-step-info">
+                <span class="eia-journey-step-phase">Fase 04</span>
+                <span class="eia-journey-step-name">Innovar</span>
+              </div>
+            </a>
+          </div>
+          <div class="eia-journey-step">
+            <a href="5-cierre.html" class="eia-journey-link" title="Ir a Fase 05: Síntesis, Cierre y Hoja de Ruta">
+              <span class="eia-journey-step-circle">05</span>
+              <div class="eia-journey-step-info">
+                <span class="eia-journey-step-phase">Fase 05</span>
+                <span class="eia-journey-step-name">Cierre</span>
+              </div>
+            </a>
+          </div>
+        </nav>
       </div>
     </section>
 
@@ -218,7 +311,7 @@
           <!-- Main Column -->
           <div class="spec-main">
             
-            <!-- Barra de Metodología con Popover Interactivo (Explicación Sencilla) -->
+            <!-- Barra de Metodología con Popover Interactivo (Preservado 100%) -->
             <div class="methodology-bar-wrapper">
               <div class="methodology-pill-bar">
                 <div class="methodology-pill-info">
@@ -305,7 +398,7 @@
                       </li>
                       <li>
                         <i class="fa-solid fa-check"></i>
-                        <span><strong>Solución a medida:</strong> Garantiza que cualquier sistema futuro resuelva problemas reales de la gente.</span>
+                        <span><strong>Solución a medida:</strong> Garantiza que cualquier sistema futuro resuelva oportunidades de mejora reales de la gente.</span>
                       </li>
                     </ul>
                   </div>
@@ -318,53 +411,484 @@
               </aside>
             </div>
 
-            <!-- Card 1: Diagnóstico de Madurez & Mapeo de Circuitos -->
+            <!-- Claves Ejecutivas de la Fase 01 -->
+            <div class="apb-tldr-card reveal-on-scroll" style="margin-bottom:28px; background:linear-gradient(135deg, #FFFFFF 0%, #F8FAFC 100%); border-left:5px solid var(--accent-terracotta);">
+              <div class="apb-tldr-header">
+                <span class="apb-tldr-title" style="font-size:1.05rem;">
+                  <i class="fa-solid fa-bolt" style="color:var(--accent-terracotta);"></i>
+                  <span>Las 3 Claves de esta Fase</span>
+                </span>
+              </div>
+              <div class="apb-tldr-grid">
+                <div class="apb-tldr-item" style="background:#FFFFFF; padding:14px; border-radius:var(--radius-sm); border:1px solid var(--border-card);">
+                  <div class="apb-tldr-icon" style="background:#FEE2E2; color:#DC2626;"><i class="fa-solid fa-triangle-exclamation"></i></div>
+                  <div>
+                    <strong style="color:var(--text-main); font-size:0.85rem; margin-bottom:4px;">1. El Problema Real</strong>
+                    <p style="font-size:0.78125rem; color:var(--text-body); margin:0; line-height:1.45;">
+                      La empresa administra 40 contratos millonarios en Puerto Madero pero <strong>opera a ciegas</strong>: los contratos viven dispersos en 5 silos (WhatsApp, correos, planillas personales y carpetas de papel). No hay una única versión de la verdad.
+                    </p>
+                  </div>
+                </div>
+
+                <div class="apb-tldr-item" style="background:#FFFFFF; padding:14px; border-radius:var(--radius-sm); border:1px solid var(--border-card);">
+                  <div class="apb-tldr-icon" style="background:#FEF3C7; color:#D97706;"><i class="fa-solid fa-hourglass-half"></i></div>
+                  <div>
+                    <strong style="color:var(--text-main); font-size:0.85rem; margin-bottom:4px;">2. El Cuello de Botella</strong>
+                    <p style="font-size:0.78125rem; color:var(--text-body); margin:0; line-height:1.45;">
+                      <strong>El traspaso informal entre Comercial y Administración</strong>: no hay lista de datos obligatorios. Administración recibe contratos tarde o incompletos y debe adivinar cómo liquidar alquileres, ABL y sellos, generando demoras y reclamos.
+                    </p>
+                  </div>
+                </div>
+
+                <div class="apb-tldr-item" style="background:#FFFFFF; padding:14px; border-radius:var(--radius-sm); border:1px solid var(--border-card);">
+                  <div class="apb-tldr-icon" style="background:#DCFCE7; color:#16A34A;"><i class="fa-solid fa-shield-halved"></i></div>
+                  <div>
+                    <strong style="color:var(--text-main); font-size:0.85rem; margin-bottom:4px;">3. La Decisión de Madurez</strong>
+                    <p style="font-size:0.78125rem; color:var(--text-body); margin:0; line-height:1.45;">
+                      Con madurez artesanal (CMM 1–2), la regla de oro es <strong>proteger Tango ERP (no se reemplaza)</strong>. Lo que se necesita con urgencia (Must Have) es un repositorio digital seguro y alertas de vencimiento automáticas a 90, 60 y 30 días.
+                    </p>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- STORYTELLING 01: EL CLIENTE Y LA SITUACIÓN DE PARTIDA -->
             <article class="visual-slide-card">
-              <h2 class="visual-slide-title">Madurez Operativa CMM y Circuitos de Negocio</h2>
+              <span class="story-narrative-kicker"><i class="fa-solid fa-building"></i> Contexto Integral del Cliente</span>
+              <h2 class="visual-slide-title">Una organización que funciona bien, sin saber por qué</h2>
+              <div class="editorial-rhetorical-q">
+                <i class="fa-regular fa-circle-question"></i>
+                <span>¿Cómo puede una empresa ser rentable y prestigiosa durante 28 años operando sin procesos formales?</span>
+              </div>
               <p class="visual-lead-text">
-                EIA opera con procesos repetibles pero altamente artesanales, centrados en el oficio de personas clave y planillas individuales:
+                <strong>Emprendimientos Inmobiliarios Arenales S.A. (EIA)</strong> administra activos inmobiliarios corporativos en Puerto Madero desde 1998. La firma goza de una sólida reputación comercial y vínculos directos con locatarios de primera línea internacional. Sin embargo, detrás de esa solidez financiera, el relevamiento de procesos descubrió una marcada fragilidad operativa: su buen desempeño descansa exclusivamente en el oficio y memoria de personas determinadas, y no en procedimientos estandarizados ni sistemas integrados.
               </p>
 
-              <!-- Graphic 4-Area Flow Grid -->
-              <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(210px, 1fr)); gap:14px; margin:24px 0 16px;">
-                <div style="background:var(--bg-surface); border:1px solid var(--border-subtle); border-radius:var(--radius-md); padding:18px;">
-                  <div style="display:flex; align-items:center; gap:8px; margin-bottom:8px;">
-                    <i class="fa-solid fa-handshake" style="color:var(--primary-blue);"></i>
-                    <strong style="font-size:0.9375rem;">Comercial</strong>
+              <!-- Infografía de los 5 Silos donde vive un contrato -->
+              <div style="background:var(--bg-surface); border:1px solid var(--border-subtle); border-radius:var(--radius-md); padding:20px; margin:20px 0;">
+                <h4 style="font-size:0.875rem; font-weight:800; color:var(--text-main); margin:0 0 14px; text-transform:uppercase; letter-spacing:0.04em; display:flex; align-items:center; gap:8px;">
+                  <i class="fa-solid fa-folder-tree" style="color:var(--accent-terracotta);"></i> ¿Dónde vive hoy un contrato en EIA? (Dispersión Documental)
+                </h4>
+                <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(130px, 1fr)); gap:12px; text-align:center;">
+                  <div style="background:#FFFFFF; border:1px solid var(--border-card); border-radius:var(--radius-sm); padding:14px 10px;">
+                    <i class="fa-solid fa-folder-open" style="font-size:1.5rem; color:#2563EB; margin-bottom:8px; display:block;"></i>
+                    <strong style="font-size:0.8125rem; color:var(--text-main); display:block;">Carpetas Compartidas</strong>
+                    <span style="font-size:0.7rem; color:var(--text-muted);">Sin nombres estandarizados ni control de versiones</span>
                   </div>
-                  <p style="font-size:0.8125rem; color:var(--text-body); margin:0; line-height:1.5;">Negociación ad-hoc en USD/UVA para locatarios AAA sin repositorio centralizado de cláusulas.</p>
+                  <div style="background:#FFFFFF; border:1px solid var(--border-card); border-radius:var(--radius-sm); padding:14px 10px;">
+                    <i class="fa-solid fa-envelope" style="font-size:1.5rem; color:#D97706; margin-bottom:8px; display:block;"></i>
+                    <strong style="font-size:0.8125rem; color:var(--text-main); display:block;">Correo Electrónico</strong>
+                    <span style="font-size:0.7rem; color:var(--text-muted);">Cajas personales de empleados; acuerdos no trazables</span>
+                  </div>
+                  <div style="background:#FFFFFF; border:1px solid var(--border-card); border-radius:var(--radius-sm); padding:14px 10px;">
+                    <i class="fa-brands fa-whatsapp" style="font-size:1.5rem; color:#16A34A; margin-bottom:8px; display:block;"></i>
+                    <strong style="font-size:0.8125rem; color:var(--text-main); display:block;">WhatsApp</strong>
+                    <span style="font-size:0.7rem; color:var(--text-muted);">Avisos de adendas o descuentos sin registro formal</span>
+                  </div>
+                  <div style="background:#FFFFFF; border:1px solid var(--border-card); border-radius:var(--radius-sm); padding:14px 10px;">
+                    <i class="fa-solid fa-file-excel" style="font-size:1.5rem; color:#059669; margin-bottom:8px; display:block;"></i>
+                    <strong style="font-size:0.8125rem; color:var(--text-main); display:block;">Planillas Excel</strong>
+                    <span style="font-size:0.7rem; color:var(--text-muted);">Liquidación paralela manual de ABL y sellos</span>
+                  </div>
+                  <div style="background:#FFFFFF; border:1px solid var(--border-card); border-radius:var(--radius-sm); padding:14px 10px;">
+                    <i class="fa-solid fa-box-archive" style="font-size:1.5rem; color:#64748B; margin-bottom:8px; display:block;"></i>
+                    <strong style="font-size:0.8125rem; color:var(--text-main); display:block;">Archivo Físico</strong>
+                    <span style="font-size:0.7rem; color:var(--text-muted);">Papel firmado guardado bajo llave, de difícil acceso</span>
+                  </div>
                 </div>
 
-                <div style="background:var(--bg-surface); border:1px solid var(--border-subtle); border-radius:var(--radius-md); padding:18px;">
-                  <div style="display:flex; align-items:center; gap:8px; margin-bottom:8px;">
-                    <i class="fa-solid fa-scale-balanced" style="color:var(--primary-blue);"></i>
-                    <strong style="font-size:0.9375rem;">Legal</strong>
-                  </div>
-                  <p style="font-size:0.8125rem; color:var(--text-body); margin:0; line-height:1.5;">Control de garantías y poderes en papel físico y carpetas compartidas sin versiones formales.</p>
+                <div style="margin-top:16px; background:#FFFBEB; border-left:4px solid #D97706; padding:12px 16px; border-radius:0 var(--radius-sm) var(--radius-sm) 0;">
+                  <strong style="font-size:0.8125rem; color:#92400E; display:block;">Pregunta Crítica de Auditoría:</strong>
+                  <p style="font-size:0.8125rem; color:#78350F; margin:2px 0 0; line-height:1.4;">
+                    <em>"¿Cuál es la versión vigente de un contrato?"</em> En el estado actual, <strong>no puede determinarse con certeza matemática</strong>. Una adenda negociada por Comercial puede estar en el buzón de correo de un asesor, mientras Administración factura con las condiciones del borrador inicial.
+                  </p>
                 </div>
+              </div>
 
-                <div style="background:var(--bg-surface); border:1px solid var(--border-subtle); border-radius:var(--radius-md); padding:18px;">
-                  <div style="display:flex; align-items:center; gap:8px; margin-bottom:8px;">
-                    <i class="fa-solid fa-file-invoice-dollar" style="color:var(--primary-blue);"></i>
-                    <strong style="font-size:0.9375rem;">Administración</strong>
+              <!-- Perfil de la Organización y Contexto Competitivo -->
+              <div style="background:#FFFFFF; border:1px solid var(--border-card); border-radius:var(--radius-md); padding:20px; margin:20px 0;">
+                <h4 style="font-size:0.875rem; font-weight:800; color:var(--text-main); margin:0 0 12px; text-transform:uppercase; letter-spacing:0.04em; display:flex; align-items:center; gap:8px;">
+                  <i class="fa-solid fa-id-card-clip" style="color:var(--primary-blue);"></i> Perfil Corporativo, Cadena de Valor y Entorno Competitivo
+                </h4>
+                <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(240px, 1fr)); gap:14px; font-size:0.8125rem;">
+                  <div style="background:var(--bg-surface); padding:14px; border-radius:var(--radius-sm); border-left:3px solid var(--primary-blue);">
+                    <strong style="color:var(--text-main); display:block; margin-bottom:4px;"><i class="fa-solid fa-building-user"></i> Identidad y Alcance Hiperlocal</strong>
+                    <p style="color:var(--text-body); margin:0; line-height:1.45;">
+                      Unidad del <strong>Grupo Madero Este</strong> con más de 25 años continuos (desde 1998) administrando oficinas premium y locales en Diques 2 y 3 de Puerto Madero (CABA). Equipo estable de <strong>7 personas</strong>, altamente especializado y con atención personalizada.
+                    </p>
                   </div>
-                  <p style="font-size:0.8125rem; color:var(--text-body); margin:0; line-height:1.5;">Reingreso manual de datos en planillas Excel para liquidar alquileres y expensas.</p>
+                  <div style="background:var(--bg-surface); padding:14px; border-radius:var(--radius-sm); border-left:3px solid var(--accent-terracotta);">
+                    <strong style="color:var(--text-main); display:block; margin-bottom:4px;"><i class="fa-solid fa-handshake"></i> Clientes Estratégicos</strong>
+                    <p style="color:var(--text-body); margin:0; line-height:1.45;">
+                      Cartera corporativa de primer nivel: <strong>MasterCard, compañías petroleras, firmas inmobiliarias (Adrián Mercado), sedes diplomáticas/embajadas</strong> y locales gastronómicos. Factores de elección: seguridad 24/7, cocheras propias y ubicación de alta conectividad.
+                    </p>
+                  </div>
+                  <div style="background:var(--bg-surface); padding:14px; border-radius:var(--radius-sm); border-left:3px solid #D97706;">
+                    <strong style="color:var(--text-main); display:block; margin-bottom:4px;"><i class="fa-solid fa-chess"></i> Benchmark Competitivo</strong>
+                    <p style="color:var(--text-body); margin:0; line-height:1.45;">
+                      El mercado opera con modelos corporativos de gran escala: <strong>RAGHSA</strong> (oficinas AAA y certificaciones LEED), <strong>IRSA</strong> (cartera diversificada de oficinas y centros comerciales) y <strong>GNV Group</strong> (usos mixtos en Madero Harbour). EIA preserva su trato directo pero requiere cerrar su brecha digital.
+                    </p>
+                  </div>
                 </div>
+              </div>
 
-                <div style="background:var(--bg-surface); border:1px solid var(--border-subtle); border-radius:var(--radius-md); padding:18px;">
-                  <div style="display:flex; align-items:center; justify-content:space-between; margin-bottom:8px;">
-                    <div style="display:flex; align-items:center; gap:8px;">
-                      <i class="fa-solid fa-vault" style="color:var(--primary-blue);"></i>
-                      <strong style="font-size:0.9375rem;">Tango ERP</strong>
-                    </div>
-                    <span class="vendor-inline-badge" title="Axoft Argentina"><img src="assets/logo-axoft-dark.png" alt="Logo Axoft"></span>
-                  </div>
-                  <p style="font-size:0.8125rem; color:var(--text-body); margin:0; line-height:1.5;">Facturación y cobranzas contables desvinculadas de los expedientes contractuales.</p>
+              <!-- Metas Corporativas y Objetivos Estratégicos Cuantitativos -->
+              <div style="background:var(--bg-surface); border:1px solid var(--border-subtle); border-radius:var(--radius-md); padding:20px; margin:20px 0;">
+                <h4 style="font-size:0.875rem; font-weight:800; color:var(--text-main); margin:0 0 12px; text-transform:uppercase; letter-spacing:0.04em; display:flex; align-items:center; gap:8px;">
+                  <i class="fa-solid fa-bullseye" style="color:var(--accent-terracotta);"></i> Objetivos Estratégicos Cuantitativos de la Organización
+                </h4>
+                <div class="table-scroll-wrap">
+                  <table style="width:100%; min-width:620px; border-collapse:collapse; font-size:0.8125rem; background:#FFFFFF;">
+                    <thead>
+                      <tr style="background:#F1F5F9; border-bottom:1px solid #CBD5E1; text-align:left;">
+                        <th style="padding:10px 14px;">Objetivo Estratégico</th>
+                        <th style="padding:10px 14px;">Indicador / Fórmula</th>
+                        <th style="padding:10px 14px;">Meta Cuantitativa</th>
+                        <th style="padding:10px 14px;">Plazo</th>
+                      </tr>
+                    </thead>
+                    <tbody>
+                      <tr style="border-bottom:1px solid #E2E8F0;">
+                        <td style="padding:10px 14px; font-weight:700; color:var(--text-main);">
+                          <strong>OE-01:</strong> Retener la cartera de locales y maximizar renovación contractual
+                        </td>
+                        <td style="padding:10px 14px; color:var(--text-body);">
+                          % Contratos renovados vs. vencidos y no renovados
+                        </td>
+                        <td style="padding:10px 14px; font-weight:700; color:#16A34A;">≥ 90%</td>
+                        <td style="padding:10px 14px; color:var(--text-muted);">12 meses</td>
+                      </tr>
+                      <tr style="border-bottom:1px solid #E2E8F0;">
+                        <td style="padding:10px 14px; font-weight:700; color:var(--text-main);">
+                          <strong>OE-02:</strong> Modernizar presencia digital y canales propios de difusión
+                        </td>
+                        <td style="padding:10px 14px; color:var(--text-body);">
+                          Cantidad de consultas o leads generados vía web/portal
+                        </td>
+                        <td style="padding:10px 14px; font-weight:700; color:var(--primary-blue);">Flujo sostenido de consultas</td>
+                        <td style="padding:10px 14px; color:var(--text-muted);">12 meses</td>
+                      </tr>
+                      <tr>
+                        <td style="padding:10px 14px; font-weight:700; color:var(--text-main);">
+                          <strong>OE-03:</strong> Modernizar el modelo operativo y tecnológico automatizando lo rutinario
+                        </td>
+                        <td style="padding:10px 14px; color:var(--text-body);">
+                          Automatización de procesos: <code>(PRD / TPRR) × 100</code><br>
+                          <small style="color:var(--text-muted);">PRD: Procesos digitalizados · TPRR: Procesos relevados</small>
+                        </td>
+                        <td style="padding:10px 14px; font-weight:700; color:var(--accent-terracotta);">70% automatizados</td>
+                        <td style="padding:10px 14px; color:var(--text-muted);">24 meses</td>
+                      </tr>
+                    </tbody>
+                  </table>
+                </div>
+              </div>
+
+              <!-- Hito Enero 2026 -->
+              <div style="background:#F8FAFC; border:1px solid #CBD5E1; border-radius:var(--radius-md); padding:18px; margin-top:16px;">
+                <h4 style="font-size:0.875rem; font-weight:800; color:#1E293B; margin:0 0 6px; display:flex; align-items:center; gap:8px;">
+                  <i class="fa-solid fa-clock-rotate-left" style="color:var(--accent-terracotta);"></i> El Hito Traumático de Enero 2026: Migración a Tango ERP
+                </h4>
+                <p style="font-size:0.8125rem; color:var(--text-body); margin:0; line-height:1.55;">
+                  En enero de 2026, la empresa dio de baja un sistema informático desarrollado a medida que había utilizado durante más de dos décadas, reemplazándolo por el ERP estándar <strong>Tango Gestión</strong>. Como los procesos internos no estaban documentados ni estandarizados, el software obligó a cambiar las pantallas pero no resolvió los hábitos de trabajo: <strong>algunas tareas administrativas pasaron a demorar el doble de tiempo</strong>, los empleados quedaron con sobrecarga operativa y se generó una natural susceptibilidad y cansancio frente a futuros cambios de sistemas.
+                </p>
+              </div>
+            </article>
+
+            <!-- STORYTELLING 02: LOS 6 PROCESOS Y LA MADUREZ CMM -->
+            <article class="visual-slide-card">
+              <span class="story-narrative-kicker"><i class="fa-solid fa-chart-column"></i> Diagnóstico de Madurez</span>
+              <h2 class="visual-slide-title">Cinco de seis procesos están en Nivel 1</h2>
+              <div class="editorial-rhetorical-q">
+                <i class="fa-regular fa-circle-question"></i>
+                <span>¿Qué grado de madurez real tienen los procedimientos operativos cuando se auditan formalmente?</span>
+              </div>
+              <p class="visual-lead-text">
+                El equipo evaluó la madurez de los 6 procesos operativos y de soporte vinculados al ciclo locativo utilizando el modelo de madurez CMM (Capability Maturity Model):
+              </p>
+
+              <!-- Chart.js Canvas de CMM -->
+              <div class="chart-card-wrapper" style="margin:20px 0;">
+                <div class="chart-header">
+                  <h3 class="chart-title">Evaluación Comparativa de Madurez CMM por Proceso</h3>
+                  <p class="chart-subtitle">Estado Actual relevado vs. Nivel 3 Meta del Proyecto Syntra</p>
+                </div>
+                <div class="chart-canvas-box" style="height:300px;">
+                  <canvas id="chartCmmMadurez"></canvas>
+                </div>
+              </div>
+
+              <!-- Detalle de los 6 procesos -->
+              <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(240px, 1fr)); gap:12px; margin:20px 0;">
+                <div style="background:var(--bg-surface); border-radius:var(--radius-sm); padding:14px; border-left:3px solid #DC2626;">
+                  <strong style="font-size:0.8125rem; color:var(--text-main); display:block;">1. Recepción de Información</strong>
+                  <span style="font-size:0.6875rem; color:#991B1B; font-weight:700;">Nivel 1 (Inicial)</span>
+                  <p style="font-size:0.75rem; color:var(--text-body); margin:4px 0 0;">Ingreso informal de contratos vía correo o chat sin checklist de campos mínimos.</p>
+                </div>
+                <div style="background:var(--bg-surface); border-radius:var(--radius-sm); padding:14px; border-left:3px solid #DC2626;">
+                  <strong style="font-size:0.8125rem; color:var(--text-main); display:block;">2. Validación Administrativa</strong>
+                  <span style="font-size:0.6875rem; color:#991B1B; font-weight:700;">Nivel 1 (Inicial)</span>
+                  <p style="font-size:0.75rem; color:var(--text-body); margin:4px 0 0;">Revisión ocular artesanal; no hay responsable formalmente asignado para el visado.</p>
+                </div>
+                <div style="background:var(--bg-surface); border-radius:var(--radius-sm); padding:14px; border-left:3px solid #DC2626;">
+                  <strong style="font-size:0.8125rem; color:var(--text-main); display:block;">3. Gestión de Documentación</strong>
+                  <span style="font-size:0.6875rem; color:#991B1B; font-weight:700;">Nivel 1 (Inicial)</span>
+                  <p style="font-size:0.75rem; color:var(--text-body); margin:4px 0 0;">Sin repositorio central; versiones dispersas en carpetas compartidas y papel.</p>
+                </div>
+                <div style="background:var(--bg-surface); border-radius:var(--radius-sm); padding:14px; border-left:3px solid #D97706;">
+                  <strong style="font-size:0.8125rem; color:var(--text-main); display:block;">4. Facturación Mensual</strong>
+                  <span style="font-size:0.6875rem; color:#92400E; font-weight:700;">Nivel 2 (Repetible por Tango)</span>
+                  <p style="font-size:0.75rem; color:var(--text-body); margin:4px 0 0;">El único que supera nivel 1 por la secuencia que impone Tango ERP para emitir el comprobante.</p>
+                </div>
+                <div style="background:var(--bg-surface); border-radius:var(--radius-sm); padding:14px; border-left:3px solid #DC2626;">
+                  <strong style="font-size:0.8125rem; color:var(--text-main); display:block;">5. Cobranzas</strong>
+                  <span style="font-size:0.6875rem; color:#991B1B; font-weight:700;">Nivel 1 (Inicial)</span>
+                  <p style="font-size:0.75rem; color:var(--text-body); margin:4px 0 0;">Conciliación bancaria manual, seguimiento personal y sin workflow de mora.</p>
+                </div>
+                <div style="background:var(--bg-surface); border-radius:var(--radius-sm); padding:14px; border-left:3px solid #DC2626;">
+                  <strong style="font-size:0.8125rem; color:var(--text-main); display:block;">6. Seguimiento de Vencimientos</strong>
+                  <span style="font-size:0.6875rem; color:#991B1B; font-weight:700;">Nivel 1 (Inicial)</span>
+                  <p style="font-size:0.75rem; color:var(--text-body); margin:4px 0 0;">Inexistencia de alertas a 90/60/30 días. Atenta directamente contra el OE-01.</p>
+                </div>
+              </div>
+
+              <div class="story-narrative-card focus-alert" style="margin:16px 0 0; padding:16px 20px;">
+                <strong style="font-size:0.875rem; color:#92400E; display:block; margin-bottom:4px;">
+                  <i class="fa-solid fa-lightbulb"></i> Conclusión Fundamental del Diagnóstico:
+                </strong>
+                <p style="font-size:0.8125rem; color:#78350F; margin:0; line-height:1.5;">
+                  <strong>"Sin lo que la herramienta Tango ordena por sí misma, los seis procesos quedan en Nivel 1."</strong> Esto demuestra con claridad meridiana que comprar software sin antes ordenar los procesos reproduce el desorden adentro de la herramienta nueva. La meta del proyecto Syntra es alcanzar el <strong>Nivel 3 (Definido)</strong>: procesos documentados, con roles formalizados y criterios de aceptación claros.
+                </p>
+              </div>
+
+              <!-- Tabla de Arquitectura de Datos AS-IS -->
+              <div style="background:#FFFFFF; border:1px solid var(--border-card); border-radius:var(--radius-md); padding:20px; margin:22px 0;">
+                <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px; margin-bottom:12px;">
+                  <h4 style="font-size:0.875rem; font-weight:800; color:var(--text-main); margin:0; text-transform:uppercase; letter-spacing:0.04em; display:flex; align-items:center; gap:8px;">
+                    <i class="fa-solid fa-database" style="color:var(--primary-blue);"></i> Arquitectura de Datos Actual (AS-IS)
+                  </h4>
+                  <span style="font-size:0.6875rem; font-weight:700; color:#DC2626; background:#FEE2E2; padding:3px 10px; border-radius:999px;">
+                    Cero Medidas de Seguridad Documentadas
+                  </span>
+                </div>
+                <p style="font-size:0.8125rem; color:var(--text-body); margin-bottom:14px; line-height:1.5;">
+                  La arquitectura de datos de EIA es <strong>distribuida/mixta</strong> y carece de un modelo centralizado de gobierno. La información transaccional y documental crítica reside dispersa en silos heterogéneos sin políticas de seguridad ni respaldo propio:
+                </p>
+                <div class="table-scroll-wrap">
+                  <table style="width:100%; min-width:680px; border-collapse:collapse; font-size:0.8125rem; background:#FFFFFF;">
+                    <thead>
+                      <tr style="background:#F1F5F9; border-bottom:1px solid #CBD5E1; text-align:left;">
+                        <th style="padding:10px 12px;">Base de Datos / Almacén</th>
+                        <th style="padding:10px 12px;">Tipo y Tecnología</th>
+                        <th style="padding:10px 12px;">Entidades y Datos Principales</th>
+                        <th style="padding:10px 12px;">Seguridad y Acceso</th>
+                        <th style="padding:10px 12px; text-align:center;">OLTP / OLAP</th>
+                        <th style="padding:10px 12px; text-align:center;">Medidas Seguridad</th>
+                      </tr>
+                    </thead>
+                    <tbody>
+                      <tr style="border-bottom:1px solid #E2E8F0;">
+                        <td style="padding:10px 12px; font-weight:700; color:var(--text-main);">Tango Gestión</td>
+                        <td style="padding:10px 12px; color:var(--text-body);">ERP estándar enlatado</td>
+                        <td style="padding:10px 12px; color:var(--text-body);">Clientes, proveedores, facturas, débitos, ctas. ctes., pagos y compras</td>
+                        <td style="padding:10px 12px; color:var(--text-body);">Gestionado vía Infosud; usuarios con acceso irrestricto a módulos</td>
+                        <td style="padding:10px 12px; text-align:center;"><span style="font-size:0.7rem; font-weight:700; background:#E0F2FE; color:#0369A1; padding:2px 6px; border-radius:4px;">OLTP</span></td>
+                        <td style="padding:10px 12px; text-align:center; color:#DC2626; font-weight:800;">❌ Inexistente</td>
+                      </tr>
+                      <tr style="border-bottom:1px solid #E2E8F0;">
+                        <td style="padding:10px 12px; font-weight:700; color:var(--text-main);">Tango Sueldos</td>
+                        <td style="padding:10px 12px; color:var(--text-body);">Sistema RRHH / Nómina</td>
+                        <td style="padding:10px 12px; color:var(--text-body);">Empleados, nómina y legajos de personal</td>
+                        <td style="padding:10px 12px; color:var(--text-body);">Sin información documentada de roles</td>
+                        <td style="padding:10px 12px; text-align:center;"><span style="font-size:0.7rem; font-weight:700; background:#E0F2FE; color:#0369A1; padding:2px 6px; border-radius:4px;">OLTP</span></td>
+                        <td style="padding:10px 12px; text-align:center; color:#DC2626; font-weight:800;">❌ Inexistente</td>
+                      </tr>
+                      <tr style="border-bottom:1px solid #E2E8F0;">
+                        <td style="padding:10px 12px; font-weight:700; color:var(--text-main);">Carpetas Compartidas</td>
+                        <td style="padding:10px 12px; color:var(--text-body);">File Server local sin versión</td>
+                        <td style="padding:10px 12px; color:var(--text-body);">Contratos, anexos, estatutos societarios y garantes</td>
+                        <td style="padding:10px 12px; color:var(--text-body);">Acceso libre sin registro de auditoría</td>
+                        <td style="padding:10px 12px; text-align:center; color:var(--text-muted);">N/A</td>
+                        <td style="padding:10px 12px; text-align:center; color:#DC2626; font-weight:800;">❌ Inexistente</td>
+                      </tr>
+                      <tr style="border-bottom:1px solid #E2E8F0;">
+                        <td style="padding:10px 12px; font-weight:700; color:var(--text-main);">Planillas Excel</td>
+                        <td style="padding:10px 12px; color:var(--text-body);">Hojas de cálculo aisladas</td>
+                        <td style="padding:10px 12px; color:var(--text-body);">Recuperos ABL, liquidación sellos, presupuestos paralelos</td>
+                        <td style="padding:10px 12px; color:var(--text-body);">Sin contraseña ni control de cambios</td>
+                        <td style="padding:10px 12px; text-align:center; color:var(--text-muted);">N/A</td>
+                        <td style="padding:10px 12px; text-align:center; color:#DC2626; font-weight:800;">❌ Inexistente</td>
+                      </tr>
+                      <tr>
+                        <td style="padding:10px 12px; font-weight:700; color:var(--text-main);">Archivo Físico</td>
+                        <td style="padding:10px 12px; color:var(--text-body);">Carpetas en papel</td>
+                        <td style="padding:10px 12px; color:var(--text-body);">Contratos originales firmados, escrituras y pólizas</td>
+                        <td style="padding:10px 12px; color:var(--text-body);">Custodia física manual; riesgo ante siniestros</td>
+                        <td style="padding:10px 12px; text-align:center; color:var(--text-muted);">N/A</td>
+                        <td style="padding:10px 12px; text-align:center; color:#DC2626; font-weight:800;">❌ Inexistente</td>
+                      </tr>
+                    </tbody>
+                  </table>
+                </div>
+              </div>
+
+              <!-- Matriz de Aplicaciones vs Procesos AS-IS -->
+              <div style="background:var(--bg-surface); border:1px solid var(--border-subtle); border-radius:var(--radius-md); padding:20px; margin:22px 0;">
+                <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px; margin-bottom:12px;">
+                  <h4 style="font-size:0.875rem; font-weight:800; color:var(--text-main); margin:0; text-transform:uppercase; letter-spacing:0.04em; display:flex; align-items:center; gap:8px;">
+                    <i class="fa-solid fa-table-cells" style="color:var(--accent-terracotta);"></i> Matriz de Aplicaciones vs. Procesos de Negocio (AS-IS)
+                  </h4>
+                  <span style="font-size:0.6875rem; font-weight:700; color:#D97706; background:#FEF3C7; padding:3px 10px; border-radius:999px;">
+                    Email presente en 8/10 · WhatsApp en 6/10
+                  </span>
+                </div>
+                <p style="font-size:0.8125rem; color:var(--text-body); margin-bottom:14px; line-height:1.5;">
+                  El relevamiento demuestra que los sistemas estructurados cubren apenas la operatoria transaccional, mientras que los canales informales no trazables (correo y mensajería instantánea) ofician de soporte efectivo en el 80% de los procesos:
+                </p>
+                <div class="table-scroll-wrap">
+                  <table style="width:100%; min-width:720px; border-collapse:collapse; font-size:0.75rem; background:#FFFFFF; text-align:center;">
+                    <thead>
+                      <tr style="background:#F1F5F9; border-bottom:1px solid #CBD5E1;">
+                        <th style="padding:10px 10px; text-align:left;">Procesos de Negocio ⬇</th>
+                        <th style="padding:8px 6px;">Tango Gestión</th>
+                        <th style="padding:8px 6px;">Tango Sueldos</th>
+                        <th style="padding:8px 6px;">Excel</th>
+                        <th style="padding:8px 6px;">Email</th>
+                        <th style="padding:8px 6px;">WhatsApp</th>
+                        <th style="padding:8px 6px;">Carpetas Comp.</th>
+                        <th style="padding:8px 6px;">Interbanking</th>
+                        <th style="padding:8px 6px;">Bancos</th>
+                        <th style="padding:8px 6px;">ARCA</th>
+                      </tr>
+                    </thead>
+                    <tbody>
+                      <tr style="border-bottom:1px solid #E2E8F0; text-align:left;">
+                        <td style="padding:8px 10px; font-weight:700;">Gestión Comercial</td>
+                        <td style="text-align:center; color:#94A3B8;">—</td>
+                        <td style="text-align:center; color:#94A3B8;">—</td>
+                        <td style="text-align:center; color:#94A3B8;">—</td>
+                        <td style="text-align:center; color:#16A34A; font-weight:700;">✔</td>
+                        <td style="text-align:center; color:#16A34A; font-weight:700;">✔</td>
+                        <td style="text-align:center; color:#94A3B8;">—</td>
+                        <td style="text-align:center; color:#94A3B8;">—</td>
+                        <td style="text-align:center; color:#94A3B8;">—</td>
+                        <td style="text-align:center; color:#94A3B8;">—</td>
+                      </tr>
+                      <tr style="border-bottom:1px solid #E2E8F0; text-align:left;">
+                        <td style="padding:8px 10px; font-weight:700;">Gestión Contractual</td>
+                        <td style="text-align:center; color:#94A3B8;">—</td>
+                        <td style="text-align:center; color:#94A3B8;">—</td>
+                        <td style="text-align:center; color:#94A3B8;">—</td>
+                        <td style="text-align:center; color:#16A34A; font-weight:700;">✔</td>
+                        <td style="text-align:center; color:#16A34A; font-weight:700;">✔</td>
+                        <td style="text-align:center; color:#16A34A; font-weight:700;">✔</td>
+                        <td style="text-align:center; color:#94A3B8;">—</td>
+                        <td style="text-align:center; color:#94A3B8;">—</td>
+                        <td style="text-align:center; color:#94A3B8;">—</td>
+                      </tr>
+                      <tr style="border-bottom:1px solid #E2E8F0; text-align:left;">
+                        <td style="padding:8px 10px; font-weight:700;">Facturación</td>
+                        <td style="text-align:center; color:#16A34A; font-weight:700;">✔</td>
+                        <td style="text-align:center; color:#94A3B8;">—</td>
+                        <td style="text-align:center; color:#94A3B8;">—</td>
+                        <td style="text-align:center; color:#16A34A; font-weight:700;">✔</td>
+                        <td style="text-align:center; color:#94A3B8;">—</td>
+                        <td style="text-align:center; color:#16A34A; font-weight:700;">✔</td>
+                        <td style="text-align:center; color:#94A3B8;">—</td>
+                        <td style="text-align:center; color:#94A3B8;">—</td>
+                        <td style="text-align:center; color:#94A3B8;">—</td>
+                      </tr>
+                      <tr style="border-bottom:1px solid #E2E8F0; text-align:left;">
+                        <td style="padding:8px 10px; font-weight:700;">Cobranzas</td>
+                        <td style="text-align:center; color:#16A34A; font-weight:700;">✔</td>
+                        <td style="text-align:center; color:#94A3B8;">—</td>
+                        <td style="text-align:center; color:#94A3B8;">—</td>
+                        <td style="text-align:center; color:#16A34A; font-weight:700;">✔</td>
+                        <td style="text-align:center; color:#16A34A; font-weight:700;">✔</td>
+                        <td style="text-align:center; color:#94A3B8;">—</td>
+                        <td style="text-align:center; color:#94A3B8;">—</td>
+                        <td style="text-align:center; color:#16A34A; font-weight:700;">✔</td>
+                        <td style="text-align:center; color:#94A3B8;">—</td>
+                      </tr>
+                      <tr style="border-bottom:1px solid #E2E8F0; text-align:left;">
+                        <td style="padding:8px 10px; font-weight:700;">Recursos Humanos</td>
+                        <td style="text-align:center; color:#94A3B8;">—</td>
+                        <td style="text-align:center; color:#16A34A; font-weight:700;">✔</td>
+                        <td style="text-align:center; color:#16A34A; font-weight:700;">✔</td>
+                        <td style="text-align:center; color:#16A34A; font-weight:700;">✔</td>
+                        <td style="text-align:center; color:#16A34A; font-weight:700;">✔</td>
+                        <td style="text-align:center; color:#94A3B8;">—</td>
+                        <td style="text-align:center; color:#94A3B8;">—</td>
+                        <td style="text-align:center; color:#16A34A; font-weight:700;">✔</td>
+                        <td style="text-align:center; color:#16A34A; font-weight:700;">✔</td>
+                      </tr>
+                      <tr style="border-bottom:1px solid #E2E8F0; text-align:left;">
+                        <td style="padding:8px 10px; font-weight:700;">Proveedores / Cuentas a Pagar</td>
+                        <td style="text-align:center; color:#16A34A; font-weight:700;">✔</td>
+                        <td style="text-align:center; color:#94A3B8;">—</td>
+                        <td style="text-align:center; color:#16A34A; font-weight:700;">✔</td>
+                        <td style="text-align:center; color:#16A34A; font-weight:700;">✔</td>
+                        <td style="text-align:center; color:#94A3B8;">—</td>
+                        <td style="text-align:center; color:#94A3B8;">—</td>
+                        <td style="text-align:center; color:#94A3B8;">—</td>
+                        <td style="text-align:center; color:#94A3B8;">—</td>
+                        <td style="text-align:center; color:#94A3B8;">—</td>
+                      </tr>
+                      <tr style="border-bottom:1px solid #E2E8F0; text-align:left;">
+                        <td style="padding:8px 10px; font-weight:700;">Tesorería y Pagos</td>
+                        <td style="text-align:center; color:#16A34A; font-weight:700;">✔</td>
+                        <td style="text-align:center; color:#94A3B8;">—</td>
+                        <td style="text-align:center; color:#16A34A; font-weight:700;">✔</td>
+                        <td style="text-align:center; color:#94A3B8;">—</td>
+                        <td style="text-align:center; color:#94A3B8;">—</td>
+                        <td style="text-align:center; color:#94A3B8;">—</td>
+                        <td style="text-align:center; color:#16A34A; font-weight:700;">✔</td>
+                        <td style="text-align:center; color:#16A34A; font-weight:700;">✔</td>
+                        <td style="text-align:center; color:#16A34A; font-weight:700;">✔</td>
+                      </tr>
+                      <tr style="border-bottom:1px solid #E2E8F0; text-align:left;">
+                        <td style="padding:8px 10px; font-weight:700;">Contabilidad (Estudio externo)</td>
+                        <td style="text-align:center; color:#16A34A; font-weight:700;">✔</td>
+                        <td style="text-align:center; color:#94A3B8;">—</td>
+                        <td style="text-align:center; color:#94A3B8;">—</td>
+                        <td style="text-align:center; color:#94A3B8;">—</td>
+                        <td style="text-align:center; color:#94A3B8;">—</td>
+                        <td style="text-align:center; color:#94A3B8;">—</td>
+                        <td style="text-align:center; color:#94A3B8;">—</td>
+                        <td style="text-align:center; color:#94A3B8;">—</td>
+                        <td style="text-align:center; color:#16A34A; font-weight:700;">✔</td>
+                      </tr>
+                      <tr style="border-bottom:1px solid #E2E8F0; text-align:left;">
+                        <td style="padding:8px 10px; font-weight:700;">Administración del Edificio</td>
+                        <td style="text-align:center; color:#94A3B8;">—</td>
+                        <td style="text-align:center; color:#94A3B8;">—</td>
+                        <td style="text-align:center; color:#94A3B8;">—</td>
+                        <td style="text-align:center; color:#16A34A; font-weight:700;">✔</td>
+                        <td style="text-align:center; color:#16A34A; font-weight:700;">✔</td>
+                        <td style="text-align:center; color:#94A3B8;">—</td>
+                        <td style="text-align:center; color:#94A3B8;">—</td>
+                        <td style="text-align:center; color:#94A3B8;">—</td>
+                        <td style="text-align:center; color:#94A3B8;">—</td>
+                      </tr>
+                      <tr style="text-align:left;">
+                        <td style="padding:8px 10px; font-weight:700;">Mantenimiento Edilicio</td>
+                        <td style="text-align:center; color:#94A3B8;">—</td>
+                        <td style="text-align:center; color:#94A3B8;">—</td>
+                        <td style="text-align:center; color:#94A3B8;">—</td>
+                        <td style="text-align:center; color:#16A34A; font-weight:700;">✔</td>
+                        <td style="text-align:center; color:#16A34A; font-weight:700;">✔</td>
+                        <td style="text-align:center; color:#94A3B8;">—</td>
+                        <td style="text-align:center; color:#94A3B8;">—</td>
+                        <td style="text-align:center; color:#94A3B8;">—</td>
+                        <td style="text-align:center; color:#94A3B8;">—</td>
+                      </tr>
+                    </tbody>
+                  </table>
                 </div>
               </div>
 
               <!-- Collapsible Annex 01 -->
-              <div class="annex-box">
+              <div class="annex-box" style="margin-top:20px;">
                 <button type="button" class="annex-toggle-btn" aria-expanded="false">
                   <i class="fa-solid fa-book-open"></i>
                   <span class="toggle-label">Ver anexo documental y detalles</span>
@@ -382,17 +906,86 @@
                       </a>
                     </div>
                   </div>
-                  <p><strong>Detalle del Contexto Operativo:</strong> EIA opera en el segmento de alquiler corporativo premium en Diques 2 y 3 de Puerto Madero (locatarios: MasterCard, petroleras, embajadas) más consorcios asociados, con contratos en USD/UVA, garantías bancarias y exigencias de auditoría. Su madurez CMM 1–2 expone al negocio a que, ante la ausencia de una persona clave, los circuitos se frenen.</p>
+                  <p><strong>Detalle del Contexto Operativo:</strong> EIA opera en el segmento de alquiler corporativo premium en Diques 2 y 3 de Puerto Madero (locatarios: multinacionales de primer nivel, petroleras, embajadas) más consorcios asociados, con contratos en USD/UVA, garantías bancarias y exigencias de auditoría. Su madurez CMM 1–2 expone al negocio a que, ante la ausencia de una persona clave, los circuitos se frenen.</p>
                   <p><strong>Hito de Sistemas Enero 2026:</strong> La empresa completó la migración forzosa de un software de más de 20 años hacia Tango Gestión. Este cambio generó un estado de adaptación reciente y susceptibilidad al cambio tecnológico, exigiendo intervenciones modulares y no traumáticas.</p>
+                </div>
+              </div>
+            </article>
+
+            <!-- STORYTELLING 03: EL PUNTO DE FRICCIÓN EN EL TRASPASO -->
+            <article class="visual-slide-card">
+              <span class="story-narrative-kicker"><i class="fa-solid fa-arrows-split-up-and-left"></i> El Cuello de Botella</span>
+              <h2 class="visual-slide-title">El traspaso del contrato es el punto de mayor fricción</h2>
+              <div class="editorial-rhetorical-q">
+                <i class="fa-regular fa-circle-question"></i>
+                <span>¿En qué momento exacto se extravía la información y surgen los mayores riesgos de desfasaje?</span>
+              </div>
+              <p class="visual-lead-text">
+                El relevamiento de campo identificó con total precisión el punto exacto donde se originan casi la totalidad de las ineficiencias del negocio: la desconexión operativa entre el área Comercial, Legal y Administración al momento de transferir un contrato cerrado.
+              </p>
+
+              <!-- Cadena Visual del Traspaso -->
+              <div class="friction-chain-wrapper">
+                <div class="friction-step-grid">
+                  
+                  <div class="friction-step-card">
+                    <span class="friction-step-badge">Paso 1 · Comercial</span>
+                    <h4>Negociación y Cierre</h4>
+                    <p>Incluye actores comerciales externos. Negocian cláusulas a medida en USD o UVA con locatarios AAA y envían condiciones por WhatsApp a Legales.</p>
+                    <div class="friction-arrow-connector"><i class="fa-solid fa-arrow-right"></i></div>
+                  </div>
+
+                  <div class="friction-step-card">
+                    <span class="friction-step-badge">Paso 2 · Legales</span>
+                    <h4>Redacción Jurídica</h4>
+                    <p>Redactan el contrato según diversos modelos. Revisan poderes y seguros de caución. Guardan en carpetas compartidas locales sin control de versiones.</p>
+                    <div class="friction-arrow-connector"><i class="fa-solid fa-arrow-right"></i></div>
+                  </div>
+
+                  <div class="friction-step-card" style="border-color:#DC2626;">
+                    <span class="friction-step-badge" style="color:#DC2626;">Paso 3 · Administración</span>
+                    <h4>Recepción y Carga</h4>
+                    <p>Administración recibe tarde, en formato libre o cuando el locatario ya tomó posesión. Debe interpretar 30 páginas legales y transcribir datos a mano en Tango y Excel.</p>
+                  </div>
+
+                </div>
+
+                <div class="grid-responsive-2" style="margin-top:20px;">
+                  <div style="background:#FEF2F2; border-radius:var(--radius-sm); padding:16px; border:1px solid #FCA5A5;">
+                    <h5 style="font-size:0.8125rem; font-weight:800; color:#991B1B; margin:0 0 8px; text-transform:uppercase;">
+                      <i class="fa-solid fa-circle-xmark"></i> Lo que falta estructuralmente
+                    </h5>
+                    <ul style="font-size:0.8125rem; color:#7F1D1D; margin:0; padding-left:18px; line-height:1.5;">
+                      <li><strong>Datos obligatorios definidos:</strong> No existe una ficha estándar de datos requeridos para facturar.</li>
+                      <li><strong>Criterio de aceptación formal:</strong> Administración no tiene la facultad de rechazar un expediente incompleto.</li>
+                      <li><strong>Responsable formal del traspaso:</strong> La entrega queda en tierra de nadie entre Comercial y Legal.</li>
+                    </ul>
+                  </div>
+
+                  <div style="background:#FFFBEB; border-radius:var(--radius-sm); padding:16px; border:1px solid #FCD34D;">
+                    <h5 style="font-size:0.8125rem; font-weight:800; color:#92400E; margin:0 0 8px; text-transform:uppercase;">
+                      <i class="fa-solid fa-link-slash"></i> Consecuencias encadenadas
+                    </h5>
+                    <ul style="font-size:0.8125rem; color:#78350F; margin:0; padding-left:18px; line-height:1.5;">
+                      <li><strong>Facturación demorada o con errores:</strong> Inconsistencias en importes de canon o fechas de ajuste.</li>
+                      <li><strong>Recuperos de ABL y sellos a mano:</strong> Retrasos de semanas en liquidar impuestos reembolsables.</li>
+                      <li><strong>Vencimientos sin antelación:</strong> Se inicia la renovación sobre la fecha, generando vacancia involuntaria (atentando contra el OE-01).</li>
+                    </ul>
+                  </div>
                 </div>
               </div>
             </article>
 
             <!-- Card 2: Tablero Visual MoSCoW -->
             <article class="visual-slide-card">
+              <span class="story-narrative-kicker"><i class="fa-solid fa-list-check"></i> Priorización de Alcance</span>
               <h2 class="visual-slide-title">Priorización de Requisitos (MoSCoW)</h2>
+              <div class="editorial-rhetorical-q">
+                <i class="fa-regular fa-circle-question"></i>
+                <span>¿Qué requisitos funcionales resultan indispensables (Must Have) versus postergables ante recursos acotados?</span>
+              </div>
               <p class="visual-lead-text">
-                Foco estricto en lo esencial para evitar sobrecostos tecnológicos y resolver los puntos reales de fricción:
+                Foco estricto en lo esencial para no saturar al equipo de 7 personas, erradicar la dispersión documental y resolver el cuello de botella:
               </p>
 
               <!-- Clean Kanban Board -->
@@ -400,39 +993,147 @@
                 
                 <div class="visual-kanban-col must">
                   <div class="visual-kanban-header">
-                    <i class="fa-solid fa-circle-exclamation"></i> Must Have
+                    <i class="fa-solid fa-circle-exclamation"></i> Must Have (Imprescindible)
                   </div>
-                  <div class="visual-kanban-card"><i class="fa-solid fa-folder-closed" style="color:#DC2626; margin-right:6px;"></i> Repositorio Único Centralizado</div>
-                  <div class="visual-kanban-card"><i class="fa-solid fa-arrows-rotate" style="color:#DC2626; margin-right:6px;"></i> Traspaso Comercial a Facturación</div>
-                  <div class="visual-kanban-card"><i class="fa-solid fa-file-contract" style="color:#DC2626; margin-right:6px;"></i> Trazabilidad e Historial Inmutable</div>
-                  <div class="visual-kanban-card"><i class="fa-solid fa-link" style="color:#DC2626; margin-right:6px;"></i> Integración con Tango Gestión</div>
+                  <div class="visual-kanban-card"><i class="fa-solid fa-folder-closed" style="color:#DC2626; margin-right:6px;"></i> Repositorio Único Centralizado (US-09)</div>
+                  <div class="visual-kanban-card"><i class="fa-solid fa-arrows-rotate" style="color:#DC2626; margin-right:6px;"></i> Protocolización Comercial <i class="fa-solid fa-arrow-right" style="font-size:0.65rem;"></i> Facturación (US-02)</div>
+                  <div class="visual-kanban-card"><i class="fa-solid fa-bell" style="color:#DC2626; margin-right:6px;"></i> Alertas Automáticas a 90, 60 y 30 días (US-03)</div>
+                  <div class="visual-kanban-card"><i class="fa-solid fa-link" style="color:#DC2626; margin-right:6px;"></i> Integración con Tango Gestión (US-04)</div>
+                  <div class="visual-kanban-card"><i class="fa-solid fa-file-contract" style="color:#DC2626; margin-right:6px;"></i> Procedimientos Críticos Escritos (US-06)</div>
                 </div>
 
                 <div class="visual-kanban-col should">
                   <div class="visual-kanban-header">
-                    <i class="fa-solid fa-bell"></i> Should Have
+                    <i class="fa-solid fa-circle-check"></i> Should Have (Deseable)
                   </div>
-                  <div class="visual-kanban-card"><i class="fa-solid fa-clock" style="color:#D97706; margin-right:6px;"></i> Alertas Automáticas a 90, 60 y 30 días</div>
                   <div class="visual-kanban-card"><i class="fa-solid fa-shield-halved" style="color:#D97706; margin-right:6px;"></i> Permisos Basados en Roles (RBAC)</div>
-                  <div class="visual-kanban-card"><i class="fa-solid fa-signature" style="color:#D97706; margin-right:6px;"></i> Firma Digital Certificada (Ley 25.506)</div>
+                  <div class="visual-kanban-card"><i class="fa-solid fa-clock-rotate-left" style="color:#D97706; margin-right:6px;"></i> Historial de Interacciones (US-07)</div>
+                  <div class="visual-kanban-card"><i class="fa-solid fa-chart-pie" style="color:#D97706; margin-right:6px;"></i> Reportes Consolidados de Ocupación (US-10)</div>
+                  <div class="visual-kanban-card"><i class="fa-solid fa-signature" style="color:#D97706; margin-right:6px;"></i> Automatizar Tareas Repetitivas (US-11)</div>
                 </div>
 
                 <div class="visual-kanban-col could">
                   <div class="visual-kanban-header">
-                    <i class="fa-solid fa-sparkles"></i> Could Have
+                    <i class="fa-solid fa-circle-plus"></i> Could Have (Secundario)
                   </div>
-                  <div class="visual-kanban-card"><i class="fa-solid fa-globe" style="color:var(--primary-blue); margin-right:6px;"></i> Portal de Autogestión de Inquilinos</div>
-                  <div class="visual-kanban-card"><i class="fa-solid fa-robot" style="color:var(--primary-blue); margin-right:6px;"></i> Extracción Asistida de PDFs con IA</div>
+                  <div class="visual-kanban-card"><i class="fa-solid fa-globe" style="color:var(--primary-blue); margin-right:6px;"></i> Portal Web de Clientes / Leads (OE-02)</div>
+                  <div class="visual-kanban-card"><i class="fa-solid fa-chart-line" style="color:var(--primary-blue); margin-right:6px;"></i> Tableros BI en Tiempo Real (US-12)</div>
+                  <div class="visual-kanban-card"><i class="fa-solid fa-stopwatch" style="color:var(--primary-blue); margin-right:6px;"></i> Monitoreo de Tiempos Operativos (US-08)</div>
                 </div>
 
                 <div class="visual-kanban-col wont">
                   <div class="visual-kanban-header">
-                    <i class="fa-solid fa-ban"></i> Won't Have
+                    <i class="fa-solid fa-ban"></i> Won't Have (Fuera de Alcance)
                   </div>
-                  <div class="visual-kanban-card"><i class="fa-solid fa-xmark" style="color:#64748B; margin-right:6px;"></i> No Reemplazar Tango Gestión</div>
-                  <div class="visual-kanban-card"><i class="fa-solid fa-xmark" style="color:#64748B; margin-right:6px;"></i> No Reemplazar Tango Sueldos</div>
+                  <div class="visual-kanban-card"><i class="fa-solid fa-xmark" style="color:#64748B; margin-right:6px;"></i> <strong>NO Reemplazar Tango Gestión</strong></div>
+                  <div class="visual-kanban-card"><i class="fa-solid fa-xmark" style="color:#64748B; margin-right:6px;"></i> <strong>NO Reemplazar Tango Sueldos</strong></div>
+                  <div class="visual-kanban-card"><i class="fa-solid fa-xmark" style="color:#64748B; margin-right:6px;"></i> NO Automatizar Contabilidad Externa</div>
                 </div>
 
+              </div>
+
+              <!-- Matriz Completa de Historias de Usuario (US-01 a US-12) -->
+              <div style="background:#FFFFFF; border:1px solid var(--border-card); border-radius:var(--radius-md); padding:20px; margin:22px 0;">
+                <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px; margin-bottom:12px;">
+                  <h4 style="font-size:0.875rem; font-weight:800; color:var(--text-main); margin:0; text-transform:uppercase; letter-spacing:0.04em; display:flex; align-items:center; gap:8px;">
+                    <i class="fa-solid fa-table-list" style="color:var(--primary-blue);"></i> Requerimientos de Usuarios e Historias Formales
+                  </h4>
+                  <span style="font-size:0.6875rem; font-weight:700; color:var(--accent-terracotta); background:rgba(169,83,53,0.1); padding:3px 10px; border-radius:999px;">
+                    11 Historias Relevadas con el Sponsor
+                  </span>
+                </div>
+                <div class="table-scroll-wrap">
+                  <table style="width:100%; min-width:700px; border-collapse:collapse; font-size:0.8125rem; background:#FFFFFF;">
+                    <thead>
+                      <tr style="background:#F1F5F9; border-bottom:1px solid #CBD5E1; text-align:left;">
+                        <th style="padding:10px 10px; width:70px;">ID</th>
+                        <th style="padding:10px 12px; width:130px;">Rol</th>
+                        <th style="padding:10px 14px;">Historia de Usuario (Requerimiento)</th>
+                        <th style="padding:10px 10px; text-align:center; width:110px;">Prioridad</th>
+                        <th style="padding:10px 14px;">Justificación de Negocio</th>
+                      </tr>
+                    </thead>
+                    <tbody>
+                      <tr style="border-bottom:1px solid #E2E8F0;">
+                        <td style="padding:8px 10px; font-weight:800; color:var(--primary-blue);">US-01</td>
+                        <td style="padding:8px 12px; font-weight:700;">Gerente General</td>
+                        <td style="padding:8px 14px;">Contar con información centralizada y actualizada sobre contratos, clientes e inmuebles.</td>
+                        <td style="padding:8px 10px; text-align:center;"><span style="font-size:0.7rem; font-weight:700; background:#FEE2E2; color:#DC2626; padding:2px 8px; border-radius:4px;">Must Have</span></td>
+                        <td style="padding:8px 14px; color:var(--text-body);">Base para la toma de decisiones gerenciales y consolidación de la información crítica del negocio.</td>
+                      </tr>
+                      <tr style="border-bottom:1px solid #E2E8F0;">
+                        <td style="padding:8px 10px; font-weight:800; color:var(--primary-blue);">US-02</td>
+                        <td style="padding:8px 12px; font-weight:700;">Resp. Administración</td>
+                        <td style="padding:8px 14px;">Recibir información de nuevos contratos en un formato estandarizado y completo.</td>
+                        <td style="padding:8px 10px; text-align:center;"><span style="font-size:0.7rem; font-weight:700; background:#FEE2E2; color:#DC2626; padding:2px 8px; border-radius:4px;">Must Have</span></td>
+                        <td style="padding:8px 14px; color:var(--text-body);">Alineado directo a reducir errores e inconsistencias antes de la facturación.</td>
+                      </tr>
+                      <tr style="border-bottom:1px solid #E2E8F0;">
+                        <td style="padding:8px 10px; font-weight:800; color:var(--primary-blue);">US-03</td>
+                        <td style="padding:8px 12px; font-weight:700;">Gerente General</td>
+                        <td style="padding:8px 14px;">Conocer periódicamente el porcentaje de contratos renovados y próximos a vencer.</td>
+                        <td style="padding:8px 10px; text-align:center;"><span style="font-size:0.7rem; font-weight:700; background:#FEE2E2; color:#DC2626; padding:2px 8px; border-radius:4px;">Must Have</span></td>
+                        <td style="padding:8px 14px; color:var(--text-body);">Permite monitorear el OE-01 (meta ≥ 90% renovación a 12 meses).</td>
+                      </tr>
+                      <tr style="border-bottom:1px solid #E2E8F0;">
+                        <td style="padding:8px 10px; font-weight:800; color:var(--primary-blue);">US-04</td>
+                        <td style="padding:8px 12px; font-weight:700;">Tesorería y Finanzas</td>
+                        <td style="padding:8px 14px;">Integrar automáticamente los datos contractuales con el sistema de gestión.</td>
+                        <td style="padding:8px 10px; text-align:center;"><span style="font-size:0.7rem; font-weight:700; background:#FEE2E2; color:#DC2626; padding:2px 8px; border-radius:4px;">Must Have</span></td>
+                        <td style="padding:8px 14px; color:var(--text-body);">Elimina cargas manuales duplicadas en Tango y acelera la emisión de comprobantes.</td>
+                      </tr>
+                      <tr style="border-bottom:1px solid #E2E8F0;">
+                        <td style="padding:8px 10px; font-weight:800; color:var(--primary-blue);">US-06</td>
+                        <td style="padding:8px 12px; font-weight:700;">Gerente General</td>
+                        <td style="padding:8px 14px;">Contar con procedimientos documentados para todos los procesos críticos.</td>
+                        <td style="padding:8px 10px; text-align:center;"><span style="font-size:0.7rem; font-weight:700; background:#FEE2E2; color:#DC2626; padding:2px 8px; border-radius:4px;">Must Have</span></td>
+                        <td style="padding:8px 14px; color:var(--text-body);">Disminuye la dependencia de personas clave y asegura la continuidad operativa.</td>
+                      </tr>
+                      <tr style="border-bottom:1px solid #E2E8F0;">
+                        <td style="padding:8px 10px; font-weight:800; color:var(--primary-blue);">US-07</td>
+                        <td style="padding:8px 12px; font-weight:700;">Colaborador Admin.</td>
+                        <td style="padding:8px 14px;">Registrar y consultar el historial de interacciones con locatarios e inquilinos.</td>
+                        <td style="padding:8px 10px; text-align:center;"><span style="font-size:0.7rem; font-weight:700; background:#FEF3C7; color:#B45309; padding:2px 8px; border-radius:4px;">Should Have</span></td>
+                        <td style="padding:8px 14px; color:var(--text-body);">Mejora la trazabilidad del servicio; abordable tras consolidar el repositorio.</td>
+                      </tr>
+                      <tr style="border-bottom:1px solid #E2E8F0;">
+                        <td style="padding:8px 10px; font-weight:800; color:var(--primary-blue);">US-08</td>
+                        <td style="padding:8px 12px; font-weight:700;">Gerente General</td>
+                        <td style="padding:8px 14px;">Identificar los procesos que demandan más tiempo operativo para priorizar mejoras.</td>
+                        <td style="padding:8px 10px; text-align:center;"><span style="font-size:0.7rem; font-weight:700; background:#FEF3C7; color:#B45309; padding:2px 8px; border-radius:4px;">Should Have</span></td>
+                        <td style="padding:8px 14px; color:var(--text-body);">Permite orientar iniciativas continuas pero requiere previamente procesos estandarizados.</td>
+                      </tr>
+                      <tr style="border-bottom:1px solid #E2E8F0;">
+                        <td style="padding:8px 10px; font-weight:800; color:var(--primary-blue);">US-09</td>
+                        <td style="padding:8px 12px; font-weight:700;">Resp. Administración</td>
+                        <td style="padding:8px 14px;">Disponer de un repositorio digital único para contratos y anexos relacionados.</td>
+                        <td style="padding:8px 10px; text-align:center;"><span style="font-size:0.7rem; font-weight:700; background:#FEE2E2; color:#DC2626; padding:2px 8px; border-radius:4px;">Must Have</span></td>
+                        <td style="padding:8px 14px; color:var(--text-body);">Requisito estructural primario para garantizar trazabilidad y disponibilidad.</td>
+                      </tr>
+                      <tr style="border-bottom:1px solid #E2E8F0;">
+                        <td style="padding:8px 10px; font-weight:800; color:var(--primary-blue);">US-10</td>
+                        <td style="padding:8px 12px; font-weight:700;">Gerente General</td>
+                        <td style="padding:8px 14px;">Disponer de reportes consolidados de ocupación de inmuebles y rentabilidad.</td>
+                        <td style="padding:8px 10px; text-align:center;"><span style="font-size:0.7rem; font-weight:700; background:#FEF3C7; color:#B45309; padding:2px 8px; border-radius:4px;">Should Have</span></td>
+                        <td style="padding:8px 14px; color:var(--text-body);">Información de alto valor de gestión, supeditada a tener datos limpios y centralizados.</td>
+                      </tr>
+                      <tr style="border-bottom:1px solid #E2E8F0;">
+                        <td style="padding:8px 10px; font-weight:800; color:var(--primary-blue);">US-11</td>
+                        <td style="padding:8px 12px; font-weight:700;">Colaborador General</td>
+                        <td style="padding:8px 14px;">Automatizar tareas rutinarias para dedicar más tiempo a análisis y atención al cliente.</td>
+                        <td style="padding:8px 10px; text-align:center;"><span style="font-size:0.7rem; font-weight:700; background:#FEF3C7; color:#B45309; padding:2px 8px; border-radius:4px;">Should Have</span></td>
+                        <td style="padding:8px 14px; color:var(--text-body);">Objetivo clave de transformación digital (OE-03), dependiente de la estandarización.</td>
+                      </tr>
+                      <tr>
+                        <td style="padding:8px 10px; font-weight:800; color:var(--primary-blue);">US-12</td>
+                        <td style="padding:8px 12px; font-weight:700;">Gerente General</td>
+                        <td style="padding:8px 14px;">Contar con tableros de control ejecutivos accesibles en tiempo real.</td>
+                        <td style="padding:8px 10px; text-align:center;"><span style="font-size:0.7rem; font-weight:700; background:#E0F2FE; color:#0284C7; padding:2px 8px; border-radius:4px;">Could Have</span></td>
+                        <td style="padding:8px 14px; color:var(--text-body);">Aporta valor ejecutivo secundario; supeditado a completar la integración de datos previa.</td>
+                      </tr>
+                    </tbody>
+                  </table>
+                </div>
               </div>
 
               <!-- Collapsible Annex 02 -->
@@ -456,7 +1157,12 @@
 
             <!-- Card 3: Puntos Críticos de Fricción -->
             <article class="visual-slide-card">
+              <span class="story-narrative-kicker"><i class="fa-solid fa-triangle-exclamation"></i> Control Interno</span>
               <h2 class="visual-slide-title">Puntos Críticos de Riesgo Operacional</h2>
+              <div class="editorial-rhetorical-q">
+                <i class="fa-regular fa-circle-question"></i>
+                <span>¿Cuáles son las vulnerabilidades operativas no visibles que amenazan la continuidad del negocio?</span>
+              </div>
               <p class="visual-lead-text">
                 Vulnerabilidades estructurales que comprometen el control y la rentabilidad de la cartera:
               </p>
@@ -468,21 +1174,28 @@
                   <h3 style="font-size:0.9375rem; font-weight:700; color:#991B1B; margin:0 0 4px; display:flex; align-items:center; gap:8px;">
                     <i class="fa-solid fa-user-lock"></i> 1. Falta de Segregación en Control Interno
                   </h3>
-                  <p style="font-size:0.8125rem; color:#7F1D1D; margin:0; line-height:1.5;">Los mismos operadores pueden dar de alta contratos, alterar condiciones y facturar en Tango sin workflow de aprobación independiente.</p>
+                  <p style="font-size:0.8125rem; color:#7F1D1D; margin:0; line-height:1.5;">Los mismos operadores pueden dar de alta contratos, alterar condiciones y facturar en Tango sin workflow de aprobación independiente ni control de accesos segregado.</p>
                 </div>
 
                 <div style="background:#FFFBEB; border-left:4px solid #D97706; border-radius:0 var(--radius-md) var(--radius-md) 0; padding:18px 22px;">
                   <h3 style="font-size:0.9375rem; font-weight:700; color:#92400E; margin:0 0 4px; display:flex; align-items:center; gap:8px;">
-                    <i class="fa-solid fa-server"></i> 2. Dependencia Técnica Externa (Infosud IT SRL)
+                    <i class="fa-solid fa-server"></i> 2. Dependencia Técnica Crítica de Proveedor Único (Infosud IT SRL)
                   </h3>
-                  <p style="font-size:0.8125rem; color:#78350F; margin:0; line-height:1.5;">Servidores locales, mantenimiento y backups delegados en un único proveedor externo sin acuerdos de nivel de servicio (SLA) ni auditorías periódicas.</p>
+                  <p style="font-size:0.8125rem; color:#78350F; margin:0; line-height:1.5;">Infosud administra Tango Gestión y Tango Sueldos, gestiona altas de usuarios y ejecuta los respaldos. La empresa carece de personal técnico interno y de acuerdos de nivel de servicio (SLA) con penalidades, generando un riesgo severo de continuidad operativa ante cualquier contingencia.</p>
+                </div>
+
+                <div style="background:#FFF5F5; border-left:4px solid #DC2626; border-radius:0 var(--radius-md) var(--radius-md) 0; padding:18px 22px;">
+                  <h3 style="font-size:0.9375rem; font-weight:700; color:#991B1B; margin:0 0 4px; display:flex; align-items:center; gap:8px;">
+                    <i class="fa-solid fa-network-wired"></i> 3. Deuda Técnica de Infraestructura y Redes Inseguras
+                  </h3>
+                  <p style="font-size:0.8125rem; color:#7F1D1D; margin:0; line-height:1.5;">El servidor que soporta Tango es local, obsoleto y sin sistema operativo con soporte. La conectividad depende de un ISP hogareño (sin SLA corporativo), no existe firewall empresarial perimetral y la <strong>red Wi-Fi de invitados no está segmentada</strong> de la red operativa donde se procesan facturación y cobranzas de corporaciones multinacionales.</p>
                 </div>
 
                 <div style="background:var(--primary-blue-light); border-left:4px solid var(--primary-blue); border-radius:0 var(--radius-md) var(--radius-md) 0; padding:18px 22px;">
                   <h3 style="font-size:0.9375rem; font-weight:700; color:var(--primary-blue); margin:0 0 4px; display:flex; align-items:center; gap:8px;">
-                    <i class="fa-solid fa-chart-line-down"></i> 3. Brecha Digital en Oficinas AAA
+                    <i class="fa-solid fa-chart-line-down"></i> 4. Brecha Digital Frente al Estándar Corporativo AAA
                   </h3>
-                  <p style="font-size:0.8125rem; color:var(--text-body); margin:0; line-height:1.5;">Competidores directos (RAGHSA, IRSA) operan con portales corporativos y firma remota, mientras EIA gestiona clientes multinacionales en papel y planillas.</p>
+                  <p style="font-size:0.8125rem; color:var(--text-body); margin:0; line-height:1.5;">Referentes del sector en Puerto Madero (RAGHSA, IRSA, GNV Group) utilizan plataformas digitales integradas de gestión patrimonial, autoservicio para inquilinos y monitoreo en tiempo real. EIA sigue dependiendo del papel, archivos físicos y la memoria de personas clave para operar activos de alta gama.</p>
                 </div>
 
               </div>
@@ -501,27 +1214,36 @@
                       <i class="fa-solid fa-file-pdf"></i> T-02 PDF <i class="fa-solid fa-arrow-up-right-from-square" style="font-size:0.7rem;"></i>
                     </a>
                   </div>
-                  <p><strong>Riesgo de Control Interno en Tango Gestión:</strong> Actualmente, los perfiles de usuario en Tango no diferencian adecuadamente entre quién negocia, quién carga las condiciones y quién aprueba la emisión de facturas o pagos. Esto expone a la Gerencia General a desvíos en cánones pactados y demoras en el reclamo de pólizas de caución vencidas.</p>
+                  <p>El análisis de impacto demuestra que sin un repositorio centralizado y sin un criterio de aceptación del traspaso, el crecimiento de la cartera en un 20% saturaría al personal administrativo actual, requiriendo contrataciones prematuras y perpetuando la pérdida de rentabilidad por cobros tardíos de ABL.</p>
                 </div>
               </div>
             </article>
 
-            <!-- Navigation Dock with Previous and Next Phase -->
-            <div class="next-phase-dock" style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:16px;">
-              <a href="eia.html" class="btn-secondary" style="padding:10px 20px; font-size:0.875rem;">
-                <span class="arrow" style="margin-right:6px;"><i class="fa-solid fa-arrow-left"></i></span>
-                <span>Hub EIA</span>
-              </a>
-              <div style="display:flex; align-items:center; gap:18px; flex-wrap:wrap; margin-left:auto;">
-                <div class="next-phase-info" style="text-align:right;">
-                  <span class="next-phase-label">Siguiente Etapa</span>
-                  <span class="next-phase-title">2. Definiendo el cambio · Visión Destino y Escenarios</span>
-                </div>
-                <a href="2-definir-el-cambio.html" class="btn-primary">
-                  <span>Ir a Fase 02</span>
-                  <span class="arrow"><i class="fa-solid fa-arrow-right"></i></span>
-                </a>
+            <!-- Transición Narrativa del Hilo Conductor hacia Fase 02 -->
+            <div class="hilo-transition-card reveal-on-scroll">
+              <div class="hilo-transition-header">
+                <i class="fa-solid fa-link"></i>
+                <span>Hilo Conductor hacia la Fase 02</span>
               </div>
+              <h4 class="hilo-transition-title">Del Diagnóstico del Dolor a la Arquitectura de Solución</h4>
+              <p class="hilo-transition-text">
+                El diagnóstico evidenció que el problema de fondo es la inexistencia de procesos estandarizados: contratos dispersos en papel y canales informales como WhatsApp. Sin formalización ni criterios de traspaso, la operación es insostenible ante cualquier exigencia de gestión.
+              </p>
+              <div class="hilo-transition-takeaway">
+                <i class="fa-solid fa-lightbulb"></i>
+                <span><strong>El siguiente paso en la historia:</strong> En la <strong>Fase 02</strong>, Syntra diseña la Arquitectura Empresarial To-Be en 4 capas y analiza 4 escenarios posibles para dotar a la organización de procesos y estructura formal.</span>
+              </div>
+            </div>
+
+            <!-- Barra de Paginación / Siguiente Fase -->
+            <div class="phase-nav-bar">
+              <a href="eia.html" class="phase-nav-hub">
+                <i class="fa-solid fa-arrow-left"></i> Volver al Hub Ejecutivo EIA
+              </a>
+              <a href="2-definir-el-cambio.html" class="phase-nav-btn next">
+                <span>Avanzar a Fase 02: Definiendo el cambio</span>
+                <i class="fa-solid fa-arrow-right"></i>
+              </a>
             </div>
 
           </div>
@@ -531,84 +1253,213 @@
       </div>
     </section>
 
-    </div>
-    <!-- End EIA Protected Content Wrapper -->
+    <!-- Mega Midnight Blue Footer -->
+    <footer class="mega-footer" role="contentinfo">
+      <div class="footer-watermark">SYNTRA</div>
+      <div class="container">
+        
+        <div class="footer-grid">
+          
+          <div class="footer-brand-col">
+            <a href="index.html" class="brand-logo" style="color:#FFFFFF;">
+              <span class="footer-logo-wrap">
+                <img src="assets/logo-crop.png" alt="Syntra Consulting" class="footer-logo-img">
+              </span>
+            </a>
+            <p class="footer-desc">
+              Syntra Consulting es una firma de consultoría especializada creada para impulsar a las organizaciones mediante arquitectura estructurada, tecnología inteligente y ejecución pragmática.
+            </p>
+            <div class="footer-social-row">
+              <a href="#" class="social-circle-link" aria-label="LinkedIn"><i class="fa-brands fa-linkedin-in"></i></a>
+              <a href="#" class="social-circle-link" aria-label="Twitter"><i class="fa-brands fa-x-twitter"></i></a>
+              <a href="#" class="social-circle-link" aria-label="Facebook"><i class="fa-brands fa-facebook-f"></i></a>
+              <a href="#" class="social-circle-link" aria-label="Instagram"><i class="fa-brands fa-instagram"></i></a>
+            </div>
+          </div>
+
+          <div>
+            <h4 class="footer-col-title">Caso EIA</h4>
+            <ul class="footer-links-list">
+              <li class="footer-link-item"><a href="eia.html"><strong>Resumen</strong></a></li>
+              <li class="footer-link-item"><a href="1-entender-la-organizacion.html">1. Entendiendo la organización</a></li>
+              <li class="footer-link-item"><a href="2-definir-el-cambio.html">2. Definiendo el cambio</a></li>
+              <li class="footer-link-item"><a href="3-evaluar-opciones.html">3. Evaluando opciones</a></li>
+              <li class="footer-link-item"><a href="4-explorar-innovacion.html">4. Explorando innovación</a></li>
+              <li class="footer-link-item"><a href="5-cierre.html">5. Cierre & Hoja de Ruta</a></li>
+            </ul>
+          </div>
+
+          <div>
+            <h4 class="footer-col-title">Metodología Syntra</h4>
+            <ul class="footer-links-list">
+              <li class="footer-link-item"><a href="1-entender-la-organizacion.html">Diagnóstico Operativo & CMM</a></li>
+              <li class="footer-link-item"><a href="2-definir-el-cambio.html">Análisis de Brechas & Escenarios</a></li>
+              <li class="footer-link-item"><a href="3-evaluar-opciones.html">Matriz RFP Multicriterio</a></li>
+              <li class="footer-link-item"><a href="4-explorar-innovacion.html">Innovación Asistida con IA</a></li>
+              <li class="footer-link-item"><a href="5-cierre.html">Roadmap de Implementación</a></li>
+            </ul>
+          </div>
+
+          <div>
+            <h4 class="footer-col-title">Equipo Consultor</h4>
+            <p class="footer-desc" style="margin-bottom:12px;">
+              Actuación Profesional del Licenciado en Sistemas de Información · FCE - UBA.
+            </p>
+            <ul class="footer-links-list" style="font-size:0.8125rem; color:#94A3B8;">
+              <li>Germán Miño · Nicolás A. Galarza</li>
+              <li>Alan Robledo · Gustavo Vergara</li>
+              <li>Diego Escobar</li>
+            </ul>
+          </div>
+
+        </div>
+
+        <div class="footer-bottom-bar">
+          <div>Copyright 2026 · Todos los derechos reservados · Syntra Consulting</div>
+          <div class="footer-legal-links">
+            <a href="eia.html">Resumen EIA</a>
+            <a href="index.html">Inicio Syntra</a>
+          </div>
+        </div>
+
+      </div>
+    </footer>
+
+    </div><!-- End Protected Content Wrapper -->
 
   </main>
 
-  <!-- Mega Midnight Blue Footer -->
-  <footer class="mega-footer" role="contentinfo">
-    <div class="footer-watermark">SYNTRA</div>
-    <div class="container">
-      
-      <div class="footer-grid">
-        
-        <div class="footer-brand-col">
-          <a href="index.html" class="brand-logo" style="color:#FFFFFF;">
-            <span class="footer-logo-wrap">
-              <img src="assets/logo-crop.png" alt="Syntra Consulting" class="footer-logo-img">
-            </span>
-          </a>
-          <p class="footer-desc">
-            Syntra Consulting es una firma de consultoría especializada creada para impulsar a las organizaciones mediante arquitectura estructurada, tecnología inteligente y ejecución pragmática.
-          </p>
-          <div class="footer-social-row">
-            <a href="#" class="social-circle-link" aria-label="LinkedIn"><i class="fa-brands fa-linkedin-in"></i></a>
-            <a href="#" class="social-circle-link" aria-label="Twitter"><i class="fa-brands fa-x-twitter"></i></a>
-            <a href="#" class="social-circle-link" aria-label="Facebook"><i class="fa-brands fa-facebook-f"></i></a>
-            <a href="#" class="social-circle-link" aria-label="Instagram"><i class="fa-brands fa-instagram"></i></a>
-          </div>
-        </div>
+  <!-- Botón Flotante: Brújula del Caso / Guía Rápida APB -->
+  <button type="button" class="apb-compass-fab" id="apbCompassFab" aria-label="Abrir guía de navegación y glosario del caso" title="¿Cómo recorrer este caso? Abrir guía y glosario">
+    <i class="fa-solid fa-compass"></i>
+    <span>Guía del Caso</span>
+  </button>
 
-        <div>
-          <h4 class="footer-col-title">Caso EIA</h4>
-          <ul class="footer-links-list">
-            <li class="footer-link-item"><a href="eia.html"><strong>Índice General EIA</strong></a></li>
-            <li class="footer-link-item"><a href="1-entender-la-organizacion.html">1. Entendiendo la organización</a></li>
-            <li class="footer-link-item"><a href="2-definir-el-cambio.html">2. Definiendo el cambio</a></li>
-            <li class="footer-link-item"><a href="3-evaluar-opciones.html">3. Evaluando opciones</a></li>
-            <li class="footer-link-item"><a href="4-explorar-innovacion.html">4. Explorando innovación</a></li>
-            <li class="footer-link-item"><a href="5-cierre.html">5. Cierre & Hoja de Ruta</a></li>
-          </ul>
+  <!-- Modal Drawer: Brújula y Glosario APB -->
+  <div class="apb-modal-overlay" id="apbCompassModal" aria-hidden="true" role="dialog" aria-modal="true">
+    <div class="apb-modal-card">
+      <div class="apb-modal-header">
+        <div class="apb-modal-title">
+          <i class="fa-solid fa-compass" style="color:var(--accent-terracotta);"></i>
+          <span>Guía Rápida del Caso · El Hilo Conductor</span>
         </div>
-
-        <div>
-          <h4 class="footer-col-title">Metodología</h4>
-          <ul class="footer-links-list">
-            <li class="footer-link-item"><a href="1-entender-la-organizacion.html">Diagnóstico Operativo</a></li>
-            <li class="footer-link-item"><a href="2-definir-el-cambio.html">Análisis de Brechas</a></li>
-            <li class="footer-link-item"><a href="3-evaluar-opciones.html">Matriz RFP Multicriterio</a></li>
-            <li class="footer-link-item"><a href="4-explorar-innovacion.html">Casos de Uso de IA</a></li>
-            <li class="footer-link-item"><a href="5-cierre.html">Hoja de Ruta</a></li>
-          </ul>
-        </div>
-
-        <div>
-          <h4 class="footer-col-title">Newsletter</h4>
-          <p class="footer-desc" style="margin-bottom:12px;">
-            Reciba análisis ejecutivos sobre tecnología corporativa y arquitectura empresarial.
-          </p>
-          <div class="footer-newsletter-wrap">
-            <form class="newsletter-form">
-              <input type="email" class="newsletter-input" placeholder="Correo electrónico" required>
-              <button type="submit" class="newsletter-btn" aria-label="Suscribirme"><i class="fa-solid fa-arrow-right"></i></button>
-            </form>
-          </div>
-        </div>
-
+        <button type="button" class="apb-modal-close" aria-label="Cerrar guía">
+          <i class="fa-solid fa-xmark"></i>
+        </button>
       </div>
 
-      <div class="footer-bottom-bar">
-        <div>Copyright 2026 · Todos los derechos reservados · Syntra Consulting</div>
-        <div class="footer-legal-links">
-          <a href="#">Términos y Condiciones</a>
-          <a href="#">Política de Privacidad</a>
+      <p style="font-size:0.875rem; color:var(--text-body); line-height:1.55; margin-bottom:18px;">
+        Este trabajo documenta la transformación integral de <strong>Emprendimientos Inmobiliarios Arenales S.A. (Madero Este)</strong>. Para recorrerlo sin perderse, siga la secuencia lógica de preguntas:
+      </p>
+
+      <div class="apb-journey-list">
+        <a href="eia.html" class="apb-journey-item">
+          <div class="apb-journey-item-left">
+            <span class="apb-journey-num">00</span>
+            <div>
+              <span class="apb-journey-name">Resumen · Storytelling Completo</span>
+              <span class="apb-journey-sub">¿De qué se trata el caso? Visión integral de punta a punta</span>
+            </div>
+          </div>
+          <i class="fa-solid fa-chevron-right" style="font-size:0.75rem; color:var(--text-muted);"></i>
+        </a>
+
+        <a href="1-entender-la-organizacion.html" class="apb-journey-item is-current">
+          <div class="apb-journey-item-left">
+            <span class="apb-journey-num">01</span>
+            <div>
+              <span class="apb-journey-name">Fase 1 · Entendiendo la Organización (Estás aquí)</span>
+              <span class="apb-journey-sub">¿Cuál era la oportunidad de mejora? Madurez CMM 1 y fricción en contratos</span>
+            </div>
+          </div>
+          <i class="fa-solid fa-check" style="font-size:0.75rem; color:var(--accent-terracotta);"></i>
+        </a>
+
+        <a href="2-definir-el-cambio.html" class="apb-journey-item">
+          <div class="apb-journey-item-left">
+            <span class="apb-journey-num">02</span>
+            <div>
+              <span class="apb-journey-name">Fase 2 · Definiendo el Cambio</span>
+              <span class="apb-journey-sub">¿Cómo debería funcionar? Arquitectura To-Be en 4 capas</span>
+            </div>
+          </div>
+          <i class="fa-solid fa-chevron-right" style="font-size:0.75rem; color:var(--text-muted);"></i>
+        </a>
+
+        <a href="3-evaluar-opciones.html" class="apb-journey-item">
+          <div class="apb-journey-item-left">
+            <span class="apb-journey-num">03</span>
+            <div>
+              <span class="apb-journey-name">Fase 3 · Evaluando Opciones</span>
+              <span class="apb-journey-sub">¿Qué software comprar? Matriz RFP de 77 criterios y costos TCO</span>
+            </div>
+          </div>
+          <i class="fa-solid fa-chevron-right" style="font-size:0.75rem; color:var(--text-muted);"></i>
+        </a>
+
+        <a href="4-explorar-innovacion.html" class="apb-journey-item">
+          <div class="apb-journey-item-left">
+            <span class="apb-journey-num">04</span>
+            <div>
+              <span class="apb-journey-name">Fase 4 · Explorando Innovación con IA</span>
+              <span class="apb-journey-sub">¿Cómo ayuda la IA? Asistente para carga de contratos con supervisión</span>
+            </div>
+          </div>
+          <i class="fa-solid fa-chevron-right" style="font-size:0.75rem; color:var(--text-muted);"></i>
+        </a>
+
+        <a href="5-cierre.html" class="apb-journey-item">
+          <div class="apb-journey-item-left">
+            <span class="apb-journey-num">05</span>
+            <div>
+              <span class="apb-journey-name">Fase 5 · Síntesis, Cierre y Hoja de Ruta</span>
+              <span class="apb-journey-sub">¿Cuánto cuesta y cómo se ejecuta? Plan de 11 meses y 3 recomendaciones</span>
+            </div>
+          </div>
+          <i class="fa-solid fa-chevron-right" style="font-size:0.75rem; color:var(--text-muted);"></i>
+        </a>
+      </div>
+
+      <!-- Sección Desplegable: Glosario Rápido para No Expertos -->
+      <div style="border-top:1px solid var(--border-subtle); padding-top:16px;">
+        <button type="button" id="apbGlossaryToggle" style="background:none; border:none; color:var(--accent-terracotta); font-weight:700; font-size:0.8125rem; cursor:pointer; display:flex; align-items:center; gap:8px;">
+          <i class="fa-solid fa-book-bookmark"></i>
+          <span>Ver Glosario de Términos (ERP, CLM, RFP, TCO...)</span>
+        </button>
+
+        <div id="apbGlossaryContent" class="apb-glossary-grid" style="display:none;">
+          <div class="apb-glossary-item">
+            <div class="apb-glossary-term"><i class="fa-solid fa-receipt"></i> ERP (Tango Gestión)</div>
+            <p class="apb-glossary-def">Sistema contable y administrativo para emitir facturas, liquidar sueldos y llevar impuestos.</p>
+          </div>
+          <div class="apb-glossary-item">
+            <div class="apb-glossary-term"><i class="fa-solid fa-file-signature"></i> CLM (Webdox)</div>
+            <p class="apb-glossary-def">Software especializado para redactar contratos, avisar vencimientos y resguardar versiones.</p>
+          </div>
+          <div class="apb-glossary-item">
+            <div class="apb-glossary-term"><i class="fa-solid fa-scale-balanced"></i> RFP (Matriz Técnica)</div>
+            <p class="apb-glossary-def">Pliego con 77 preguntas y requerimientos para evaluar objetivamente a los proveedores.</p>
+          </div>
+          <div class="apb-glossary-item">
+            <div class="apb-glossary-term"><i class="fa-solid fa-coins"></i> TCO (Costo Total)</div>
+            <p class="apb-glossary-def">El costo real acumulado a 3 años (licencias + servidores + horas de consultoría + soporte).</p>
+          </div>
+          <div class="apb-glossary-item">
+            <div class="apb-glossary-term"><i class="fa-solid fa-layer-group"></i> CMMI / Madurez</div>
+            <p class="apb-glossary-def">Nivel 1 = tareas a ojo dependientes de la memoria. Nivel 3 = procesos estandarizados y medibles.</p>
+          </div>
+          <div class="apb-glossary-item">
+            <div class="apb-glossary-term"><i class="fa-solid fa-user-check"></i> Human-in-the-Loop</div>
+            <p class="apb-glossary-def">La IA solo lee y sugiere datos de contratos; un humano siempre valida y aprueba antes de guardar.</p>
+          </div>
         </div>
       </div>
 
     </div>
-  </footer>
+  </div>
 
   <script src="script.js"></script>
+  <script src="eia-charts.js"></script>
 </body>
 </html>
+

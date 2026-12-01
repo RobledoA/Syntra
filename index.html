@@ -38,6 +38,7 @@
   </script>
 </head>
 <body>
+  <div class="reading-progress-bar" id="readingProgressBar" aria-hidden="true"></div>
 
   <!-- Site Header -->
   <header class="site-header" role="banner">
@@ -64,9 +65,9 @@
               <i class="fa-solid fa-chevron-down" style="font-size:0.65rem;"></i>
             </a>
             <div class="nav-dropdown-menu">
-              <a href="eia.html" class="nav-dropdown-item">
-                <i class="fa-solid fa-folder-tree" style="color:var(--primary-blue);"></i>
-                <span>Índice General EIA</span>
+              <a href="eia.html" class="nav-dropdown-item" style="background:#F4E7DF; font-weight:700; color:#A95335;">
+                <i class="fa-solid fa-layer-group" style="color:#A95335;"></i>
+                <span>Resumen · Caso EIA</span>
                 <span class="nav-dropdown-badge">Hub</span>
               </a>
               <a href="1-entender-la-organizacion.html" class="nav-dropdown-item">
@@ -128,7 +129,7 @@
       <div class="ambient-glow"></div>
       <div class="container hero-grid">
         
-        <div class="hero-content">
+        <div class="hero-content reveal-on-scroll">
           <h1 class="hero-title">
             Transformamos Desafíos <span class="text-blue">en Oportunidades</span>
           </h1>
@@ -136,19 +137,16 @@
             Soluciones de consultoría estratégica y arquitectura empresarial diseñadas para elevar el rendimiento corporativo y garantizar un crecimiento sostenible.
           </p>
           <div class="hero-cta-row">
-            <a href="1-entender-la-organizacion.html" class="btn-primary">
-              <span>Explorar Metodología</span>
-              <span class="arrow"><i class="fa-solid fa-arrow-right"></i></span>
-            </a>
-            <a href="#equipo" class="btn-secondary" style="background:transparent; color:#FFFFFF; border-color:rgba(255,255,255,0.2);">
-              <span>Conocer al Equipo</span>
+            <a href="#contacto" class="btn-primary">
+              <span>Contáctenos</span>
+              <span class="arrow"><i class="fa-solid fa-arrow-down"></i></span>
             </a>
           </div>
         </div>
 
         <!-- Hero Visual Media (Ilustración limpia sola sin recuadro) -->
-        <div class="hero-visual" style="display:flex; justify-content:center; align-items:center;">
-          <img src="assets/undraw_dashboard.svg" alt="Ilustración Consultoría IT y Estrategia Syntra" style="width:100%; max-width:500px; height:auto; object-fit:contain; filter: drop-shadow(0 20px 40px rgba(0,0,0,0.4));">
+        <div class="hero-visual reveal-on-scroll reveal-delay-2">
+          <img src="assets/undraw_dashboard.svg" alt="Ilustración Consultoría IT y Estrategia Syntra" style="width:100%; max-width:580px; max-height:400px; height:auto; object-fit:contain; filter: drop-shadow(0 20px 40px rgba(0,0,0,0.4));">
         </div>
 
       </div>
@@ -157,17 +155,21 @@
     <!-- IT Consulting Services & Capabilities (Qué Hacemos) -->
     <section id="servicios" style="padding: 80px 0 60px; background:#FFFFFF;">
       <div class="container">
-        <div class="section-head text-center" style="max-width: 860px; margin: 0 auto 48px; text-align: center;">
+        <div class="section-head text-center reveal-on-scroll" style="max-width: 860px; margin: 0 auto 48px; text-align: center;">
           <h2 class="section-title">
             Qué Hacemos · Soluciones de <span class="text-blue">Consultoría Tecnológica & Arquitectura</span>
           </h2>
+          <div class="editorial-rhetorical-q" style="margin: 0 auto 16px;">
+            <i class="fa-regular fa-circle-question"></i>
+            <span>¿Cómo modernizar plataformas críticas y procesos de negocio sin frenar la operatoria diaria?</span>
+          </div>
           <p class="section-subtitle" style="max-width: 760px; margin: 0 auto;">
             Acompañamos a las organizaciones en la modernización de sus plataformas críticas. Combinamos visión estratégica de negocio con ingeniería de software de primer nivel, reduciendo riesgos operativos, acelerando la innovación y maximizando el retorno de inversión en tecnología.
           </p>
         </div>
 
         <!-- 3D Carousel: Soluciones de Consultoría -->
-        <div class="carousel-3d-wrapper" id="servicesCarousel3D" aria-roledescription="carousel" aria-label="Soluciones de Consultoría Tecnológica">
+        <div class="carousel-3d-wrapper reveal-on-scroll reveal-delay-1" id="servicesCarousel3D" aria-roledescription="carousel" aria-label="Soluciones de Consultoría Tecnológica">
           
           <!-- Flecha Izquierda -->
           <button type="button" class="carousel-3d-btn prev" aria-label="Servicio anterior" id="carousel3DPrev" title="Ver servicio anterior">
@@ -369,139 +371,48 @@
       </div>
     </section>
 
-    <!-- Methodology Overview: The 5 Strategic Phases (from Example.PNG) -->
-    <section class="process-section">
+    <!-- Case Study Spotlight: Emprendimientos Inmobiliarios Arenales S.A. (Madero Este) -->
+    <section class="case-spotlight-inline" style="padding: 10px 0 60px; background: #FFFFFF;">
       <div class="container">
-        
-        <div class="section-head">
-          <h2 class="section-title">
-            Impulsando el Crecimiento con Nuestro <span class="text-blue">Framework Metodológico</span>
-          </h2>
-          <p class="section-subtitle">
-            Recorra las 5 etapas metodológicas desarrolladas por Syntra Consulting para la transformación integral de las organizaciones:
-          </p>
-        </div>
+        <div class="reveal-on-scroll" style="background: linear-gradient(135deg, var(--accent-terracotta) 0%, #8E3F24 100%); color: #FFFFFF; border-radius: 20px; padding: clamp(26px, 3.8vw, 40px); box-shadow: 0 16px 40px rgba(169, 83, 53, 0.25); border: 1px solid rgba(255, 255, 255, 0.2); position: relative; overflow: hidden;">
+          
+          <!-- Subtle Decorative Accent Glow -->
+          <div style="position: absolute; right: -40px; top: -40px; width: 220px; height: 220px; border-radius: 50%; background: radial-gradient(circle, rgba(255, 255, 255, 0.15) 0%, transparent 70%); pointer-events: none;"></div>
 
-        <!-- 5 Interactive Step Cards linking to the 5 pages (Stackable Cards) -->
-        <div class="process-cards-stack">
-
-          <div class="process-step-card" style="--card-index: 0;">
-            <div>
-              <div class="step-num">01</div>
-              <h3 class="step-title">Entendiendo la organización · Contexto y Diagnóstico</h3>
-              <p class="step-desc">
-                Relevamiento exhaustivo del ecosistema operativo, entrevistas con actores clave, mapeo de circuitos de trabajo y diagnóstico riguroso del nivel de madurez organizacional para identificar fricciones y prioridades de cambio.
+          <div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 28px; position: relative; z-index: 1;">
+            
+            <div style="flex: 1 1 520px; max-width: 780px;">
+              <div style="display: inline-flex; align-items: center; gap: 8px; background: rgba(255, 255, 255, 0.18); border: 1px solid rgba(255, 255, 255, 0.28); border-radius: 20px; padding: 5px 14px; font-size: 0.75rem; text-transform: uppercase; letter-spacing: 0.06em; font-weight: 700; color: #FFFFFF; margin-bottom: 12px;">
+                <i class="fa-solid fa-briefcase" style="color: #F4E7DF;"></i>
+                <span>Caso de Consultoría · Emprendimientos Inmobiliarios Arenales S.A. · Madero Este</span>
+              </div>
+              
+              <h3 style="font-size: clamp(1.2rem, 1.8vw, 1.55rem); font-weight: 800; color: #FFFFFF; line-height: 1.3; margin: 0 0 10px;">
+                Diagnóstico Operativo, Arquitectura To-Be y <span style="color: #F4E7DF;">Propuesta de Selección Tecnológica</span>
+              </h3>
+              
+              <p style="font-size: 0.9375rem; color: rgba(255, 255, 255, 0.95); line-height: 1.55; margin: 0 0 16px;">
+                Para <strong>Emprendimientos Inmobiliarios Arenales S.A.</strong> (Madero Este), diagnosticamos las fricciones en la gestión de contratos corporativos y diseñamos la arquitectura destino, propusimos la adopción de <strong>Webdox CLM conectado a Tango ERP</strong> y una hoja de ruta estratégica para su implementación.
               </p>
-              <div style="margin-top:20px;">
-                <a href="1-entender-la-organizacion.html" class="btn-primary" style="padding:8px 18px; font-size:0.8125rem;">
-                  <span>Ver ejemplo de fase 01</span>
-                  <span class="arrow"><i class="fa-solid fa-arrow-right"></i></span>
-                </a>
-              </div>
-            </div>
-            <div class="step-visual" style="background: linear-gradient(145deg, #F8FAFC 0%, #F1F5F9 100%); border: 1px solid rgba(169, 83, 53, 0.2); border-radius: var(--radius-lg); padding: 28px 24px; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; gap: 8px;">
-              <div style="width: 58px; height: 58px; border-radius: 50%; background: var(--primary-blue-muted); display: flex; align-items: center; justify-content: center; color: var(--primary-blue); font-size: 1.6rem;">
-                <i class="fa-solid fa-magnifying-glass-chart"></i>
-              </div>
-              <strong style="color:var(--text-main); font-weight:700; font-size: 0.95rem;">Diagnóstico & Madurez Operativa</strong>
-              <p style="font-size:0.8125rem; color:var(--text-body); margin:0;">Mapeo integral de procesos, actores y prioridades estratégicas</p>
-            </div>
-          </div>
 
-          <div class="process-step-card" style="--card-index: 1;">
-            <div>
-              <div class="step-num">02</div>
-              <h3 class="step-title">Definiendo el cambio · Visión y Análisis de Brechas</h3>
-              <p class="step-desc">
-                Diseño y modelado de la Arquitectura Empresarial objetivo (To-Be) en cuatro capas —Negocio, Datos, Aplicaciones e Infraestructura—, identificando brechas críticas entre el estado actual y la visión futura.
-              </p>
-              <div style="margin-top:20px;">
-                <a href="2-definir-el-cambio.html" class="btn-primary" style="padding:8px 18px; font-size:0.8125rem;">
-                  <span>Ver ejemplo de fase 02</span>
-                  <span class="arrow"><i class="fa-solid fa-arrow-right"></i></span>
-                </a>
-              </div>
-            </div>
-            <div class="step-visual" style="background: linear-gradient(145deg, #F8FAFC 0%, #F1F5F9 100%); border: 1px solid rgba(169, 83, 53, 0.2); border-radius: var(--radius-lg); padding: 28px 24px; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; gap: 8px;">
-              <div style="width: 58px; height: 58px; border-radius: 50%; background: var(--primary-blue-muted); display: flex; align-items: center; justify-content: center; color: var(--primary-blue); font-size: 1.6rem;">
-                <i class="fa-solid fa-diagram-project"></i>
-              </div>
-              <strong style="color:var(--text-main); font-weight:700; font-size: 0.95rem;">Arquitectura Destino & Gaps</strong>
-              <p style="font-size:0.8125rem; color:var(--text-body); margin:0;">Diseño estructurado en 4 capas y cierre de brechas operativas</p>
-            </div>
-          </div>
+              <div style="display: flex; flex-wrap: wrap; gap: 8px 16px; font-size: 0.8125rem; color: #FFFFFF;">
+                <span style="display: inline-flex; align-items: center; gap: 6px;"><i class="fa-solid fa-magnifying-glass-chart" style="color: #F4E7DF;"></i> Diagnóstico Operativo As-Is</span>
+                <span style="display: inline-flex; align-items: center; gap: 6px;"><i class="fa-solid fa-diagram-project" style="color: #F4E7DF;"></i> Arquitectura To-Be (4 Capas)</span>
 
-          <div class="process-step-card" style="--card-index: 2;">
-            <div>
-              <div class="step-num">03</div>
-              <h3 class="step-title">Evaluando opciones · Alcance y Selección Tecnológica</h3>
-              <p class="step-desc">
-                Elaboración de pliegos de requerimientos (RFP), evaluación comparativa e independiente de soluciones y proveedores del mercado mediante matrices multicriterio ponderadas y modelos de Costo Total de Propiedad (TCO).
-              </p>
-              <div style="margin-top:20px;">
-                <a href="3-evaluar-opciones.html" class="btn-primary" style="padding:8px 18px; font-size:0.8125rem;">
-                  <span>Ver ejemplo de fase 03</span>
-                  <span class="arrow"><i class="fa-solid fa-arrow-right"></i></span>
-                </a>
+                <span style="display: inline-flex; align-items: center; gap: 6px;"><i class="fa-solid fa-route" style="color: #F4E7DF;"></i> Propuesta de Solución & Hoja de Ruta</span>
               </div>
             </div>
-            <div class="step-visual" style="background: linear-gradient(145deg, #F8FAFC 0%, #F1F5F9 100%); border: 1px solid rgba(169, 83, 53, 0.2); border-radius: var(--radius-lg); padding: 28px 24px; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; gap: 8px;">
-              <div style="width: 58px; height: 58px; border-radius: 50%; background: var(--primary-blue-muted); display: flex; align-items: center; justify-content: center; color: var(--primary-blue); font-size: 1.6rem;">
-                <i class="fa-solid fa-scale-balanced"></i>
-              </div>
-              <strong style="color:var(--text-main); font-weight:700; font-size: 0.95rem;">Matriz RFP & Análisis TCO</strong>
-              <p style="font-size:0.8125rem; color:var(--text-body); margin:0;">Evaluación multicriterio objetiva y costos proyectados</p>
-            </div>
-          </div>
 
-          <div class="process-step-card" style="--card-index: 3;">
-            <div>
-              <div class="step-num">04</div>
-              <h3 class="step-title">Explorando innovación · Automatización & Digitalización</h3>
-              <p class="step-desc">
-                Identificación y validación de tecnologías emergentes, automatización de procesos e Inteligencia Artificial aplicada mediante pruebas de concepto (PoC), bajo esquemas de supervisión y gobierno humano.
-              </p>
-              <div style="margin-top:20px;">
-                <a href="4-explorar-innovacion.html" class="btn-primary" style="padding:8px 18px; font-size:0.8125rem;">
-                  <span>Ver ejemplo de fase 04</span>
-                  <span class="arrow"><i class="fa-solid fa-arrow-right"></i></span>
-                </a>
-              </div>
+            <div style="flex: 0 0 auto;">
+              <a href="eia.html" class="btn-primary" style="background: #FFFFFF; color: var(--accent-terracotta); border: none; font-weight: 800; padding: 14px 28px; font-size: 0.9375rem; white-space: nowrap; box-shadow: 0 10px 24px rgba(0, 0, 0, 0.18);">
+                <span>Explorar caso de éxito</span>
+                <span class="arrow"><i class="fa-solid fa-arrow-right"></i></span>
+              </a>
             </div>
-            <div class="step-visual" style="background: linear-gradient(145deg, #F8FAFC 0%, #F1F5F9 100%); border: 1px solid rgba(169, 83, 53, 0.2); border-radius: var(--radius-lg); padding: 28px 24px; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; gap: 8px;">
-              <div style="width: 58px; height: 58px; border-radius: 50%; background: var(--primary-blue-muted); display: flex; align-items: center; justify-content: center; color: var(--primary-blue); font-size: 1.6rem;">
-                <i class="fa-solid fa-gears"></i>
-              </div>
-              <strong style="color:var(--text-main); font-weight:700; font-size: 0.95rem;">Innovación & IA Controlada</strong>
-              <p style="font-size:0.8125rem; color:var(--text-body); margin:0;">Pruebas de concepto, automatización y gobierno humano</p>
-            </div>
-          </div>
 
-          <div class="process-step-card" style="--card-index: 4;">
-            <div>
-              <div class="step-num">05</div>
-              <h3 class="step-title">Cierre · Síntesis y Hoja de Ruta</h3>
-              <p class="step-desc">
-                Presentación ejecutiva de resultados para la dirección, formulación de una hoja de ruta estratégica por etapas con victorias rápidas (Quick Wins), estimación presupuestaria y marco de gobernanza para la ejecución.
-              </p>
-              <div style="margin-top:20px;">
-                <a href="5-cierre.html" class="btn-primary" style="padding:8px 18px; font-size:0.8125rem;">
-                  <span>Ver ejemplo de fase 05</span>
-                  <span class="arrow"><i class="fa-solid fa-arrow-right"></i></span>
-                </a>
-              </div>
-            </div>
-            <div class="step-visual" style="background: linear-gradient(145deg, #F8FAFC 0%, #F1F5F9 100%); border: 1px solid rgba(169, 83, 53, 0.2); border-radius: var(--radius-lg); padding: 28px 24px; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; gap: 8px;">
-              <div style="width: 58px; height: 58px; border-radius: 50%; background: var(--primary-blue-muted); display: flex; align-items: center; justify-content: center; color: var(--primary-blue); font-size: 1.6rem;">
-                <i class="fa-solid fa-route"></i>
-              </div>
-              <strong style="color:var(--text-main); font-weight:700; font-size: 0.95rem;">Hoja de Ruta & Gobernanza</strong>
-              <p style="font-size:0.8125rem; color:var(--text-body); margin-top:4px;">Plan de acción estratégico, hitos clave y próximos pasos</p>
-            </div>
           </div>
 
         </div>
-
       </div>
     </section>
 
@@ -509,16 +420,16 @@
     <section id="equipo" style="padding: 80px 0; background-color: var(--bg-surface);">
       <div class="container">
         
-        <div class="section-head">
+        <div class="section-head text-center reveal-on-scroll" style="max-width: 840px; margin: 0 auto 48px; text-align: center;">
           <h2 class="section-title">
             Liderazgo & Consultores: <span class="text-blue">El Equipo de Syntra</span>
           </h2>
-          <p class="section-subtitle">
+          <p class="section-subtitle" style="max-width: 780px; margin: 0 auto;">
             Cinco consultores especializados en ingeniería de software, liderazgo de producto, análisis financiero de TI, auditoría de sistemas e inteligencia artificial aplicada a procesos.
           </p>
         </div>
 
-        <div class="team-accordion" id="teamAccordion">
+        <div class="team-accordion reveal-on-scroll reveal-delay-1" id="teamAccordion">
           
           <!-- Consultant 1 (Nicolas Galarza - Active por defecto) -->
           <article class="team-acc-card is-active" data-index="0" tabindex="0" role="button" aria-expanded="true">
@@ -720,106 +631,13 @@
       </div>
     </section>
 
-    <!-- Featured Case Study Spotlight (Emprendimientos Inmobiliarios Arenales S.A.) -->
-    <section class="case-spotlight-section">
-      <div class="container">
-        <div class="case-spotlight-card">
-          <div class="case-spotlight-grid">
-            
-            <!-- Left Column: Story & CTAs -->
-            <div>
-              <div style="display:flex; align-items:center; gap:16px; margin-bottom:18px;">
-                <div style="background:#FFFFFF; padding:10px 18px; border-radius:14px; box-shadow:0 4px 14px rgba(24,28,25,0.06); border:1px solid var(--border-subtle); display:inline-flex; align-items:center; justify-content:center;">
-                  <img src="assets/madero-calidad.png" alt="Logo Madero Este · EIA" style="height:52px; width:auto; object-fit:contain; display:block;">
-                </div>
-                <div>
-                  <span style="font-size:0.8125rem; font-weight:700; text-transform:uppercase; letter-spacing:0.08em; color:var(--primary-blue); display:block;">
-                    <i class="fa-solid fa-trophy" style="margin-right:6px; color:#D4AF37;"></i> Caso de Éxito Destacado · EIA
-                  </span>
-                  <span style="font-size:0.875rem; color:var(--text-muted); font-weight:600;">Madero Este · Puerto Madero</span>
-                </div>
-              </div>
-              <h2 style="font-size:clamp(1.75rem, 2.7vw, 2.35rem); font-weight:800; color:var(--text-main); line-height:1.25; margin-bottom:16px;">
-                Transformación Digital en <span style="color:var(--primary-blue);">Emprendimientos Inmobiliarios Arenales S.A.</span>
-              </h2>
-              <p style="font-size:0.95rem; color:var(--text-body); line-height:1.7; margin-bottom:24px;">
-                Administradora de oficinas corporativas de alta gama en los Diques 2 y 3 de <strong>Puerto Madero</strong> (Madero Este). Syntra Consulting diseñó la arquitectura destino en 4 capas, lideró una evaluación técnica y económica independiente (pliego RFP sobre 77 criterios funcionales) y concretó la integración entre <strong>Tango Gestión ERP</strong> y <strong>Webdox CLM</strong>, garantizando trazabilidad integral y cero renovaciones fuera de término.
-              </p>
-              <div style="display:flex; gap:14px; flex-wrap:wrap; align-items:center;">
-                <a href="eia.html" class="btn-primary" style="padding:12px 24px; font-size:0.875rem;">
-                  <span>Explorar Caso de Estudio EIA</span>
-                  <span class="arrow"><i class="fa-solid fa-arrow-right"></i></span>
-                </a>
-                <a href="1-entender-la-organizacion.html" class="btn-secondary" style="padding:12px 20px; font-size:0.875rem;">
-                  <span>Fase 01 Diagnóstico</span>
-                </a>
-              </div>
-            </div>
-
-            <!-- Right Column: Clean Project Deliverables (Sin recuadros excesivos) -->
-            <div style="display:flex; flex-direction:column; gap:20px; padding:6px 0;">
-              
-              <div style="display:flex; align-items:flex-start; gap:16px;">
-                <div style="width:42px; height:42px; border-radius:10px; background:var(--primary-blue-muted); display:flex; align-items:center; justify-content:center; color:var(--primary-blue); font-size:1.15rem; flex-shrink:0;">
-                  <i class="fa-solid fa-chart-line"></i>
-                </div>
-                <div>
-                  <div style="font-weight:700; font-size:1rem; color:var(--text-main);">Diagnóstico Operativo CMMI</div>
-                  <div style="font-size:0.875rem; color:var(--text-body); margin-top:3px; line-height:1.5;">Evolución de Nivel 1 (Inicial) a Nivel 3 (Estandarizado) con mapeo completo de actores y resolución de cuellos de botella.</div>
-                </div>
-              </div>
-
-              <div style="display:flex; align-items:flex-start; gap:16px;">
-                <div style="width:42px; height:42px; border-radius:10px; background:var(--primary-blue-muted); display:flex; align-items:center; justify-content:center; color:var(--primary-blue); font-size:1.15rem; flex-shrink:0;">
-                  <i class="fa-solid fa-layer-group"></i>
-                </div>
-                <div>
-                  <div style="font-weight:700; font-size:1rem; color:var(--text-main);">Arquitectura Empresarial en 4 Capas</div>
-                  <div style="font-size:0.875rem; color:var(--text-body); margin-top:3px; line-height:1.5;">Modelado estructurado de Negocio, Aplicaciones, Datos e Infraestructura para eliminar silos operativos.</div>
-                </div>
-              </div>
-
-              <div style="display:flex; align-items:flex-start; gap:16px;">
-                <div style="width:42px; height:42px; border-radius:10px; background:var(--primary-blue-muted); display:flex; align-items:center; justify-content:center; color:var(--primary-blue); font-size:1.15rem; flex-shrink:0;">
-                  <i class="fa-solid fa-scale-balanced"></i>
-                </div>
-                <div>
-                  <div style="font-weight:700; font-size:1rem; color:var(--text-main);">Matriz RFP & Selección de Software</div>
-                  <div style="font-size:0.875rem; color:var(--text-body); margin-top:3px; line-height:1.5;">Evaluación objetiva sobre 77 requerimientos ponderados y proyección de TCO a 3 años entre SaaS vs. desarrollo propio.</div>
-                </div>
-              </div>
-
-              <div style="display:flex; align-items:flex-start; gap:16px;">
-                <div style="width:42px; height:42px; border-radius:10px; background:var(--primary-blue-muted); display:flex; align-items:center; justify-content:center; color:var(--primary-blue); font-size:1.15rem; flex-shrink:0;">
-                  <i class="fa-solid fa-network-wired"></i>
-                </div>
-                <div>
-                  <div style="display:flex; align-items:center; gap:10px; flex-wrap:wrap;">
-                    <div style="font-weight:700; font-size:1rem; color:var(--text-main);">Integración Tango Gestión (Axoft) + Webdox CLM</div>
-                    <span style="display:inline-flex; align-items:center; gap:8px; background:#F8FAFC; border:1px solid var(--border-subtle); border-radius:6px; padding:3px 10px; box-shadow:0 1px 4px rgba(0,0,0,0.05);" title="Integración Tango Gestión + Webdox CLM">
-                      <img src="assets/tango-clean.png" alt="Tango Gestión" style="height:14px; width:auto; display:block;">
-                      <span style="color:#64748B; font-weight:700; font-size:0.875rem; line-height:1;">+</span>
-                      <img src="assets/Webdox.png" alt="Webdox CLM" style="height:14px; width:auto; display:block;">
-                    </span>
-                  </div>
-                  <div style="font-size:0.875rem; color:var(--text-body); margin-top:3px; line-height:1.5;">Sincronización transaccional de ~40 contratos comerciales activos sin inconsistencias ni pérdidas de facturación.</div>
-                </div>
-              </div>
-
-            </div>
-
-          </div>
-        </div>
-      </div>
-    </section>
-
     <!-- Bottom CTA Banner (Looka Cutout Style, Sin Cuadriculado) -->
     <section class="transform-cta-section">
       <div class="container">
-        <div class="transform-cta-box">
+        <div class="transform-cta-box reveal-on-scroll">
           
           <div>
-            <h2 style="font-size:clamp(1.85rem, 3vw, 2.5rem); font-weight:800; color:var(--text-main); line-height:1.2; margin-bottom:14px;">
+            <h2 style="font-size:clamp(1.4rem, 2.2vw, 1.95rem); font-weight:800; color:var(--text-main); line-height:1.2; margin-bottom:14px;">
               ¿Listo para Transformar su Organización?
             </h2>
             <p style="font-size:1rem; color:var(--text-body); line-height:1.65; margin-bottom:28px;">
@@ -844,9 +662,9 @@
     <!-- Contact Form Section (#contacto) -->
     <section id="contacto" class="contact-section" style="padding: 72px 0 96px; background: #FFFFFF; border-top: 1px solid var(--border-subtle); position: relative;">
       <div class="container">
-        <div style="max-width: 820px; margin: 0 auto; background: var(--bg-card); border: 1px solid var(--border-subtle); border-radius: var(--radius-lg); padding: clamp(28px, 4.5vw, 48px); box-shadow: 0 16px 40px rgba(11,29,58,0.06);">
+        <div class="reveal-on-scroll" style="max-width: 820px; margin: 0 auto; background: var(--bg-card); border: 1px solid var(--border-subtle); border-radius: var(--radius-lg); padding: clamp(28px, 4.5vw, 48px); box-shadow: 0 16px 40px rgba(11,29,58,0.06);">
           
-          <h2 style="font-size: clamp(1.85rem, 3vw, 2.35rem); font-weight: 800; color: var(--text-main); margin-bottom: 12px; line-height: 1.25;">
+          <h2 style="font-size: clamp(1.35rem, 2.1vw, 1.85rem); font-weight: 800; color: var(--text-main); margin-bottom: 12px; line-height: 1.25;">
             Iniciemos su Proyecto de Transformación
           </h2>
           <p style="font-size: 1rem; color: var(--text-body); line-height: 1.6; margin-bottom: 32px;">
@@ -925,7 +743,7 @@
         <div>
           <h4 class="footer-col-title">Caso EIA</h4>
           <ul class="footer-links-list">
-            <li class="footer-link-item"><a href="eia.html"><strong>Índice General EIA</strong></a></li>
+            <li class="footer-link-item"><a href="eia.html"><strong>Resumen</strong></a></li>
             <li class="footer-link-item"><a href="1-entender-la-organizacion.html">1. Entendiendo la organización</a></li>
             <li class="footer-link-item"><a href="2-definir-el-cambio.html">2. Definiendo el cambio</a></li>
             <li class="footer-link-item"><a href="3-evaluar-opciones.html">3. Evaluando opciones</a></li>
@@ -970,6 +788,135 @@
 
     </div>
   </footer>
+
+  <!-- Botón Flotante: Brújula del Caso / Guía Rápida APB -->
+  <button type="button" class="apb-compass-fab" id="apbCompassFab" aria-label="Abrir guía de navegación y glosario del caso" title="¿Cómo recorrer este caso? Abrir guía y glosario">
+    <i class="fa-solid fa-compass"></i>
+    <span>Guía del Caso</span>
+  </button>
+
+  <!-- Modal Drawer: Brújula y Glosario APB -->
+  <div class="apb-modal-overlay" id="apbCompassModal" aria-hidden="true" role="dialog" aria-modal="true">
+    <div class="apb-modal-card">
+      <div class="apb-modal-header">
+        <div class="apb-modal-title">
+          <i class="fa-solid fa-compass" style="color:var(--accent-terracotta);"></i>
+          <span>Guía Rápida del Caso · El Hilo Conductor</span>
+        </div>
+        <button type="button" class="apb-modal-close" aria-label="Cerrar guía">
+          <i class="fa-solid fa-xmark"></i>
+        </button>
+      </div>
+
+      <p style="font-size:0.875rem; color:var(--text-body); line-height:1.55; margin-bottom:18px;">
+        Este trabajo documenta la transformación integral de <strong>Emprendimientos Inmobiliarios Arenales S.A. (Madero Este)</strong>. Para recorrerlo sin perderse, siga la secuencia lógica de preguntas:
+      </p>
+
+      <div class="apb-journey-list">
+        <a href="eia.html" class="apb-journey-item">
+          <div class="apb-journey-item-left">
+            <span class="apb-journey-num">00</span>
+            <div>
+              <span class="apb-journey-name">Resumen · Storytelling Completo</span>
+              <span class="apb-journey-sub">¿De qué se trata el caso? Visión integral de punta a punta</span>
+            </div>
+          </div>
+          <i class="fa-solid fa-chevron-right" style="font-size:0.75rem; color:var(--text-muted);"></i>
+        </a>
+
+        <a href="1-entender-la-organizacion.html" class="apb-journey-item">
+          <div class="apb-journey-item-left">
+            <span class="apb-journey-num">01</span>
+            <div>
+              <span class="apb-journey-name">Fase 1 · Entendiendo la Organización</span>
+              <span class="apb-journey-sub">¿Cuál era la oportunidad de mejora? Madurez CMM 1 y fricción en contratos</span>
+            </div>
+          </div>
+          <i class="fa-solid fa-chevron-right" style="font-size:0.75rem; color:var(--text-muted);"></i>
+        </a>
+
+        <a href="2-definir-el-cambio.html" class="apb-journey-item">
+          <div class="apb-journey-item-left">
+            <span class="apb-journey-num">02</span>
+            <div>
+              <span class="apb-journey-name">Fase 2 · Definiendo el Cambio</span>
+              <span class="apb-journey-sub">¿Cómo debería funcionar? Arquitectura To-Be en 4 capas</span>
+            </div>
+          </div>
+          <i class="fa-solid fa-chevron-right" style="font-size:0.75rem; color:var(--text-muted);"></i>
+        </a>
+
+        <a href="3-evaluar-opciones.html" class="apb-journey-item">
+          <div class="apb-journey-item-left">
+            <span class="apb-journey-num">03</span>
+            <div>
+              <span class="apb-journey-name">Fase 3 · Evaluando Opciones</span>
+              <span class="apb-journey-sub">¿Qué software comprar? Matriz RFP de 77 criterios y costos TCO</span>
+            </div>
+          </div>
+          <i class="fa-solid fa-chevron-right" style="font-size:0.75rem; color:var(--text-muted);"></i>
+        </a>
+
+        <a href="4-explorar-innovacion.html" class="apb-journey-item">
+          <div class="apb-journey-item-left">
+            <span class="apb-journey-num">04</span>
+            <div>
+              <span class="apb-journey-name">Fase 4 · Explorando Innovación con IA</span>
+              <span class="apb-journey-sub">¿Cómo ayuda la IA? Asistente para carga de contratos con supervisión</span>
+            </div>
+          </div>
+          <i class="fa-solid fa-chevron-right" style="font-size:0.75rem; color:var(--text-muted);"></i>
+        </a>
+
+        <a href="5-cierre.html" class="apb-journey-item">
+          <div class="apb-journey-item-left">
+            <span class="apb-journey-num">05</span>
+            <div>
+              <span class="apb-journey-name">Fase 5 · Síntesis, Cierre y Hoja de Ruta</span>
+              <span class="apb-journey-sub">¿Cuánto cuesta y cómo se ejecuta? Plan de 11 meses y 3 recomendaciones</span>
+            </div>
+          </div>
+          <i class="fa-solid fa-chevron-right" style="font-size:0.75rem; color:var(--text-muted);"></i>
+        </a>
+      </div>
+
+      <!-- Sección Desplegable: Glosario Rápido para No Expertos -->
+      <div style="border-top:1px solid var(--border-subtle); padding-top:16px;">
+        <button type="button" id="apbGlossaryToggle" style="background:none; border:none; color:var(--accent-terracotta); font-weight:700; font-size:0.8125rem; cursor:pointer; display:flex; align-items:center; gap:8px;">
+          <i class="fa-solid fa-book-bookmark"></i>
+          <span>Ver Glosario de Términos (ERP, CLM, RFP, TCO...)</span>
+        </button>
+
+        <div id="apbGlossaryContent" class="apb-glossary-grid" style="display:none;">
+          <div class="apb-glossary-item">
+            <div class="apb-glossary-term"><i class="fa-solid fa-receipt"></i> ERP (Tango Gestión)</div>
+            <p class="apb-glossary-def">Sistema contable y administrativo para emitir facturas, liquidar sueldos y llevar impuestos.</p>
+          </div>
+          <div class="apb-glossary-item">
+            <div class="apb-glossary-term"><i class="fa-solid fa-file-signature"></i> CLM (Webdox)</div>
+            <p class="apb-glossary-def">Software especializado para redactar contratos, avisar vencimientos y resguardar versiones.</p>
+          </div>
+          <div class="apb-glossary-item">
+            <div class="apb-glossary-term"><i class="fa-solid fa-scale-balanced"></i> RFP (Matriz Técnica)</div>
+            <p class="apb-glossary-def">Pliego con 77 preguntas y requerimientos para evaluar objetivamente a los proveedores.</p>
+          </div>
+          <div class="apb-glossary-item">
+            <div class="apb-glossary-term"><i class="fa-solid fa-coins"></i> TCO (Costo Total)</div>
+            <p class="apb-glossary-def">El costo real acumulado a 3 años (licencias + servidores + horas de consultoría + soporte).</p>
+          </div>
+          <div class="apb-glossary-item">
+            <div class="apb-glossary-term"><i class="fa-solid fa-layer-group"></i> CMMI / Madurez</div>
+            <p class="apb-glossary-def">Nivel 1 = tareas a ojo dependientes de la memoria. Nivel 3 = procesos estandarizados y medibles.</p>
+          </div>
+          <div class="apb-glossary-item">
+            <div class="apb-glossary-term"><i class="fa-solid fa-user-check"></i> Human-in-the-Loop</div>
+            <p class="apb-glossary-def">La IA solo lee y sugiere datos de contratos; un humano siempre valida y aprueba antes de guardar.</p>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
 
   <script src="script.js"></script>
 </body>

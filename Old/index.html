@@ -1,0 +1,995 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Syntra Consulting · Inicio & Presentación del Equipo</title>
+  <meta name="description" content="Syntra Consulting: Transformamos desafíos operativos en oportunidades de crecimiento sostenible. Conoce a nuestro equipo multidisciplinario y nuestra metodología de transformación.">
+  
+  <!-- Font Awesome Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+  <!-- Google Fonts: Montserrat Exclusivamente -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,300;1,400;1,500;1,600;1,700&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="styles.css">
+  <link rel="icon" type="image/svg+xml" href="assets/logo-symbol.svg">
+
+  <!-- EIA Session Fast Auth Guard (Anti-Flicker) -->
+  <script>
+    (function() {
+      function checkAuth() {
+        var c = document.cookie.split(';');
+        for (var i = 0; i < c.length; i++) {
+          var pair = c[i].trim().split('=');
+          if (pair[0] === 'eia_session' && pair[1] === 'authenticated') return true;
+        }
+        try { if (localStorage.getItem('eia_session') === 'authenticated') return true; } catch(e){}
+        return false;
+      }
+      if (checkAuth()) {
+        document.documentElement.classList.add('eia-auth-granted');
+      } else {
+        document.documentElement.classList.add('eia-auth-denied');
+      }
+    })();
+  </script>
+</head>
+<body>
+
+  <!-- Barra de Notificación de Reentrega Oficial -->
+  <div style="background: linear-gradient(90deg, #181C19 0%, #2E3A31 100%); color:#FFFFFF; padding:10px 0; font-size:0.8125rem; border-bottom:1px solid rgba(255,255,255,0.1); position:relative; z-index:1000;">
+    <div class="container" style="display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:10px;">
+      <div style="display:flex; align-items:center; gap:8px;">
+        <span style="background:#A95335; color:#FFF; padding:2px 8px; border-radius:4px; font-weight:700; font-size:0.7rem; text-transform:uppercase;"><i class="fa-solid fa-certificate"></i> Reentrega Oficial</span>
+        <span><strong>Caso EIA · Versión Autocontenida (Diciembre 2026):</strong> Storytelling completo con cliente, procesos y Objetivos Estratégicos.</span>
+      </div>
+      <a href="eia-completo/eia.html" style="background:#A95335; color:#FFF; padding:5px 14px; border-radius:6px; text-decoration:none; font-weight:700; font-size:0.75rem; display:inline-flex; align-items:center; gap:6px; transition:opacity 0.2s ease;">
+        <span>Ver Storytelling Completo</span>
+        <i class="fa-solid fa-arrow-right"></i>
+      </a>
+    </div>
+  </div>
+
+  <!-- Site Header -->
+  <header class="site-header" role="banner">
+    <div class="container header-inner">
+      
+      <!-- Brand Logo -->
+      <a href="index.html" class="brand-logo" aria-label="Syntra Consulting Inicio">
+        <img src="assets/logo-symbol.svg" alt="Syntra" class="brand-logo-symbol">
+        <span class="brand-logo-text">Syntra</span>
+      </a>
+
+      <!-- Navigation Menu with EIA Dropdown -->
+      <nav class="nav-container" role="navigation" aria-label="Navegación principal">
+        <ul class="nav-menu">
+          <li><a href="index.html" class="nav-link active">Inicio</a></li>
+          <li><a href="index.html#servicios" class="nav-link">Servicios</a></li>
+          <li><a href="index.html#equipo" class="nav-link">Equipo</a></li>
+          <li><a href="index.html#contacto" class="nav-link">Contacto</a></li>
+          
+          <!-- EIA Dropdown Hub -->
+          <li class="nav-item-dropdown">
+            <a href="eia.html" class="nav-link">
+              <span>EIA</span>
+              <i class="fa-solid fa-chevron-down" style="font-size:0.65rem;"></i>
+            </a>
+            <div class="nav-dropdown-menu">
+              <a href="eia-completo/eia.html" class="nav-dropdown-item" style="background:#F4E7DF; font-weight:700; color:#A95335;">
+                <i class="fa-solid fa-sparkles" style="color:#A95335;"></i>
+                <span>Reentrega Oficial (Completo)</span>
+                <span class="nav-dropdown-badge" style="background:#A95335; color:#fff;">Nuevo</span>
+              </a>
+              <a href="eia.html" class="nav-dropdown-item">
+                <i class="fa-solid fa-folder-tree" style="color:var(--primary-blue);"></i>
+                <span>Índice General EIA</span>
+                <span class="nav-dropdown-badge">Hub</span>
+              </a>
+              <a href="1-entender-la-organizacion.html" class="nav-dropdown-item">
+                <i class="fa-solid fa-magnifying-glass-chart"></i>
+                <span>1. Entendiendo la organización</span>
+              </a>
+              <a href="2-definir-el-cambio.html" class="nav-dropdown-item">
+                <i class="fa-solid fa-bullseye"></i>
+                <span>2. Definiendo el cambio</span>
+              </a>
+              <a href="3-evaluar-opciones.html" class="nav-dropdown-item">
+                <i class="fa-solid fa-scale-balanced"></i>
+                <span>3. Evaluando opciones</span>
+              </a>
+              <a href="4-explorar-innovacion.html" class="nav-dropdown-item">
+                <i class="fa-solid fa-robot"></i>
+                <span>4. Explorando innovación</span>
+              </a>
+              <a href="5-cierre.html" class="nav-dropdown-item">
+                <i class="fa-solid fa-flag-checkered"></i>
+                <span>5. Síntesis, Cierre y Hoja de Ruta</span>
+              </a>
+              <button type="button" class="nav-dropdown-item nav-dropdown-logout eia-logout-btn" title="Cerrar sesión de EIA">
+                <i class="fa-solid fa-arrow-right-from-bracket"></i>
+                <span>Cerrar sesión EIA</span>
+              </button>
+            </div>
+          </li>
+        </ul>
+      </nav>
+
+      <!-- Actions -->
+      <div class="header-actions">
+        <button type="button" class="nav-logout-btn eia-logout-btn" title="Cerrar sesión de EIA" aria-label="Cerrar sesión de EIA">
+          <i class="fa-solid fa-arrow-right-from-bracket"></i>
+          <span>Cerrar sesión</span>
+        </button>
+
+        <button class="mobile-toggle" aria-label="Abrir menú" aria-expanded="false">
+          <span></span>
+          <span></span>
+          <span></span>
+        </button>
+      </div>
+
+    </div>
+  </header>
+
+  <!-- Main Content -->
+  <main>
+
+    <!-- Hero Section (Looka Home / About Style, Sin Cuadriculado) -->
+    <section class="hero-section dark">
+      <!-- Background Video in Loop & Grayscale with Brand Color Cover Overlay -->
+      <video class="hero-video-bg" autoplay muted loop playsinline preload="auto">
+        <source src="MS.mp4" type="video/mp4">
+      </video>
+      <div class="hero-video-cover"></div>
+      <div class="ambient-glow"></div>
+      <div class="container hero-grid">
+        
+        <div class="hero-content">
+          <h1 class="hero-title">
+            Transformamos Desafíos <span class="text-blue">en Oportunidades</span>
+          </h1>
+          <p class="hero-lead">
+            Soluciones de consultoría estratégica y arquitectura empresarial diseñadas para elevar el rendimiento corporativo y garantizar un crecimiento sostenible.
+          </p>
+          <div class="hero-cta-row">
+            <a href="1-entender-la-organizacion.html" class="btn-primary">
+              <span>Explorar Metodología</span>
+              <span class="arrow"><i class="fa-solid fa-arrow-right"></i></span>
+            </a>
+            <a href="#equipo" class="btn-secondary" style="background:transparent; color:#FFFFFF; border-color:rgba(255,255,255,0.2);">
+              <span>Conocer al Equipo</span>
+            </a>
+          </div>
+        </div>
+
+        <!-- Hero Visual Media (Ilustración limpia sola sin recuadro) -->
+        <div class="hero-visual" style="display:flex; justify-content:center; align-items:center;">
+          <img src="assets/undraw_dashboard.svg" alt="Ilustración Consultoría IT y Estrategia Syntra" style="width:100%; max-width:500px; height:auto; object-fit:contain; filter: drop-shadow(0 20px 40px rgba(0,0,0,0.4));">
+        </div>
+
+      </div>
+    </section>
+
+    <!-- IT Consulting Services & Capabilities (Qué Hacemos) -->
+    <section id="servicios" style="padding: 80px 0 60px; background:#FFFFFF;">
+      <div class="container">
+        <div class="section-head text-center" style="max-width: 860px; margin: 0 auto 48px; text-align: center;">
+          <h2 class="section-title">
+            Qué Hacemos · Soluciones de <span class="text-blue">Consultoría Tecnológica & Arquitectura</span>
+          </h2>
+          <p class="section-subtitle" style="max-width: 760px; margin: 0 auto;">
+            Acompañamos a las organizaciones en la modernización de sus plataformas críticas. Combinamos visión estratégica de negocio con ingeniería de software de primer nivel, reduciendo riesgos operativos, acelerando la innovación y maximizando el retorno de inversión en tecnología.
+          </p>
+        </div>
+
+        <!-- 3D Carousel: Soluciones de Consultoría -->
+        <div class="carousel-3d-wrapper" id="servicesCarousel3D" aria-roledescription="carousel" aria-label="Soluciones de Consultoría Tecnológica">
+          
+          <!-- Flecha Izquierda -->
+          <button type="button" class="carousel-3d-btn prev" aria-label="Servicio anterior" id="carousel3DPrev" title="Ver servicio anterior">
+            <i class="fa-solid fa-chevron-left"></i>
+          </button>
+
+          <!-- Escenario 3D -->
+          <div class="carousel-3d-stage" id="carousel3DStage">
+            <div class="carousel-3d-track" id="carousel3DTrack">
+
+              <!-- Card 1: Enterprise Architecture -->
+              <div class="service-card-clean carousel-3d-card is-active" data-index="0">
+                <div class="service-icon-box">
+                  <i class="fa-solid fa-network-wired"></i>
+                </div>
+                <h3 style="font-size:1.15rem; font-weight:700; color:var(--text-main); margin-bottom:6px;">
+                  Arquitectura Empresarial & Sistemas Core
+                </h3>
+                <ul class="service-check-list">
+                  <li class="service-check-item">
+                    <i class="fa-solid fa-circle-check"></i>
+                    <span>Diagnóstico de madurez CMMI y relevamiento de procesos As-Is.</span>
+                  </li>
+                  <li class="service-check-item">
+                    <i class="fa-solid fa-circle-check"></i>
+                    <span>Diseño de Arquitectura Destino To-Be en 4 capas (Negocio, Apps, Datos e Infra).</span>
+                  </li>
+                  <li class="service-check-item">
+                    <i class="fa-solid fa-circle-check"></i>
+                    <span>Desacople de monolitos y modernización de plataformas legacy.</span>
+                  </li>
+                  <li class="service-check-item">
+                    <i class="fa-solid fa-circle-check"></i>
+                    <span>Integración de ERPs líderes (SAP, Calipso, Axoft Tango) vía APIs y eventos.</span>
+                  </li>
+                </ul>
+              </div>
+
+              <!-- Card 2: Evaluación Tecnológica, RFP & TCO -->
+              <div class="service-card-clean carousel-3d-card" data-index="1">
+                <div class="service-icon-box">
+                  <i class="fa-solid fa-scale-balanced"></i>
+                </div>
+                <h3 style="font-size:1.15rem; font-weight:700; color:var(--text-main); margin-bottom:6px;">
+                  Evaluación Tecnológica, RFP & Análisis TCO
+                </h3>
+                <ul class="service-check-list">
+                  <li class="service-check-item">
+                    <i class="fa-solid fa-circle-check"></i>
+                    <span>Confección de pliegos técnicos y requerimientos funcionales RFP.</span>
+                  </li>
+                  <li class="service-check-item">
+                    <i class="fa-solid fa-circle-check"></i>
+                    <span>Evaluación multicriterio independiente.</span>
+                  </li>
+                  <li class="service-check-item">
+                    <i class="fa-solid fa-circle-check"></i>
+                    <span>Modelado de Costo Total de Propiedad (TCO a 3 y 5 años).</span>
+                  </li>
+                  <li class="service-check-item">
+                    <i class="fa-solid fa-circle-check"></i>
+                    <span>Negociación técnica imparcial y selección de proveedores SaaS.</span>
+                  </li>
+                </ul>
+              </div>
+
+              <!-- Card 3: Automatización de Procesos -->
+              <div class="service-card-clean carousel-3d-card" data-index="2">
+                <div class="service-icon-box">
+                  <i class="fa-solid fa-gears"></i>
+                </div>
+                <h3 style="font-size:1.15rem; font-weight:700; color:var(--text-main); margin-bottom:6px;">
+                  Automatización de Procesos & Flujos de Trabajo
+                </h3>
+                <ul class="service-check-list">
+                  <li class="service-check-item">
+                    <i class="fa-solid fa-circle-check"></i>
+                    <span>Mapeo y reingeniería de circuitos operativos manuales y repetitivos.</span>
+                  </li>
+                  <li class="service-check-item">
+                    <i class="fa-solid fa-circle-check"></i>
+                    <span>Diseño de flujos automatizados de aprobación, alertas y validaciones.</span>
+                  </li>
+                  <li class="service-check-item">
+                    <i class="fa-solid fa-circle-check"></i>
+                    <span>Interoperabilidad y sincronización fluida entre sistemas dispares.</span>
+                  </li>
+                  <li class="service-check-item">
+                    <i class="fa-solid fa-circle-check"></i>
+                    <span>Reducción drástica de tiempos de ciclo y eliminación de errores de carga.</span>
+                  </li>
+                </ul>
+              </div>
+
+              <!-- Card 4: Inteligencia Artificial -->
+              <div class="service-card-clean carousel-3d-card" data-index="3">
+                <div class="service-icon-box">
+                  <i class="fa-solid fa-brain"></i>
+                </div>
+                <h3 style="font-size:1.15rem; font-weight:700; color:var(--text-main); margin-bottom:6px;">
+                  Inteligencia Artificial & Soluciones Cognitivas
+                </h3>
+                <ul class="service-check-list">
+                  <li class="service-check-item">
+                    <i class="fa-solid fa-circle-check"></i>
+                    <span>Identificación de casos de uso de IA Generativa con retorno medible.</span>
+                  </li>
+                  <li class="service-check-item">
+                    <i class="fa-solid fa-circle-check"></i>
+                    <span>Protocolos de supervisión humana obligatoria (Human-in-the-Loop).</span>
+                  </li>
+                  <li class="service-check-item">
+                    <i class="fa-solid fa-circle-check"></i>
+                    <span>Pruebas de concepto técnicas (PoC) y validación de exactitud cuantitativa.</span>
+                  </li>
+                </ul>
+              </div>
+
+              <!-- Card 5: Asesoramiento Estratégico -->
+              <div class="service-card-clean carousel-3d-card" data-index="4">
+                <div class="service-icon-box">
+                  <i class="fa-solid fa-chess"></i>
+                </div>
+                <h3 style="font-size:1.15rem; font-weight:700; color:var(--text-main); margin-bottom:6px;">
+                  Asesoramiento Estratégico & Gobierno de TI
+                </h3>
+                <ul class="service-check-list">
+                  <li class="service-check-item">
+                    <i class="fa-solid fa-circle-check"></i>
+                    <span>Consultoría de dirección tecnológica para comités ejecutivos y Directorio.</span>
+                  </li>
+                  <li class="service-check-item">
+                    <i class="fa-solid fa-circle-check"></i>
+                    <span>Alineación de iniciativas de IT con los objetivos estratégicos del negocio.</span>
+                  </li>
+                  <li class="service-check-item">
+                    <i class="fa-solid fa-circle-check"></i>
+                    <span>Marcos de gobernanza corporativa, priorización de proyectos y presupuestos.</span>
+                  </li>
+                  <li class="service-check-item">
+                    <i class="fa-solid fa-circle-check"></i>
+                    <span>Diseño de hojas de ruta de transformación y planes directores de sistemas.</span>
+                  </li>
+                </ul>
+              </div>
+
+              <!-- Card 6: Change Management -->
+              <div class="service-card-clean carousel-3d-card" data-index="5">
+                <div class="service-icon-box">
+                  <i class="fa-solid fa-users-gear"></i>
+                </div>
+                <h3 style="font-size:1.15rem; font-weight:700; color:var(--text-main); margin-bottom:6px;">
+                  Gestión del Cambio Organizacional & Adopción
+                </h3>
+                <ul class="service-check-list">
+                  <li class="service-check-item">
+                    <i class="fa-solid fa-circle-check"></i>
+                    <span>Estrategia de transición y mitigación de fricción operativa en equipos.</span>
+                  </li>
+                  <li class="service-check-item">
+                    <i class="fa-solid fa-circle-check"></i>
+                    <span>Programas de capacitación práctica orientados por roles de usuario.</span>
+                  </li>
+                  <li class="service-check-item">
+                    <i class="fa-solid fa-circle-check"></i>
+                    <span>Elaboración de manuales ejecutivos y guías de soporte interactivo.</span>
+                  </li>
+                  <li class="service-check-item">
+                    <i class="fa-solid fa-circle-check"></i>
+                    <span>Métricas de adopción tecnológica y ciclos de mejora continua.</span>
+                  </li>
+                </ul>
+              </div>
+
+            </div>
+          </div>
+
+          <!-- Flecha Derecha -->
+          <button type="button" class="carousel-3d-btn next" aria-label="Siguiente servicio" id="carousel3DNext" title="Ver siguiente servicio">
+            <i class="fa-solid fa-chevron-right"></i>
+          </button>
+
+          <!-- Paginación de Puntos -->
+          <div class="carousel-3d-dots" id="carousel3DDots" role="tablist" aria-label="Selector de servicio">
+            <button type="button" class="carousel-3d-dot is-active" data-slide="0" aria-label="1. Arquitectura Empresarial" role="tab" aria-selected="true"></button>
+            <button type="button" class="carousel-3d-dot" data-slide="1" aria-label="2. Evaluación Tecnológica y RFP" role="tab" aria-selected="false"></button>
+            <button type="button" class="carousel-3d-dot" data-slide="2" aria-label="3. Automatización de Procesos" role="tab" aria-selected="false"></button>
+            <button type="button" class="carousel-3d-dot" data-slide="3" aria-label="4. Inteligencia Artificial" role="tab" aria-selected="false"></button>
+            <button type="button" class="carousel-3d-dot" data-slide="4" aria-label="5. Asesoramiento Estratégico" role="tab" aria-selected="false"></button>
+            <button type="button" class="carousel-3d-dot" data-slide="5" aria-label="6. Gestión del Cambio" role="tab" aria-selected="false"></button>
+          </div>
+
+          <!-- Indicador táctil en mobile -->
+          <div class="carousel-3d-swipe-hint">
+            <i class="fa-solid fa-arrows-left-right"></i> Deslice con el dedo o use las flechas
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- Methodology Overview: The 5 Strategic Phases (from Example.PNG) -->
+    <section class="process-section">
+      <div class="container">
+        
+        <div class="section-head">
+          <h2 class="section-title">
+            Impulsando el Crecimiento con Nuestro <span class="text-blue">Framework Metodológico</span>
+          </h2>
+          <p class="section-subtitle">
+            Recorra las 5 etapas metodológicas desarrolladas por Syntra Consulting para la transformación integral de las organizaciones:
+          </p>
+        </div>
+
+        <!-- 5 Interactive Step Cards linking to the 5 pages (Stackable Cards) -->
+        <div class="process-cards-stack">
+
+          <div class="process-step-card" style="--card-index: 0;">
+            <div>
+              <div class="step-num">01</div>
+              <h3 class="step-title">Entendiendo la organización · Contexto y Diagnóstico</h3>
+              <p class="step-desc">
+                Relevamiento exhaustivo del ecosistema operativo, entrevistas con actores clave, mapeo de circuitos de trabajo y diagnóstico riguroso del nivel de madurez organizacional para identificar fricciones y prioridades de cambio.
+              </p>
+              <div style="margin-top:20px;">
+                <a href="1-entender-la-organizacion.html" class="btn-primary" style="padding:8px 18px; font-size:0.8125rem;">
+                  <span>Ver ejemplo de fase 01</span>
+                  <span class="arrow"><i class="fa-solid fa-arrow-right"></i></span>
+                </a>
+              </div>
+            </div>
+            <div class="step-visual" style="background: linear-gradient(145deg, #F8FAFC 0%, #F1F5F9 100%); border: 1px solid rgba(169, 83, 53, 0.2); border-radius: var(--radius-lg); padding: 28px 24px; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; gap: 8px;">
+              <div style="width: 58px; height: 58px; border-radius: 50%; background: var(--primary-blue-muted); display: flex; align-items: center; justify-content: center; color: var(--primary-blue); font-size: 1.6rem;">
+                <i class="fa-solid fa-magnifying-glass-chart"></i>
+              </div>
+              <strong style="color:var(--text-main); font-weight:700; font-size: 0.95rem;">Diagnóstico & Madurez Operativa</strong>
+              <p style="font-size:0.8125rem; color:var(--text-body); margin:0;">Mapeo integral de procesos, actores y prioridades estratégicas</p>
+            </div>
+          </div>
+
+          <div class="process-step-card" style="--card-index: 1;">
+            <div>
+              <div class="step-num">02</div>
+              <h3 class="step-title">Definiendo el cambio · Visión y Análisis de Brechas</h3>
+              <p class="step-desc">
+                Diseño y modelado de la Arquitectura Empresarial objetivo (To-Be) en cuatro capas —Negocio, Datos, Aplicaciones e Infraestructura—, identificando brechas críticas entre el estado actual y la visión futura.
+              </p>
+              <div style="margin-top:20px;">
+                <a href="2-definir-el-cambio.html" class="btn-primary" style="padding:8px 18px; font-size:0.8125rem;">
+                  <span>Ver ejemplo de fase 02</span>
+                  <span class="arrow"><i class="fa-solid fa-arrow-right"></i></span>
+                </a>
+              </div>
+            </div>
+            <div class="step-visual" style="background: linear-gradient(145deg, #F8FAFC 0%, #F1F5F9 100%); border: 1px solid rgba(169, 83, 53, 0.2); border-radius: var(--radius-lg); padding: 28px 24px; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; gap: 8px;">
+              <div style="width: 58px; height: 58px; border-radius: 50%; background: var(--primary-blue-muted); display: flex; align-items: center; justify-content: center; color: var(--primary-blue); font-size: 1.6rem;">
+                <i class="fa-solid fa-diagram-project"></i>
+              </div>
+              <strong style="color:var(--text-main); font-weight:700; font-size: 0.95rem;">Arquitectura Destino & Gaps</strong>
+              <p style="font-size:0.8125rem; color:var(--text-body); margin:0;">Diseño estructurado en 4 capas y cierre de brechas operativas</p>
+            </div>
+          </div>
+
+          <div class="process-step-card" style="--card-index: 2;">
+            <div>
+              <div class="step-num">03</div>
+              <h3 class="step-title">Evaluando opciones · Alcance y Selección Tecnológica</h3>
+              <p class="step-desc">
+                Elaboración de pliegos de requerimientos (RFP), evaluación comparativa e independiente de soluciones y proveedores del mercado mediante matrices multicriterio ponderadas y modelos de Costo Total de Propiedad (TCO).
+              </p>
+              <div style="margin-top:20px;">
+                <a href="3-evaluar-opciones.html" class="btn-primary" style="padding:8px 18px; font-size:0.8125rem;">
+                  <span>Ver ejemplo de fase 03</span>
+                  <span class="arrow"><i class="fa-solid fa-arrow-right"></i></span>
+                </a>
+              </div>
+            </div>
+            <div class="step-visual" style="background: linear-gradient(145deg, #F8FAFC 0%, #F1F5F9 100%); border: 1px solid rgba(169, 83, 53, 0.2); border-radius: var(--radius-lg); padding: 28px 24px; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; gap: 8px;">
+              <div style="width: 58px; height: 58px; border-radius: 50%; background: var(--primary-blue-muted); display: flex; align-items: center; justify-content: center; color: var(--primary-blue); font-size: 1.6rem;">
+                <i class="fa-solid fa-scale-balanced"></i>
+              </div>
+              <strong style="color:var(--text-main); font-weight:700; font-size: 0.95rem;">Matriz RFP & Análisis TCO</strong>
+              <p style="font-size:0.8125rem; color:var(--text-body); margin:0;">Evaluación multicriterio objetiva y costos proyectados</p>
+            </div>
+          </div>
+
+          <div class="process-step-card" style="--card-index: 3;">
+            <div>
+              <div class="step-num">04</div>
+              <h3 class="step-title">Explorando innovación · Automatización & Digitalización</h3>
+              <p class="step-desc">
+                Identificación y validación de tecnologías emergentes, automatización de procesos e Inteligencia Artificial aplicada mediante pruebas de concepto (PoC), bajo esquemas de supervisión y gobierno humano.
+              </p>
+              <div style="margin-top:20px;">
+                <a href="4-explorar-innovacion.html" class="btn-primary" style="padding:8px 18px; font-size:0.8125rem;">
+                  <span>Ver ejemplo de fase 04</span>
+                  <span class="arrow"><i class="fa-solid fa-arrow-right"></i></span>
+                </a>
+              </div>
+            </div>
+            <div class="step-visual" style="background: linear-gradient(145deg, #F8FAFC 0%, #F1F5F9 100%); border: 1px solid rgba(169, 83, 53, 0.2); border-radius: var(--radius-lg); padding: 28px 24px; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; gap: 8px;">
+              <div style="width: 58px; height: 58px; border-radius: 50%; background: var(--primary-blue-muted); display: flex; align-items: center; justify-content: center; color: var(--primary-blue); font-size: 1.6rem;">
+                <i class="fa-solid fa-gears"></i>
+              </div>
+              <strong style="color:var(--text-main); font-weight:700; font-size: 0.95rem;">Innovación & IA Controlada</strong>
+              <p style="font-size:0.8125rem; color:var(--text-body); margin:0;">Pruebas de concepto, automatización y gobierno humano</p>
+            </div>
+          </div>
+
+          <div class="process-step-card" style="--card-index: 4;">
+            <div>
+              <div class="step-num">05</div>
+              <h3 class="step-title">Cierre · Síntesis y Hoja de Ruta</h3>
+              <p class="step-desc">
+                Presentación ejecutiva de resultados para la dirección, formulación de una hoja de ruta estratégica por etapas con victorias rápidas (Quick Wins), estimación presupuestaria y marco de gobernanza para la ejecución.
+              </p>
+              <div style="margin-top:20px;">
+                <a href="5-cierre.html" class="btn-primary" style="padding:8px 18px; font-size:0.8125rem;">
+                  <span>Ver ejemplo de fase 05</span>
+                  <span class="arrow"><i class="fa-solid fa-arrow-right"></i></span>
+                </a>
+              </div>
+            </div>
+            <div class="step-visual" style="background: linear-gradient(145deg, #F8FAFC 0%, #F1F5F9 100%); border: 1px solid rgba(169, 83, 53, 0.2); border-radius: var(--radius-lg); padding: 28px 24px; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; gap: 8px;">
+              <div style="width: 58px; height: 58px; border-radius: 50%; background: var(--primary-blue-muted); display: flex; align-items: center; justify-content: center; color: var(--primary-blue); font-size: 1.6rem;">
+                <i class="fa-solid fa-route"></i>
+              </div>
+              <strong style="color:var(--text-main); font-weight:700; font-size: 0.95rem;">Hoja de Ruta & Gobernanza</strong>
+              <p style="font-size:0.8125rem; color:var(--text-body); margin-top:4px;">Plan de acción estratégico, hitos clave y próximos pasos</p>
+            </div>
+          </div>
+
+        </div>
+
+      </div>
+    </section>
+
+    <!-- Expert Team Section (Syntra Consulting Dream Team) -->
+    <section id="equipo" style="padding: 80px 0; background-color: var(--bg-surface);">
+      <div class="container">
+        
+        <div class="section-head">
+          <h2 class="section-title">
+            Liderazgo & Consultores: <span class="text-blue">El Equipo de Syntra</span>
+          </h2>
+          <p class="section-subtitle">
+            Cinco consultores especializados en ingeniería de software, liderazgo de producto, análisis financiero de TI, auditoría de sistemas e inteligencia artificial aplicada a procesos.
+          </p>
+        </div>
+
+        <div class="team-accordion" id="teamAccordion">
+          
+          <!-- Consultant 1 (Nicolas Galarza - Active por defecto) -->
+          <article class="team-acc-card is-active" data-index="0" tabindex="0" role="button" aria-expanded="true">
+            <div class="team-acc-pill">
+              <img src="assets/avatar_nicolas.svg" alt="Nicolas Galarza" class="team-acc-pill-img" loading="lazy">
+              <div class="team-acc-pill-info">
+                <span class="team-acc-pill-name">Nicolas Galarza</span>
+                <span class="team-acc-pill-role">Auditor TI</span>
+              </div>
+              <i class="fa-solid fa-chevron-down team-acc-pill-chevron" aria-hidden="true"></i>
+            </div>
+            <div class="team-acc-expanded">
+              <div class="team-acc-photo-col">
+                <img src="assets/avatar_nicolas.svg" alt="Nicolas Galarza" class="team-acc-photo" loading="lazy">
+              </div>
+              <div class="team-acc-content-col">
+                <div class="team-acc-meta-row">
+                  <div class="team-acc-badge">
+                    <img src="assets/logo-symbol.svg" alt="Syntra" class="team-acc-badge-icon">
+                    <span>Syntra Advisory</span>
+                  </div>
+                  <div class="team-acc-domain">
+                    <i class="fa-solid fa-shield-halved"></i>
+                    <span>Auditoría de Sistemas & TI</span>
+                  </div>
+                </div>
+                <blockquote class="team-acc-quote">
+                  "La auditoría y el control tecnológico aseguran que los sistemas operen con integridad, conformidad normativa y estricta mitigación de riesgos operativos."
+                </blockquote>
+                <p class="team-acc-bio">
+                  Especialista en auditoría de sistemas de información, evaluación de controles internos tecnológicos, gestión de riesgos de TI y cumplimiento de normativas de gobernanza digital.
+                </p>
+                <div class="team-acc-author">
+                  <h3 class="team-acc-name">Nicolas Galarza</h3>
+                  <p class="team-acc-role">Auditor de TI</p>
+                </div>
+              </div>
+            </div>
+          </article>
+
+          <!-- Consultant 2 (Gustavo Vergara) -->
+          <article class="team-acc-card" data-index="1" tabindex="0" role="button" aria-expanded="false">
+            <div class="team-acc-pill">
+              <img src="assets/avatar_gustavo.svg" alt="Gustavo Vergara" class="team-acc-pill-img" loading="lazy">
+              <div class="team-acc-pill-info">
+                <span class="team-acc-pill-name">Gustavo Vergara</span>
+                <span class="team-acc-pill-role">Analista Financiero de TI</span>
+              </div>
+              <i class="fa-solid fa-chevron-down team-acc-pill-chevron" aria-hidden="true"></i>
+            </div>
+            <div class="team-acc-expanded">
+              <div class="team-acc-photo-col">
+                <img src="assets/avatar_gustavo.svg" alt="Gustavo Vergara" class="team-acc-photo" loading="lazy">
+              </div>
+              <div class="team-acc-content-col">
+                <div class="team-acc-meta-row">
+                  <div class="team-acc-badge">
+                    <img src="assets/logo-symbol.svg" alt="Syntra" class="team-acc-badge-icon">
+                    <span>Syntra Advisory</span>
+                  </div>
+                  <div class="team-acc-domain">
+                    <i class="fa-solid fa-chart-line"></i>
+                    <span>Finanzas TI & Evaluación de Proyectos</span>
+                  </div>
+                </div>
+                <blockquote class="team-acc-quote">
+                  "La inversión tecnológica estratégica requiere un análisis riguroso de costos, modelos claros de retorno de inversión y una gobernanza financiera transparente."
+                </blockquote>
+                <p class="team-acc-bio">
+                  Especialista en análisis financiero de tecnologías de la información, valuación de proyectos digitales, optimización del costo total de propiedad (TCO) y modelado de ROI.
+                </p>
+                <div class="team-acc-author">
+                  <h3 class="team-acc-name">Gustavo Vergara</h3>
+                  <p class="team-acc-role">Analista Financiero de TI</p>
+                </div>
+              </div>
+            </div>
+          </article>
+
+          <!-- Consultant 3 (Germán Miño) -->
+          <article class="team-acc-card" data-index="2" tabindex="0" role="button" aria-expanded="false">
+            <div class="team-acc-pill">
+              <img src="assets/avatar_german.svg" alt="Germán Miño" class="team-acc-pill-img" loading="lazy">
+              <div class="team-acc-pill-info">
+                <span class="team-acc-pill-name">Germán Miño</span>
+                <span class="team-acc-pill-role">Ingeniero de Software</span>
+              </div>
+              <i class="fa-solid fa-chevron-down team-acc-pill-chevron" aria-hidden="true"></i>
+            </div>
+            <div class="team-acc-expanded">
+              <div class="team-acc-photo-col">
+                <img src="assets/avatar_german.svg" alt="Germán Miño" class="team-acc-photo" loading="lazy">
+              </div>
+              <div class="team-acc-content-col">
+                <div class="team-acc-meta-row">
+                  <div class="team-acc-badge">
+                    <img src="assets/logo-symbol.svg" alt="Syntra" class="team-acc-badge-icon">
+                    <span>Syntra Advisory</span>
+                  </div>
+                  <div class="team-acc-domain">
+                    <i class="fa-solid fa-code"></i>
+                    <span>Ingeniería de Software & Arquitectura</span>
+                  </div>
+                </div>
+                <blockquote class="team-acc-quote">
+                  "El diseño riguroso y las buenas prácticas de ingeniería de software son los cimientos que transforman requerimientos complejos en arquitecturas escalables y predecibles."
+                </blockquote>
+                <p class="team-acc-bio">
+                  Ingeniero de software especializado en diseño de arquitecturas de sistemas, integración de plataformas, modernización de software y desarrollo de soluciones técnicas escalables.
+                </p>
+                <div class="team-acc-author">
+                  <h3 class="team-acc-name">Germán Miño</h3>
+                  <p class="team-acc-role">Ingeniero de Software</p>
+                </div>
+              </div>
+            </div>
+          </article>
+
+          <!-- Consultant 4 (Diego Escobar) -->
+          <article class="team-acc-card" data-index="3" tabindex="0" role="button" aria-expanded="false">
+            <div class="team-acc-pill">
+              <img src="assets/avatar_diego.svg" alt="Diego Escobar" class="team-acc-pill-img" loading="lazy">
+              <div class="team-acc-pill-info">
+                <span class="team-acc-pill-name">Diego Escobar</span>
+                <span class="team-acc-pill-role">Especialista en IA y Automatización de Procesos</span>
+              </div>
+              <i class="fa-solid fa-chevron-down team-acc-pill-chevron" aria-hidden="true"></i>
+            </div>
+            <div class="team-acc-expanded">
+              <div class="team-acc-photo-col">
+                <img src="assets/avatar_diego.svg" alt="Diego Escobar" class="team-acc-photo" loading="lazy">
+              </div>
+              <div class="team-acc-content-col">
+                <div class="team-acc-meta-row">
+                  <div class="team-acc-badge">
+                    <img src="assets/logo-symbol.svg" alt="Syntra" class="team-acc-badge-icon">
+                    <span>Syntra Advisory</span>
+                  </div>
+                  <div class="team-acc-domain">
+                    <i class="fa-solid fa-robot"></i>
+                    <span>Inteligencia Artificial & Automatización de Procesos</span>
+                  </div>
+                </div>
+                <blockquote class="team-acc-quote">
+                  "La inteligencia artificial generativa y la automatización inteligente multiplican la capacidad operativa cuando se integran con gobernanza rigurosa y supervisión humana."
+                </blockquote>
+                <p class="team-acc-bio">
+                  Especialista en automatización de procesos, diseño de flujos inteligentes, integración de modelos de IA generativa y arquitecturas operativas seguras con supervisión humana.
+                </p>
+                <div class="team-acc-author">
+                  <h3 class="team-acc-name">Diego Escobar</h3>
+                  <p class="team-acc-role">Especialista en IA y Automatización de Procesos</p>
+                </div>
+              </div>
+            </div>
+          </article>
+
+          <!-- Consultant 5 (Alan Robledo) -->
+          <article class="team-acc-card" data-index="4" tabindex="0" role="button" aria-expanded="false">
+            <div class="team-acc-pill">
+              <img src="assets/avatar_alan.svg" alt="Alan Robledo" class="team-acc-pill-img" loading="lazy">
+              <div class="team-acc-pill-info">
+                <span class="team-acc-pill-name">Alan Robledo</span>
+                <span class="team-acc-pill-role">Product Owner</span>
+              </div>
+              <i class="fa-solid fa-chevron-down team-acc-pill-chevron" aria-hidden="true"></i>
+            </div>
+            <div class="team-acc-expanded">
+              <div class="team-acc-photo-col">
+                <img src="assets/avatar_alan.svg" alt="Alan Robledo" class="team-acc-photo" loading="lazy">
+              </div>
+              <div class="team-acc-content-col">
+                <div class="team-acc-meta-row">
+                  <div class="team-acc-badge">
+                    <img src="assets/logo-symbol.svg" alt="Syntra" class="team-acc-badge-icon">
+                    <span>Syntra Advisory</span>
+                  </div>
+                  <div class="team-acc-domain">
+                    <i class="fa-solid fa-compass"></i>
+                    <span>Product Ownership & Estrategia Ágil</span>
+                  </div>
+                </div>
+                <blockquote class="team-acc-quote">
+                  "El valor real de un producto digital se construye conectando la visión estratégica del negocio con las necesidades del usuario mediante entregas continuas y priorización ágil."
+                </blockquote>
+                <p class="team-acc-bio">
+                  Product Owner enfocado en la definición de roadmap, priorización estratégica de valor, gobernanza de backlog y alineación continua entre stakeholders de negocio y equipos de ingeniería.
+                </p>
+                <div class="team-acc-author">
+                  <h3 class="team-acc-name">Alan Robledo</h3>
+                  <p class="team-acc-role">Product Owner & Estratega de Producto</p>
+                </div>
+              </div>
+            </div>
+          </article>
+
+        </div>
+
+      </div>
+    </section>
+
+    <!-- Featured Case Study Spotlight (Emprendimientos Inmobiliarios Arenales S.A.) -->
+    <section class="case-spotlight-section">
+      <div class="container">
+        <div class="case-spotlight-card">
+          <div class="case-spotlight-grid">
+            
+            <!-- Left Column: Story & CTAs -->
+            <div>
+              <div style="display:flex; align-items:center; gap:16px; margin-bottom:18px;">
+                <div style="background:#FFFFFF; padding:10px 18px; border-radius:14px; box-shadow:0 4px 14px rgba(24,28,25,0.06); border:1px solid var(--border-subtle); display:inline-flex; align-items:center; justify-content:center;">
+                  <img src="assets/madero-calidad.png" alt="Logo Madero Este · EIA" style="height:52px; width:auto; object-fit:contain; display:block;">
+                </div>
+                <div>
+                  <span style="font-size:0.8125rem; font-weight:700; text-transform:uppercase; letter-spacing:0.08em; color:var(--primary-blue); display:block;">
+                    <i class="fa-solid fa-trophy" style="margin-right:6px; color:#D4AF37;"></i> Caso de Éxito Destacado · EIA
+                  </span>
+                  <span style="font-size:0.875rem; color:var(--text-muted); font-weight:600;">Madero Este · Puerto Madero</span>
+                </div>
+              </div>
+              <h2 style="font-size:clamp(1.75rem, 2.7vw, 2.35rem); font-weight:800; color:var(--text-main); line-height:1.25; margin-bottom:16px;">
+                Transformación Digital en <span style="color:var(--primary-blue);">Emprendimientos Inmobiliarios Arenales S.A.</span>
+              </h2>
+              <p style="font-size:0.95rem; color:var(--text-body); line-height:1.7; margin-bottom:24px;">
+                Administradora de oficinas corporativas de alta gama en los Diques 2 y 3 de <strong>Puerto Madero</strong> (Madero Este). Syntra Consulting diseñó la arquitectura destino en 4 capas, lideró una evaluación técnica y económica independiente (pliego RFP sobre 77 criterios funcionales) y concretó la integración entre <strong>Tango Gestión ERP</strong> y <strong>Webdox CLM</strong>, garantizando trazabilidad integral y cero renovaciones fuera de término.
+              </p>
+              <div style="display:flex; gap:14px; flex-wrap:wrap; align-items:center;">
+                <a href="eia.html" class="btn-primary" style="padding:12px 24px; font-size:0.875rem;">
+                  <span>Explorar Caso de Estudio EIA</span>
+                  <span class="arrow"><i class="fa-solid fa-arrow-right"></i></span>
+                </a>
+                <a href="1-entender-la-organizacion.html" class="btn-secondary" style="padding:12px 20px; font-size:0.875rem;">
+                  <span>Fase 01 Diagnóstico</span>
+                </a>
+              </div>
+            </div>
+
+            <!-- Right Column: Clean Project Deliverables (Sin recuadros excesivos) -->
+            <div style="display:flex; flex-direction:column; gap:20px; padding:6px 0;">
+              
+              <div style="display:flex; align-items:flex-start; gap:16px;">
+                <div style="width:42px; height:42px; border-radius:10px; background:var(--primary-blue-muted); display:flex; align-items:center; justify-content:center; color:var(--primary-blue); font-size:1.15rem; flex-shrink:0;">
+                  <i class="fa-solid fa-chart-line"></i>
+                </div>
+                <div>
+                  <div style="font-weight:700; font-size:1rem; color:var(--text-main);">Diagnóstico Operativo CMMI</div>
+                  <div style="font-size:0.875rem; color:var(--text-body); margin-top:3px; line-height:1.5;">Evolución de Nivel 1 (Inicial) a Nivel 3 (Estandarizado) con mapeo completo de actores y resolución de cuellos de botella.</div>
+                </div>
+              </div>
+
+              <div style="display:flex; align-items:flex-start; gap:16px;">
+                <div style="width:42px; height:42px; border-radius:10px; background:var(--primary-blue-muted); display:flex; align-items:center; justify-content:center; color:var(--primary-blue); font-size:1.15rem; flex-shrink:0;">
+                  <i class="fa-solid fa-layer-group"></i>
+                </div>
+                <div>
+                  <div style="font-weight:700; font-size:1rem; color:var(--text-main);">Arquitectura Empresarial en 4 Capas</div>
+                  <div style="font-size:0.875rem; color:var(--text-body); margin-top:3px; line-height:1.5;">Modelado estructurado de Negocio, Aplicaciones, Datos e Infraestructura para eliminar silos operativos.</div>
+                </div>
+              </div>
+
+              <div style="display:flex; align-items:flex-start; gap:16px;">
+                <div style="width:42px; height:42px; border-radius:10px; background:var(--primary-blue-muted); display:flex; align-items:center; justify-content:center; color:var(--primary-blue); font-size:1.15rem; flex-shrink:0;">
+                  <i class="fa-solid fa-scale-balanced"></i>
+                </div>
+                <div>
+                  <div style="font-weight:700; font-size:1rem; color:var(--text-main);">Matriz RFP & Selección de Software</div>
+                  <div style="font-size:0.875rem; color:var(--text-body); margin-top:3px; line-height:1.5;">Evaluación objetiva sobre 77 requerimientos ponderados y proyección de TCO a 3 años entre SaaS vs. desarrollo propio.</div>
+                </div>
+              </div>
+
+              <div style="display:flex; align-items:flex-start; gap:16px;">
+                <div style="width:42px; height:42px; border-radius:10px; background:var(--primary-blue-muted); display:flex; align-items:center; justify-content:center; color:var(--primary-blue); font-size:1.15rem; flex-shrink:0;">
+                  <i class="fa-solid fa-network-wired"></i>
+                </div>
+                <div>
+                  <div style="display:flex; align-items:center; gap:10px; flex-wrap:wrap;">
+                    <div style="font-weight:700; font-size:1rem; color:var(--text-main);">Integración Tango Gestión (Axoft) + Webdox CLM</div>
+                    <span style="display:inline-flex; align-items:center; gap:8px; background:#F8FAFC; border:1px solid var(--border-subtle); border-radius:6px; padding:3px 10px; box-shadow:0 1px 4px rgba(0,0,0,0.05);" title="Integración Tango Gestión + Webdox CLM">
+                      <img src="assets/tango-clean.png" alt="Tango Gestión" style="height:14px; width:auto; display:block;">
+                      <span style="color:#64748B; font-weight:700; font-size:0.875rem; line-height:1;">+</span>
+                      <img src="assets/Webdox.png" alt="Webdox CLM" style="height:14px; width:auto; display:block;">
+                    </span>
+                  </div>
+                  <div style="font-size:0.875rem; color:var(--text-body); margin-top:3px; line-height:1.5;">Sincronización transaccional de ~40 contratos comerciales activos sin inconsistencias ni pérdidas de facturación.</div>
+                </div>
+              </div>
+
+            </div>
+
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Bottom CTA Banner (Looka Cutout Style, Sin Cuadriculado) -->
+    <section class="transform-cta-section">
+      <div class="container">
+        <div class="transform-cta-box">
+          
+          <div>
+            <h2 style="font-size:clamp(1.85rem, 3vw, 2.5rem); font-weight:800; color:var(--text-main); line-height:1.2; margin-bottom:14px;">
+              ¿Listo para Transformar su Organización?
+            </h2>
+            <p style="font-size:1rem; color:var(--text-body); line-height:1.65; margin-bottom:28px;">
+              Colabore con nuestro equipo de consultores para desbloquear el máximo potencial operativo de su empresa. Agende una consulta inicial y descubra cómo podemos acompañar su evolución.
+            </p>
+            <a href="#contacto" class="btn-primary">
+              <span>Solicitar Consulta Gratuita</span>
+              <span class="arrow"><i class="fa-solid fa-arrow-up-right-from-square"></i></span>
+            </a>
+          </div>
+
+          <div class="cta-cutout-graphic">
+            <div class="cutout-circle" style="background:var(--bg-light-blue);">
+              <img src="assets/undraw_agreement.svg" alt="Ilustración Alianza Estratégica" style="width:100%; height:100%; object-fit:contain; padding:22px;">
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- Contact Form Section (#contacto) -->
+    <section id="contacto" class="contact-section" style="padding: 72px 0 96px; background: #FFFFFF; border-top: 1px solid var(--border-subtle); position: relative;">
+      <div class="container">
+        <div style="max-width: 820px; margin: 0 auto; background: var(--bg-card); border: 1px solid var(--border-subtle); border-radius: var(--radius-lg); padding: clamp(28px, 4.5vw, 48px); box-shadow: 0 16px 40px rgba(11,29,58,0.06);">
+          
+          <h2 style="font-size: clamp(1.85rem, 3vw, 2.35rem); font-weight: 800; color: var(--text-main); margin-bottom: 12px; line-height: 1.25;">
+            Iniciemos su Proyecto de Transformación
+          </h2>
+          <p style="font-size: 1rem; color: var(--text-body); line-height: 1.6; margin-bottom: 32px;">
+            Complete sus datos para coordinar una sesión de trabajo y diagnóstico preliminar con el equipo directivo de Syntra Consulting:
+          </p>
+
+          <form class="contact-form-clean" onsubmit="event.preventDefault(); alert('Gracias por su mensaje. Un consultor senior de Syntra se comunicará con usted a la brevedad.');" style="display:flex; flex-direction:column; gap:20px;">
+            <div style="display:grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap:20px;">
+              <div>
+                <label style="display:block; font-size:0.875rem; font-weight:600; color:var(--text-main); margin-bottom:8px;">Nombre y Apellido *</label>
+                <input type="text" required placeholder="Ej. Juan Pérez" style="width:100%; padding:13px 16px; border:1px solid var(--border-subtle); border-radius:8px; font-family:var(--font-main); font-size:0.95rem; background:#FFFFFF; color:var(--text-main); box-sizing:border-box;">
+              </div>
+              <div>
+                <label style="display:block; font-size:0.875rem; font-weight:600; color:var(--text-main); margin-bottom:8px;">Empresa / Organización *</label>
+                <input type="text" required placeholder="Ej. Emprendimientos Inmobiliarios Arenales S.A." style="width:100%; padding:13px 16px; border:1px solid var(--border-subtle); border-radius:8px; font-family:var(--font-main); font-size:0.95rem; background:#FFFFFF; color:var(--text-main); box-sizing:border-box;">
+              </div>
+            </div>
+
+            <div style="display:grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap:20px;">
+              <div>
+                <label style="display:block; font-size:0.875rem; font-weight:600; color:var(--text-main); margin-bottom:8px;">Correo Corporativo *</label>
+                <input type="email" required placeholder="contacto@empresa.com" style="width:100%; padding:13px 16px; border:1px solid var(--border-subtle); border-radius:8px; font-family:var(--font-main); font-size:0.95rem; background:#FFFFFF; color:var(--text-main); box-sizing:border-box;">
+              </div>
+              <div>
+                <label style="display:block; font-size:0.875rem; font-weight:600; color:var(--text-main); margin-bottom:8px;">Teléfono</label>
+                <input type="tel" placeholder="+54 11 ...." style="width:100%; padding:13px 16px; border:1px solid var(--border-subtle); border-radius:8px; font-family:var(--font-main); font-size:0.95rem; background:#FFFFFF; color:var(--text-main); box-sizing:border-box;">
+              </div>
+            </div>
+
+            <div>
+              <label style="display:block; font-size:0.875rem; font-weight:600; color:var(--text-main); margin-bottom:8px;">Consulta o requerimiento *</label>
+              <textarea rows="4" required placeholder="Coméntenos brevemente la situación operativa o tecnológica de su empresa..." style="width:100%; padding:13px 16px; border:1px solid var(--border-subtle); border-radius:8px; font-family:var(--font-main); font-size:0.95rem; background:#FFFFFF; color:var(--text-main); resize:vertical; box-sizing:border-box;"></textarea>
+            </div>
+
+            <div style="display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:16px; margin-top:8px;">
+              <button type="submit" class="btn-primary" style="padding:14px 34px; font-size:1rem; cursor:pointer;">
+                <span>Enviar Consulta</span>
+                <span class="arrow"><i class="fa-solid fa-paper-plane"></i></span>
+              </button>
+              <span style="font-size:0.8125rem; color:var(--text-muted); display:flex; align-items:center; gap:6px;">
+                <i class="fa-solid fa-lock" style="color:var(--primary-blue);"></i> Respuesta confidencial en menos de 24 hs hábiles.
+              </span>
+            </div>
+          </form>
+
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Mega Midnight Blue Footer -->
+  <footer class="mega-footer" role="contentinfo">
+    <div class="footer-watermark">SYNTRA</div>
+    <div class="container">
+      
+      <div class="footer-grid">
+        
+        <div class="footer-brand-col">
+          <a href="index.html" class="brand-logo" style="color:#FFFFFF;">
+            <span class="footer-logo-wrap">
+              <img src="assets/logo-crop.png" alt="Syntra Consulting" class="footer-logo-img">
+            </span>
+          </a>
+          <p class="footer-desc">
+            Syntra Consulting es una firma de consultoría especializada creada para impulsar a las organizaciones mediante arquitectura estructurada, tecnología inteligente y ejecución pragmática.
+          </p>
+          <div class="footer-social-row">
+            <a href="#" class="social-circle-link" aria-label="LinkedIn"><i class="fa-brands fa-linkedin-in"></i></a>
+            <a href="#" class="social-circle-link" aria-label="Twitter"><i class="fa-brands fa-x-twitter"></i></a>
+            <a href="#" class="social-circle-link" aria-label="Facebook"><i class="fa-brands fa-facebook-f"></i></a>
+            <a href="#" class="social-circle-link" aria-label="Instagram"><i class="fa-brands fa-instagram"></i></a>
+          </div>
+        </div>
+
+        <div>
+          <h4 class="footer-col-title">Caso EIA</h4>
+          <ul class="footer-links-list">
+            <li class="footer-link-item"><a href="eia.html"><strong>Índice General EIA</strong></a></li>
+            <li class="footer-link-item"><a href="1-entender-la-organizacion.html">1. Entendiendo la organización</a></li>
+            <li class="footer-link-item"><a href="2-definir-el-cambio.html">2. Definiendo el cambio</a></li>
+            <li class="footer-link-item"><a href="3-evaluar-opciones.html">3. Evaluando opciones</a></li>
+            <li class="footer-link-item"><a href="4-explorar-innovacion.html">4. Explorando innovación</a></li>
+            <li class="footer-link-item"><a href="5-cierre.html">5. Cierre & Hoja de Ruta</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <h4 class="footer-col-title">Metodología</h4>
+          <ul class="footer-links-list">
+            <li class="footer-link-item"><a href="1-entender-la-organizacion.html">Diagnóstico Operativo</a></li>
+            <li class="footer-link-item"><a href="2-definir-el-cambio.html">Análisis de Brechas</a></li>
+            <li class="footer-link-item"><a href="3-evaluar-opciones.html">Matriz RFP Multicriterio</a></li>
+            <li class="footer-link-item"><a href="4-explorar-innovacion.html">Casos de Uso de IA</a></li>
+            <li class="footer-link-item"><a href="5-cierre.html">Hoja de Ruta</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <h4 class="footer-col-title">Newsletter</h4>
+          <p class="footer-desc" style="margin-bottom:12px;">
+            Reciba análisis ejecutivos sobre tecnología corporativa y arquitectura empresarial.
+          </p>
+          <div class="footer-newsletter-wrap">
+            <form class="newsletter-form">
+              <input type="email" class="newsletter-input" placeholder="Correo electrónico" required>
+              <button type="submit" class="newsletter-btn" aria-label="Suscribirme"><i class="fa-solid fa-arrow-right"></i></button>
+            </form>
+          </div>
+        </div>
+
+      </div>
+
+      <div class="footer-bottom-bar">
+        <div>Copyright 2026 · Todos los derechos reservados · Syntra Consulting</div>
+        <div class="footer-legal-links">
+          <a href="#">Términos y Condiciones</a>
+          <a href="#">Política de Privacidad</a>
+        </div>
+      </div>
+
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>

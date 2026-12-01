@@ -15,6 +15,11 @@ document.addEventListener('DOMContentLoaded', () => {
   initMethodologyPopovers();
   initServicesCarousel3D();
   initEiaAuthGuard();
+  initReadingProgress();
+  initScrollReveal();
+  initStatCounters();
+  initApbCompass();
+  initApbAuthAutofill();
 });
 
 /* Hero Background Video Autoplay Safety */
@@ -42,10 +47,15 @@ function initMobileMenu() {
   if (dropdownItem) {
     const dropdownToggle = dropdownItem.querySelector('.nav-link');
 
-    // Desktop: open on hover (mouseenter) and stay open
+    // Desktop: open on hover (mouseenter) and close on mouseleave
     dropdownItem.addEventListener('mouseenter', () => {
       if (window.innerWidth > 768) {
         dropdownItem.classList.add('is-open');
+      }
+    });
+    dropdownItem.addEventListener('mouseleave', () => {
+      if (window.innerWidth > 768) {
+        dropdownItem.classList.remove('is-open');
       }
     });
 
@@ -424,17 +434,17 @@ function initServicesCarousel3D() {
           zIndex = 20;
           pointerEvents = 'auto';
         } else if (offset === 1) {
-          transform = 'translate3d(calc(-50% + 76px), -50%, -40px) rotateY(-18deg) scale(0.88)';
-          opacity = 0.45;
+          transform = 'translate3d(calc(-50% + 40px), -50%, -50px) rotateY(-12deg) scale(0.85)';
+          opacity = 0.35;
           zIndex = 5;
           pointerEvents = 'auto';
         } else if (offset === -1) {
-          transform = 'translate3d(calc(-50% - 76px), -50%, -40px) rotateY(18deg) scale(0.88)';
-          opacity = 0.45;
+          transform = 'translate3d(calc(-50% - 40px), -50%, -50px) rotateY(12deg) scale(0.85)';
+          opacity = 0.35;
           zIndex = 5;
           pointerEvents = 'auto';
         } else {
-          transform = `translate3d(calc(-50% + ${offset > 0 ? 120 : -120}px), -50%, -120px) rotateY(${offset > 0 ? -30 : 30}deg) scale(0.7)`;
+          transform = `translate3d(calc(-50% + ${offset > 0 ? 80 : -80}px), -50%, -100px) rotateY(${offset > 0 ? -20 : 20}deg) scale(0.7)`;
           opacity = 0;
           zIndex = 1;
           pointerEvents = 'none';
@@ -830,5 +840,174 @@ function initEiaAuthGuard() {
       }
     });
   }
+}
+
+/* ==========================================================================
+   Modern Minimalist Animations & Interactive Storytelling Enhancements
+   ========================================================================== */
+
+/* 1. Sleek Minimal Reading Progress Bar */
+function initReadingProgress() {
+  const bar = document.getElementById('readingProgressBar');
+  if (!bar) return;
+
+  function updateBar() {
+    const totalHeight = document.documentElement.scrollHeight - window.innerHeight;
+    if (totalHeight <= 0) {
+      bar.style.width = '0%';
+      return;
+    }
+    const currentScroll = window.scrollY || window.pageYOffset;
+    const progress = Math.min(Math.max((currentScroll / totalHeight) * 100, 0), 100);
+    bar.style.width = progress + '%';
+  }
+
+  window.addEventListener('scroll', updateBar, { passive: true });
+  window.addEventListener('resize', updateBar, { passive: true });
+  updateBar();
+}
+
+/* 2. Modern Scroll Reveal Physics (IntersectionObserver) */
+function initScrollReveal() {
+  const elements = document.querySelectorAll('.reveal-on-scroll');
+  if (!elements.length) return;
+
+  if ('IntersectionObserver' in window) {
+    const observer = new IntersectionObserver((entries, obs) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('is-revealed');
+          obs.unobserve(entry.target);
+        }
+      });
+    }, {
+      threshold: 0.08,
+      rootMargin: '0px 0px -40px 0px'
+    });
+
+    elements.forEach(el => observer.observe(el));
+  } else {
+    // Fallback if IntersectionObserver is not supported
+    elements.forEach(el => el.classList.add('is-revealed'));
+  }
+}
+
+/* 3. Smooth Numeric Count-Up for Key Metric Highlights */
+function initStatCounters() {
+  const counters = document.querySelectorAll('[data-counter]');
+  if (!counters.length) return;
+
+  if ('IntersectionObserver' in window) {
+    const observer = new IntersectionObserver((entries, obs) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          const el = entry.target;
+          const targetNum = parseInt(el.getAttribute('data-counter'), 10);
+          const prefix = el.getAttribute('data-prefix') || '';
+          const suffix = el.getAttribute('data-suffix') || '';
+          const duration = 1400; // ms
+          const startTimestamp = performance.now();
+
+          function step(now) {
+            const progress = Math.min((now - startTimestamp) / duration, 1);
+            // Ease out cubic
+            const easedProgress = 1 - Math.pow(1 - progress, 3);
+            const currentVal = Math.floor(easedProgress * targetNum);
+            el.textContent = prefix + currentVal + suffix;
+
+            if (progress < 1) {
+              requestAnimationFrame(step);
+            } else {
+              el.textContent = prefix + targetNum + suffix;
+            }
+          }
+
+          requestAnimationFrame(step);
+          obs.unobserve(el);
+        }
+      });
+    }, {
+      threshold: 0.15
+    });
+
+    counters.forEach(counter => observer.observe(counter));
+  }
+}
+
+/* 4. Brújula Flotante y Modal de Navegación APB */
+function initApbCompass() {
+  const fab = document.getElementById('apbCompassFab');
+  const modal = document.getElementById('apbCompassModal');
+  if (!modal) return;
+
+  const closeBtn = modal.querySelector('.apb-modal-close');
+  const glossaryToggle = document.getElementById('apbGlossaryToggle');
+  const glossaryContent = document.getElementById('apbGlossaryContent');
+
+  function openModal() {
+    modal.classList.add('is-active');
+    document.body.style.overflow = 'hidden';
+  }
+
+  function closeModal() {
+    modal.classList.remove('is-active');
+    document.body.style.overflow = '';
+  }
+
+  if (fab) {
+    fab.addEventListener('click', (e) => {
+      e.preventDefault();
+      openModal();
+    });
+  }
+
+  if (closeBtn) {
+    closeBtn.addEventListener('click', (e) => {
+      e.preventDefault();
+      closeModal();
+    });
+  }
+
+  modal.addEventListener('click', (e) => {
+    if (e.target === modal) {
+      closeModal();
+    }
+  });
+
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape' && modal.classList.contains('is-active')) {
+      closeModal();
+    }
+  });
+
+  if (glossaryToggle && glossaryContent) {
+    glossaryToggle.addEventListener('click', (e) => {
+      e.preventDefault();
+      const isHidden = glossaryContent.style.display === 'none';
+      glossaryContent.style.display = isHidden ? 'grid' : 'none';
+      glossaryToggle.innerHTML = isHidden 
+        ? '<i class="fa-solid fa-chevron-up"></i> Ocultar Glosario' 
+        : '<i class="fa-solid fa-book-bookmark"></i> Ver Glosario de Términos (ERP, CLM, RFP, TCO...)';
+    });
+  }
+}
+
+/* 5. Autocompletar Contraseña de Evaluación en Pantalla de Acceso */
+function initApbAuthAutofill() {
+  const autofillBtns = document.querySelectorAll('.apb-auth-autofill-btn');
+  const pwdInput = document.getElementById('eiaPasswordInput');
+  const authForm = document.getElementById('eiaAuthForm');
+
+  if (!autofillBtns.length || !pwdInput) return;
+
+  autofillBtns.forEach(btn => {
+    btn.addEventListener('click', (e) => {
+      e.preventDefault();
+      pwdInput.value = 'Sog5ztjxyoYL@';
+      if (authForm) {
+        authForm.dispatchEvent(new Event('submit', { cancelable: true }));
+      }
+    });
+  });
 }
 

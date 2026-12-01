@@ -1,0 +1,925 @@
+/* ==========================================================================
+   EIA STORYTELLING COMPLETO · ESTILOS ENRIQUECIDOS (REENTREGA OFICIAL)
+   Complemento visual sobre el Design System de Syntra Consulting
+   ========================================================================== */
+
+html {
+  scroll-behavior: smooth;
+}
+
+/* Transición suave de entrada de página */
+body {
+  animation: pageFadeIn 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+@keyframes pageFadeIn {
+  from { opacity: 0; transform: translateY(4px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* Stagger de transición sutil para tarjetas secuenciales */
+.spec-main > article:nth-of-type(1) { animation-delay: 0.05s; }
+.spec-main > article:nth-of-type(2) { animation-delay: 0.12s; }
+.spec-main > article:nth-of-type(3) { animation-delay: 0.18s; }
+.spec-main > article:nth-of-type(4) { animation-delay: 0.24s; }
+.spec-main > article:nth-of-type(5) { animation-delay: 0.30s; }
+
+/* ==========================================================================
+   Ajuste Tipográfico de Hero Sections (Títulos Proporcionados y Elegantes)
+   ========================================================================== */
+.hero-section {
+  padding: 96px 0 36px !important;
+}
+
+.hero-title {
+  font-size: clamp(1.65rem, 2.6vw, 2.25rem) !important;
+  font-weight: 800 !important;
+  letter-spacing: -0.025em !important;
+  line-height: 1.22 !important;
+  margin-bottom: 12px !important;
+}
+
+.hero-kicker {
+  font-size: 0.75rem !important;
+  font-weight: 800 !important;
+  letter-spacing: 0.08em !important;
+  text-transform: uppercase !important;
+  color: var(--accent-terracotta) !important;
+  margin-bottom: 6px !important;
+}
+
+.hero-lead {
+  font-size: 0.9375rem !important;
+  line-height: 1.6 !important;
+  color: var(--text-body) !important;
+  margin-top: 10px !important;
+  margin-bottom: 18px !important;
+  max-width: 620px;
+}
+
+.hero-illustration-box .undraw-img {
+  max-height: 175px !important;
+  width: auto;
+}
+
+/* ==========================================================================
+   Indicador Visual del Recorrido Metodológico EIA (Journey Tracker)
+   ========================================================================== */
+.eia-journey-section {
+  background: #FFFFFF;
+  border-top: 1px solid var(--border-subtle);
+  border-bottom: 1px solid var(--border-subtle);
+  padding: 14px 0;
+  box-shadow: 0 2px 10px rgba(15, 23, 42, 0.03);
+  position: relative;
+  z-index: 10;
+}
+
+.eia-journey-container {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.eia-journey-topbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.eia-journey-meta {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.eia-journey-label {
+  font-size: 0.75rem;
+  font-weight: 800;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: var(--text-main);
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.eia-journey-label i {
+  color: var(--accent-terracotta);
+}
+
+.eia-journey-badge {
+  background: rgba(37, 99, 235, 0.08);
+  color: #2563EB;
+  border: 1px solid rgba(37, 99, 235, 0.2);
+  padding: 3px 10px;
+  border-radius: 999px;
+  font-size: 0.6875rem;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+}
+
+.eia-journey-badge.is-cierre {
+  background: rgba(22, 163, 74, 0.08);
+  color: #16A34A;
+  border-color: rgba(22, 163, 74, 0.2);
+}
+
+.eia-journey-progress-box {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 180px;
+}
+
+.eia-journey-progress-track {
+  flex: 1;
+  height: 6px;
+  background: #E2E8F0;
+  border-radius: 999px;
+  overflow: hidden;
+  position: relative;
+}
+
+.eia-journey-progress-fill {
+  height: 100%;
+  background: linear-gradient(90deg, #A95335 0%, #2563EB 100%);
+  border-radius: 999px;
+  transition: width 0.4s ease;
+}
+
+.eia-journey-progress-fill.is-100 {
+  background: linear-gradient(90deg, #2563EB 0%, #16A34A 100%);
+}
+
+.eia-journey-pct {
+  font-size: 0.6875rem;
+  font-weight: 800;
+  color: var(--text-muted);
+  min-width: 32px;
+  text-align: right;
+}
+
+/* Nav steps list */
+.eia-journey-nav {
+  display: grid;
+  grid-template-columns: repeat(6, 1fr);
+  gap: 8px;
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+@media (max-width: 960px) {
+  .eia-journey-nav {
+    display: flex;
+    overflow-x: auto;
+    padding-bottom: 4px;
+    gap: 8px;
+    -webkit-overflow-scrolling: touch;
+  }
+  .eia-journey-step {
+    min-width: 140px;
+    flex-shrink: 0;
+  }
+}
+
+.eia-journey-step {
+  display: block;
+}
+
+.eia-journey-link {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 10px;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--border-card);
+  background: #F8FAFC;
+  text-decoration: none;
+  transition: all 0.2s ease;
+  position: relative;
+}
+
+.eia-journey-link:hover {
+  background: #FFFFFF;
+  border-color: #CBD5E1;
+  transform: translateY(-1px);
+  box-shadow: 0 4px 12px rgba(15, 23, 42, 0.04);
+}
+
+.eia-journey-step-circle {
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.6875rem;
+  font-weight: 800;
+  flex-shrink: 0;
+  background: #E2E8F0;
+  color: var(--text-muted);
+  transition: all 0.2s ease;
+}
+
+.eia-journey-step-info {
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+.eia-journey-step-phase {
+  font-size: 0.625rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+  color: var(--text-muted);
+  white-space: nowrap;
+}
+
+.eia-journey-step-name {
+  font-size: 0.75rem;
+  font-weight: 700;
+  color: var(--text-main);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* Completed step state */
+.eia-journey-link.is-completed {
+  background: #FFFFFF;
+  border-color: #CBD5E1;
+}
+
+.eia-journey-link.is-completed .eia-journey-step-circle {
+  background: #E0F2FE;
+  color: #0369A1;
+}
+
+.eia-journey-link.is-completed .eia-journey-step-name {
+  color: var(--text-main);
+}
+
+/* Active current step state */
+.eia-journey-link.is-active {
+  background: #FFFFFF;
+  border-color: var(--accent-terracotta);
+  box-shadow: 0 0 0 2px rgba(169, 83, 53, 0.15), 0 4px 14px rgba(15, 23, 42, 0.06);
+}
+
+.eia-journey-link.is-active .eia-journey-step-circle {
+  background: var(--accent-terracotta);
+  color: #FFFFFF;
+}
+
+.eia-journey-link.is-active .eia-journey-step-phase {
+  color: var(--accent-terracotta);
+  font-weight: 800;
+}
+
+.eia-journey-link.is-active .eia-journey-step-name {
+  color: var(--text-main);
+  font-weight: 800;
+}
+
+/* Pulse badge for active step */
+.eia-journey-active-dot {
+  width: 6px;
+  height: 6px;
+  background: var(--accent-terracotta);
+  border-radius: 50%;
+  position: absolute;
+  top: 6px;
+  right: 6px;
+  box-shadow: 0 0 0 3px rgba(169, 83, 53, 0.2);
+}
+
+/* Layout Grid a Ancho Completo (Sin Sidebar) */
+.spec-layout-grid {
+  display: block !important;
+  max-width: 1000px;
+  margin: 0 auto;
+}
+
+.spec-main {
+  width: 100% !important;
+  max-width: 100% !important;
+}
+
+/* Animaciones Sutiles de Transición al Cargar y Desplazarse */
+@keyframes subtleFadeUp {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.visual-slide-card,
+.story-narrative-card,
+.process-map-container,
+.friction-chain-wrapper,
+.chart-card-wrapper,
+.oe-card,
+.eia-card-accordion,
+.poc-hero-card {
+  animation: subtleFadeUp 0.65s cubic-bezier(0.16, 1, 0.3, 1) both;
+  transition: transform 0.25s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.25s cubic-bezier(0.16, 1, 0.3, 1), border-color 0.25s ease;
+}
+
+.visual-slide-card:hover {
+  box-shadow: 0 10px 32px rgba(15, 23, 42, 0.08);
+}
+
+/* Barra de Versión Reentrega Autocontenida */
+.reentrega-badge-bar {
+  background: linear-gradient(90deg, #202822 0%, #2E3A31 100%);
+  color: #FFFFFF;
+  padding: 10px 0;
+  font-size: 0.8125rem;
+  border-bottom: 1px solid rgba(255,255,255,0.1);
+  position: relative;
+  z-index: 101;
+}
+
+.reentrega-badge-container {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.reentrega-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  background: var(--accent-terracotta);
+  color: #FFFFFF;
+  padding: 3px 10px;
+  border-radius: 999px;
+  font-weight: 700;
+  font-size: 0.72rem;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+.reentrega-link-back {
+  color: var(--accent-peach);
+  text-decoration: none;
+  font-weight: 600;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  transition: color 0.2s ease;
+}
+
+.reentrega-link-back:hover {
+  color: #FFFFFF;
+  text-decoration: underline;
+}
+
+/* Callout Ejecutivo de Storytelling */
+.story-narrative-card {
+  background: #FFFFFF;
+  border: 1px solid var(--border-card);
+  border-left: 5px solid var(--accent-terracotta);
+  border-radius: var(--radius-md);
+  padding: 24px 28px;
+  margin: 28px 0;
+  box-shadow: 0 4px 18px rgba(15,23,42,0.04);
+}
+
+.story-narrative-card.focus-alert {
+  border-left-color: #D97706;
+  background: #FFFDF9;
+}
+
+.story-narrative-card.focus-blue {
+  border-left-color: #2563EB;
+  background: #F8FAFC;
+}
+
+.story-narrative-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  margin-bottom: 12px;
+}
+
+.story-narrative-kicker {
+  font-size: 0.75rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.07em;
+  color: var(--accent-terracotta);
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.story-narrative-title {
+  font-size: 1.25rem;
+  font-weight: 800;
+  color: var(--text-main);
+  margin: 0 0 8px 0;
+  line-height: 1.35;
+}
+
+.story-narrative-body {
+  font-size: 0.9375rem;
+  color: var(--text-body);
+  line-height: 1.65;
+  margin: 0;
+}
+
+/* Grilla de Métricas Rápidas EIA */
+.eia-stats-ribbon {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  gap: 14px;
+  margin: 24px 0 32px;
+}
+
+.eia-stat-tile {
+  background: #FFFFFF;
+  border: 1px solid var(--border-card);
+  border-radius: var(--radius-md);
+  padding: 18px 20px;
+  text-align: center;
+  box-shadow: 0 2px 10px rgba(15,23,42,0.03);
+}
+
+.eia-stat-tile:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 18px rgba(15,23,42,0.07);
+}
+
+.eia-stat-val {
+  font-size: 2rem;
+  font-weight: 800;
+  color: var(--accent-terracotta);
+  line-height: 1.1;
+  display: block;
+}
+
+.eia-stat-lbl {
+  font-size: 0.75rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--text-muted);
+  margin-top: 6px;
+  display: block;
+}
+
+.eia-stat-detail {
+  font-size: 0.8125rem;
+  color: var(--text-body);
+  margin-top: 4px;
+  line-height: 1.35;
+}
+
+/* Tarjetas de Objetivos Estratégicos (OE) */
+.oe-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 20px;
+  margin: 24px 0;
+}
+
+.oe-card {
+  background: #FFFFFF;
+  border: 1px solid var(--border-card);
+  border-radius: var(--radius-lg);
+  padding: 24px;
+  position: relative;
+  overflow: hidden;
+  box-shadow: 0 4px 14px rgba(15,23,42,0.04);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+.oe-card-top {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 14px;
+}
+
+.oe-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 12px;
+  border-radius: 999px;
+  font-size: 0.72rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  background: var(--accent-badge-bg);
+  color: var(--accent-terracotta);
+}
+
+.oe-title {
+  font-size: 1.0625rem;
+  font-weight: 800;
+  color: var(--text-main);
+  line-height: 1.35;
+  margin: 0 0 10px;
+}
+
+.oe-desc {
+  font-size: 0.875rem;
+  color: var(--text-body);
+  line-height: 1.55;
+  margin-bottom: 16px;
+}
+
+.oe-meta-box {
+  background: var(--bg-surface);
+  border-radius: var(--radius-md);
+  padding: 12px 14px;
+  font-size: 0.8125rem;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+}
+
+.oe-meta-item strong {
+  display: block;
+  font-size: 0.6875rem;
+  text-transform: uppercase;
+  color: var(--text-muted);
+  letter-spacing: 0.04em;
+}
+
+.oe-meta-item span {
+  font-weight: 700;
+  color: var(--text-main);
+}
+
+/* Mapa de Procesos de Negocio (ISO 9001) */
+.process-map-container {
+  background: #FFFFFF;
+  border: 1px solid var(--border-card);
+  border-radius: var(--radius-lg);
+  padding: 28px;
+  margin: 28px 0;
+  box-shadow: 0 4px 20px rgba(15,23,42,0.05);
+}
+
+.process-tier {
+  margin-bottom: 24px;
+}
+
+.process-tier:last-child {
+  margin-bottom: 0;
+}
+
+.process-tier-title {
+  font-size: 0.8125rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--text-muted);
+  margin-bottom: 12px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.process-tier-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 14px;
+}
+
+.process-item-card {
+  background: var(--bg-surface);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-md);
+  padding: 16px;
+}
+
+.process-item-card:hover {
+  border-color: var(--accent-terracotta);
+  background: #FFFFFF;
+  box-shadow: 0 4px 14px rgba(15,23,42,0.06);
+}
+
+.process-item-card.is-critical {
+  border-left: 4px solid #DC2626;
+}
+
+.process-item-card.is-core {
+  border-left: 4px solid var(--accent-terracotta);
+}
+
+.process-item-title {
+  font-size: 0.9375rem;
+  font-weight: 700;
+  color: var(--text-main);
+  margin: 0 0 6px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.process-item-cmm {
+  display: inline-block;
+  font-size: 0.6875rem;
+  font-weight: 700;
+  padding: 2px 8px;
+  border-radius: 999px;
+  background: #FEE2E2;
+  color: #991B1B;
+  margin-bottom: 8px;
+}
+
+.process-item-cmm.level-2 {
+  background: #FEF3C7;
+  color: #92400E;
+}
+
+.process-item-desc {
+  font-size: 0.8125rem;
+  color: var(--text-body);
+  line-height: 1.45;
+  margin: 0;
+}
+
+/* Flujo visual del punto de fricción (Traspaso) */
+.friction-chain-wrapper {
+  background: #FFFFFF;
+  border: 1px solid var(--border-card);
+  border-radius: var(--radius-lg);
+  padding: 28px;
+  margin: 28px 0;
+  box-shadow: 0 4px 16px rgba(15,23,42,0.04);
+}
+
+.friction-step-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 16px;
+  margin: 20px 0;
+  position: relative;
+}
+
+@media (max-width: 768px) {
+  .friction-step-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+.friction-step-card {
+  background: var(--bg-surface);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-md);
+  padding: 20px;
+  position: relative;
+}
+
+.friction-step-badge {
+  font-size: 0.6875rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  color: var(--accent-terracotta);
+  letter-spacing: 0.05em;
+  margin-bottom: 8px;
+  display: block;
+}
+
+.friction-step-card h4 {
+  font-size: 1rem;
+  font-weight: 800;
+  color: var(--text-main);
+  margin: 0 0 8px;
+}
+
+.friction-step-card p {
+  font-size: 0.8125rem;
+  color: var(--text-body);
+  line-height: 1.5;
+  margin: 0;
+}
+
+.friction-arrow-connector {
+  position: absolute;
+  top: 50%;
+  right: -14px;
+  transform: translateY(-50%);
+  width: 28px;
+  height: 28px;
+  background: var(--accent-terracotta);
+  color: #FFFFFF;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.75rem;
+  z-index: 2;
+  box-shadow: 0 2px 6px rgba(0,0,0,0.15);
+}
+
+@media (max-width: 768px) {
+  .friction-arrow-connector {
+    display: none;
+  }
+}
+
+/* Banner de PoC en Vivo de IA */
+.poc-hero-card {
+  background: linear-gradient(135deg, #0F172A 0%, #1E293B 100%);
+  color: #FFFFFF;
+  border-radius: var(--radius-lg);
+  padding: 24px 28px;
+  margin: 24px 0 28px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 20px;
+  box-shadow: 0 8px 24px rgba(15,23,42,0.16);
+  border: 1px solid rgba(255,255,255,0.08);
+}
+
+.poc-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  background: rgba(56,189,248,0.15);
+  color: #38BDF8;
+  font-size: 0.75rem;
+  font-weight: 700;
+  padding: 4px 10px;
+  border-radius: 20px;
+  margin-bottom: 8px;
+  border: 1px solid rgba(56,189,248,0.3);
+}
+
+.poc-btn-launch {
+  background: var(--accent-terracotta);
+  color: #FFFFFF;
+  text-decoration: none;
+  padding: 12px 24px;
+  border-radius: var(--radius-md);
+  font-weight: 700;
+  font-size: 0.9375rem;
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  white-space: nowrap;
+  box-shadow: 0 4px 14px rgba(169,83,53,0.4);
+  transition: all 0.2s ease;
+}
+
+.poc-btn-launch:hover {
+  background: var(--accent-terracotta-hover);
+  transform: translateY(-2px);
+  box-shadow: 0 6px 18px rgba(169,83,53,0.5);
+  color: #FFFFFF;
+}
+
+/* Ficha de 18 campos obligatorios */
+.fields-18-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 12px;
+  margin: 20px 0;
+}
+
+.field-18-item {
+  background: #FFFFFF;
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-sm);
+  padding: 12px 14px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 0.8125rem;
+}
+
+.field-18-name {
+  font-weight: 600;
+  color: var(--text-main);
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.field-18-tag {
+  font-size: 0.6875rem;
+  font-weight: 700;
+  padding: 2px 8px;
+  border-radius: 999px;
+  background: var(--bg-surface);
+  color: var(--text-body);
+}
+
+.field-18-tag.critical {
+  background: #FEE2E2;
+  color: #991B1B;
+}
+
+/* Contenedor de Gráficos de Chart.js */
+.chart-card-wrapper {
+  background: #FFFFFF;
+  border: 1px solid var(--border-card);
+  border-radius: var(--radius-lg);
+  padding: 24px;
+  margin: 28px 0;
+  box-shadow: 0 4px 18px rgba(15,23,42,0.04);
+}
+
+.chart-header {
+  margin-bottom: 20px;
+}
+
+.chart-title {
+  font-size: 1.125rem;
+  font-weight: 800;
+  color: var(--text-main);
+  margin: 0 0 6px;
+}
+
+.chart-subtitle {
+  font-size: 0.8125rem;
+  color: var(--text-body);
+  margin: 0;
+}
+
+.chart-canvas-box {
+  position: relative;
+  width: 100%;
+  max-width: 760px;
+  margin: 0 auto;
+}
+
+/* Barra de Navegación Inferior entre Fases (Paginación de Recorrido) */
+.phase-nav-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 16px;
+  margin-top: 48px;
+  padding-top: 32px;
+  border-top: 1px solid var(--border-card);
+}
+
+.phase-nav-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 12px 22px;
+  border-radius: var(--radius-md);
+  font-weight: 700;
+  font-size: 0.875rem;
+  text-decoration: none;
+  transition: all 0.2s ease;
+}
+
+.phase-nav-btn.prev {
+  background: #FFFFFF;
+  border: 1px solid var(--border-card);
+  color: var(--text-main);
+}
+
+.phase-nav-btn.prev:hover {
+  background: var(--bg-surface);
+  border-color: var(--accent-terracotta);
+}
+
+.phase-nav-btn.next {
+  background: var(--accent-terracotta);
+  color: #FFFFFF;
+}
+
+.phase-nav-btn.next:hover {
+  background: var(--accent-terracotta-hover);
+  transform: translateY(-2px);
+  box-shadow: 0 4px 14px rgba(169, 83, 53, 0.3);
+}
+
+.phase-nav-hub {
+  color: var(--text-muted);
+  font-size: 0.8125rem;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.phase-nav-hub:hover {
+  color: var(--accent-terracotta);
+}

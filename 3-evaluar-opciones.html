@@ -1,10 +1,10 @@
-<!DOCTYPE html>
+﻿<!DOCTYPE html>
 <html lang="es">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>3. Evaluando opciones · Scoring y TCO EIA · Syntra Consulting</title>
-  <meta name="description" content="Fase 3: Evaluación de plataformas para EIA. 8 filtros Go/No-Go, leaderboard de scoring RFP (77 ítems) y desglose de TCO a 3 años.">
+  <title>3. Evaluando opciones · Storytelling Completo · Syntra Consulting</title>
+  <meta name="description" content="Fase 3: Selección de Solución y Evaluación Económica. Matriz RFP 77 ítems, Frontera Eficiente, Costo Total de Propiedad (CTP) y recomendación Webdox CLM.">
   
   <!-- Font Awesome Icons -->
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
@@ -14,7 +14,11 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,300;1,400;1,500;1,600;1,700&display=swap" rel="stylesheet">
 
+  <!-- Chart.js para visualización de frontera eficiente -->
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
   <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="eia-styles.css">
   <link rel="icon" type="image/svg+xml" href="assets/logo-symbol.svg">
 
   <!-- EIA Session Fast Auth Guard (Anti-Flicker) -->
@@ -38,6 +42,7 @@
   </script>
 </head>
 <body>
+  <div class="reading-progress-bar" id="readingProgressBar" aria-hidden="true"></div>
 
   <!-- Site Header -->
   <header class="site-header" role="banner">
@@ -63,7 +68,7 @@
             <div class="nav-dropdown-menu">
               <a href="eia.html" class="nav-dropdown-item">
                 <i class="fa-solid fa-folder-tree" style="color:var(--primary-blue);"></i>
-                <span>Índice General EIA</span>
+                <span>Resumen</span>
                 <span class="nav-dropdown-badge">Hub</span>
               </a>
               <a href="1-entender-la-organizacion.html" class="nav-dropdown-item">
@@ -132,6 +137,18 @@
             Por favor, inicie sesión con la contraseña autorizada para desbloquear el trabajo completo.
           </p>
 
+          <!-- Asistencia APB para Evaluadores / Cátedra -->
+          <div class="apb-auth-helper">
+            <div class="apb-auth-helper-text">
+              <i class="fa-solid fa-key" style="color:var(--accent-terracotta);"></i>
+              <span>Credencial provista para evaluación: <code>Sog5ztjxyoYL@</code></span>
+            </div>
+            <button type="button" class="apb-auth-autofill-btn">
+              <i class="fa-solid fa-unlock"></i>
+              <span>Autocompletar y Entrar</span>
+            </button>
+          </div>
+
           <form class="eia-auth-form" id="eiaAuthForm" novalidate>
             <div class="eia-auth-field-group">
               <label for="eiaPasswordInput" class="eia-auth-label">Contraseña de acceso</label>
@@ -180,16 +197,16 @@
     <!-- EIA Protected Content Wrapper -->
     <div class="eia-protected-content">
 
-    <!-- Phase Hero Banner (Clean, Typographic, No Clutter) -->
+    <!-- Phase Hero Banner -->
     <section class="hero-section">
       <div class="ambient-glow"></div>
       <div class="container hero-with-illustration" style="position:relative; z-index:2;">
         
         <div>
-          <div style="display:inline-flex; align-items:center; gap:14px; background:#FFFFFF; padding:8px 18px; border-radius:14px; border:1px solid var(--border-card); margin-bottom:14px; box-shadow:0 4px 14px rgba(15,23,42,0.06);">
-            <img src="assets/madero-calidad.png" alt="Logo Madero Este · EIA" style="height:44px; width:auto; object-fit:contain; display:block;">
-            <div style="border-left:1px solid var(--border-subtle); padding-left:12px;">
-              <span style="font-size:0.6875rem; font-weight:700; text-transform:uppercase; letter-spacing:0.06em; color:var(--primary-blue); display:block;">Caso de Consultoría</span>
+          <div style="display:inline-flex; align-items:center; gap:14px; background:#FFFFFF; padding:8px 18px; border-radius:14px; border:1px solid var(--border-card); margin-top:24px; margin-bottom:16px; box-shadow:0 4px 14px rgba(15,23,42,0.06);">
+            <img src="assets/madero-calidad.png" alt="Logo Madero Este · EIA" style="height:36px; width:auto; object-fit:contain; display:block;">
+            <div style="border-left:1px solid var(--border-subtle); padding-left:12px; display:inline-flex; align-items:center; gap:8px; white-space:nowrap;">
+              <span style="font-size:0.6875rem; font-weight:700; text-transform:uppercase; letter-spacing:0.06em; color:var(--primary-blue);">Caso de Estudio ·</span>
               <strong style="font-size:0.875rem; color:var(--text-main); font-weight:700;">Madero Este · EIA</strong>
             </div>
           </div>
@@ -198,14 +215,90 @@
             Evaluando opciones
           </h1>
           <p class="hero-lead" style="max-width:620px; margin-top:14px;">
-            Evaluación objetiva de mercado para EIA: 8 filtros excluyentes, matriz RFP de 77 requerimientos funcionales y comparativa de Costo Total de Propiedad a 3 años.
+            Evaluación objetiva de soluciones sobre una <strong>Matriz RFP de 77 ítems</strong>, análisis de dominancia y frontera eficiente, modelo de Costo Total a 3 años y recomendación: <em>"Avanzar con Webdox, pero no firmar todavía"</em>.
           </p>
         </div>
 
         <div class="hero-illustration-box">
-          <img src="assets/undraw_select_option.svg" alt="Ilustración Selección de Software EIA" class="undraw-img">
+          <img src="assets/undraw_select_option.svg" alt="Ilustración Evaluación Económica EIA" class="undraw-img">
         </div>
 
+      </div>
+    </section>
+
+    <!-- EIA Story Journey Tracker / Indicador de Recorrido -->
+    <section class="eia-journey-section">
+      <div class="container eia-journey-container">
+        <div class="eia-journey-topbar">
+          <div class="eia-journey-meta">
+            <span class="eia-journey-label"><i class="fa-solid fa-route"></i> Recorrido Metodológico EIA</span>
+            <span class="eia-journey-badge">Fase 03 de 05 · Matriz RFP & Costos (TCO)</span>
+          </div>
+          <div class="eia-journey-progress-box">
+            <div class="eia-journey-progress-track">
+              <div class="eia-journey-progress-fill" style="width: 60%;"></div>
+            </div>
+            <span class="eia-journey-pct">60%</span>
+          </div>
+        </div>
+
+        <nav class="eia-journey-nav" aria-label="Recorrido de fases EIA">
+          <div class="eia-journey-step">
+            <a href="eia.html" class="eia-journey-link is-completed" title="Volver al Resumen EIA">
+              <span class="eia-journey-step-circle"><i class="fa-solid fa-check" style="font-size:0.65rem;"></i></span>
+              <div class="eia-journey-step-info">
+                <span class="eia-journey-step-phase">Inicio</span>
+                <span class="eia-journey-step-name">Resumen</span>
+              </div>
+            </a>
+          </div>
+          <div class="eia-journey-step">
+            <a href="1-entender-la-organizacion.html" class="eia-journey-link is-completed" title="Volver a Fase 01: Entendiendo la organización">
+              <span class="eia-journey-step-circle"><i class="fa-solid fa-check" style="font-size:0.65rem;"></i></span>
+              <div class="eia-journey-step-info">
+                <span class="eia-journey-step-phase">Fase 01</span>
+                <span class="eia-journey-step-name">Entender</span>
+              </div>
+            </a>
+          </div>
+          <div class="eia-journey-step">
+            <a href="2-definir-el-cambio.html" class="eia-journey-link is-completed" title="Volver a Fase 02: Definiendo el cambio">
+              <span class="eia-journey-step-circle"><i class="fa-solid fa-check" style="font-size:0.65rem;"></i></span>
+              <div class="eia-journey-step-info">
+                <span class="eia-journey-step-phase">Fase 02</span>
+                <span class="eia-journey-step-name">Definir</span>
+              </div>
+            </a>
+          </div>
+          <div class="eia-journey-step">
+            <a href="3-evaluar-opciones.html" class="eia-journey-link is-active" title="Estás en la Fase 03">
+              <span class="eia-journey-step-circle">03</span>
+              <div class="eia-journey-step-info">
+                <span class="eia-journey-step-phase">Fase 03</span>
+                <span class="eia-journey-step-name">Evaluar</span>
+              </div>
+              <span class="eia-journey-active-dot"></span>
+            </a>
+          </div>
+          <div class="eia-journey-step">
+            <a href="4-explorar-innovacion.html" class="eia-journey-link" title="Ir a Fase 04: Explorando innovación">
+              <span class="eia-journey-step-circle">04</span>
+              <div class="eia-journey-step-info">
+                <span class="eia-journey-step-phase">Fase 04</span>
+                <span class="eia-journey-step-name">Innovar</span>
+              </div>
+            </a>
+          </div>
+          <div class="eia-journey-step">
+            <a href="5-cierre.html" class="eia-journey-link" title="Ir a Fase 05: Síntesis, Cierre y Hoja de Ruta">
+              <span class="eia-journey-step-circle">05</span>
+              <div class="eia-journey-step-info">
+                <span class="eia-journey-step-phase">Fase 05</span>
+                <span class="eia-journey-step-name">Cierre</span>
+              </div>
+            </a>
+          </div>
+        </nav>
       </div>
     </section>
 
@@ -218,7 +311,7 @@
           <!-- Main Column -->
           <div class="spec-main">
             
-            <!-- Barra de Metodología con Popover Interactivo (Explicación Sencilla) -->
+            <!-- Barra de Metodología con Popover Interactivo (Preservado 100%) -->
             <div class="methodology-bar-wrapper">
               <div class="methodology-pill-bar">
                 <div class="methodology-pill-info">
@@ -227,7 +320,7 @@
                   </span>
                   <div class="methodology-pill-texts">
                     <span class="methodology-pill-kicker">Metodología de esta fase</span>
-                    <span class="methodology-pill-title">Matriz RFP, Scoring Ponderado y Costo Total (TCO) · ¿En qué consisten?</span>
+                    <span class="methodology-pill-title">Matriz RFP Multicriterio y Costo Total de Propiedad (TCO/CTP) · ¿En qué consisten?</span>
                   </div>
                 </div>
                 <button type="button" class="methodology-trigger-btn" aria-expanded="false" aria-controls="popover-metodologia-03">
@@ -238,7 +331,7 @@
               </div>
 
               <!-- Popover Desplegable -->
-              <aside id="popover-metodologia-03" class="methodology-popover-box" role="region" aria-label="Metodología de Evaluación y RFP">
+              <aside id="popover-metodologia-03" class="methodology-popover-box" role="region" aria-label="Metodología de Selección y RFP">
                 <div class="popover-header">
                   <div class="popover-badge-tag">
                     <i class="fa-solid fa-lightbulb"></i>
@@ -250,19 +343,19 @@
                 </div>
                 
                 <h3 class="popover-headline">
-                  ¿Qué es una Matriz RFP y cómo se evaluaron los proveedores de software?
+                  ¿Cómo se evaluaron los sistemas y qué es el Costo Total de Propiedad (TCO)?
                 </h3>
 
                 <div class="popover-explain-grid">
                   <!-- Bloque 1: ¿Qué es? -->
                   <div class="explain-card concept-card">
                     <div class="explain-card-header">
-                      <span class="explain-card-icon concept-icon"><i class="fa-solid fa-table-list"></i></span>
+                      <span class="explain-card-icon concept-icon"><i class="fa-solid fa-scale-balanced"></i></span>
                       <h4>¿Qué es?</h4>
                     </div>
                     <p>
-                      Un <strong>RFP</strong> (<em>Request for Proposal</em> o Pliego de Condiciones) es un documento formal donde la empresa escribe con exactitud qué necesita antes de escuchar a los vendedores de software.<br><br>
-                      La <strong>Matriz RFP</strong> es una tabla comparativa donde se califica a cada software con una nota objetiva. El <strong>Costo Total (TCO)</strong> es la suma de todo lo que va a costar el sistema en 3 años (licencias, instalación, soporte y mantenimiento).
+                      La <strong>Matriz RFP (Petición de Propuestas)</strong> es una tabla de evaluación con puntajes objetivos para comparar distintos programas sin dejarse llevar por el marketing de los vendedores.<br><br>
+                      El <strong>Costo Total de Propiedad (TCO o CTP a 3 años)</strong> suma no solo el precio de compra del software, sino lo que costará ponerlo en marcha, capacitar a la gente y mantenerlo funcionando mes a mes.
                     </p>
                   </div>
 
@@ -275,15 +368,15 @@
                     <ul class="explain-steps-list">
                       <li>
                         <span class="explain-step-badge">1</span>
-                        <span><strong>Filtros mínimos (Go / No-Go):</strong> Se descartan los proveedores que no cumplen con requisitos legales básicos o soporte en Argentina.</span>
+                        <span><strong>Regla de medición idéntica:</strong> Se definieron 4 aspectos (Funcional 35%, Proveedor 30%, Técnico 20%, Económico 15%) y 77 preguntas precisas.</span>
                       </li>
                       <li>
                         <span class="explain-step-badge">2</span>
-                        <span><strong>Puntuación por importancia (Scoring):</strong> A cada función (firma digital, alertas de cobro, reportes) se le da un peso y se califica a cada candidato (Webdox, Calipso, Axoft, Microsoft).</span>
+                        <span><strong>Calificación estricta (1 al 5):</strong> Solo se asigna puntaje alto a lo documentado o verificado; lo no probado se califica como pendiente.</span>
                       </li>
                       <li>
                         <span class="explain-step-badge">3</span>
-                        <span><strong>Cálculo del Costo Total (TCO a 3 años):</strong> Se calcula el precio real completo incluyendo horas de puesta en marcha y soporte técnico.</span>
+                        <span><strong>Cálculo a 3 años:</strong> Se calcula el desembolso inicial, las licencias anuales de Microsoft 365, el mantenimiento de Tango y el costo por usuario.</span>
                       </li>
                     </ul>
                   </div>
@@ -297,71 +390,721 @@
                     <ul class="explain-value-list">
                       <li>
                         <i class="fa-solid fa-check"></i>
-                        <span><strong>Elección imparcial:</strong> Se compra con números y fundamentos técnicos, no por la simpatía del vendedor comercial.</span>
+                        <span><strong>Decisión sin sorpresas:</strong> Evita contratar un software barato que después cobre fortunas por cada cambio o usuario nuevo.</span>
                       </li>
                       <li>
                         <i class="fa-solid fa-check"></i>
-                        <span><strong>Cero costos ocultos:</strong> Se destapan gastos de implementación o mantenimiento anual que no figuraban en el folleto.</span>
+                        <span><strong>Poder de negociación:</strong> Brinda a la empresa una lista de 10 puntos concretos para exigir a los proveedores antes de firmar.</span>
                       </li>
                       <li>
                         <i class="fa-solid fa-check"></i>
-                        <span><strong>Poder de negociación:</strong> Permite conseguir descuentos comerciales al poner a competir a los proveedores bajo las mismas reglas.</span>
+                        <span><strong>Inversión defendible:</strong> Permite a la Gerencia saber exactamente cuánto gastará cada mes sin desvíos imprevistos.</span>
                       </li>
                     </ul>
                   </div>
                 </div>
 
                 <div class="popover-simple-footer">
-                  <span><i class="fa-solid fa-circle-info" style="color:var(--primary-blue); margin-right:6px;"></i> Conceptos de Pliego RFP, Evaluación Multicriterio y Costo Total TCO.</span>
+                  <span><i class="fa-solid fa-circle-info" style="color:var(--primary-blue); margin-right:6px;"></i> Conceptos de Matriz RFP de Selección Tecnológica y Modelado TCO a 36 meses.</span>
                   <span style="font-weight:600; color:var(--text-main);">Fase 03 · Evaluando Opciones</span>
                 </div>
               </aside>
             </div>
 
-            <!-- Card 1: 8 Filtros Mínimos (Clean Checklist UX) -->
+            <!-- Claves Ejecutivas de la Fase 03 -->
+            <div class="apb-tldr-card reveal-on-scroll" style="margin-bottom:28px; background:linear-gradient(135deg, #FFFFFF 0%, #F8FAFC 100%); border-left:5px solid #16A34A;">
+              <div class="apb-tldr-header">
+                <span class="apb-tldr-title" style="font-size:1.05rem;">
+                  <i class="fa-solid fa-bolt" style="color:#16A34A;"></i>
+                  <span>Las 3 Claves de esta Fase</span>
+                </span>
+              </div>
+              <div class="apb-tldr-grid">
+                <div class="apb-tldr-item" style="background:#FFFFFF; padding:14px; border-radius:var(--radius-sm); border:1px solid var(--border-card);">
+                  <div class="apb-tldr-icon" style="background:#FEE2E2; color:#DC2626;"><i class="fa-solid fa-filter-circle-xmark"></i></div>
+                  <div>
+                    <strong style="color:var(--text-main); font-size:0.85rem; margin-bottom:4px;">1. Dos Opciones Descartadas</strong>
+                    <p style="font-size:0.78125rem; color:var(--text-body); margin:0; line-height:1.45;">
+                      Tras auditar 77 criterios, <strong>Tango y Calipso quedan descartadas matemáticamente</strong>: cuestan más y cumplen menos. El duelo final en la frontera eficiente queda entre Microsoft 365 (menor costo) y Webdox CLM (máxima funcionalidad).
+                    </p>
+                  </div>
+                </div>
+
+                <div class="apb-tldr-item" style="background:#FFFFFF; padding:14px; border-radius:var(--radius-sm); border:1px solid var(--border-card);">
+                  <div class="apb-tldr-icon" style="background:#DCFCE7; color:#16A34A;"><i class="fa-solid fa-trophy"></i></div>
+                  <div>
+                    <strong style="color:var(--text-main); font-size:0.85rem; margin-bottom:4px;">2. Por qué Pagar USD 180+/mes por Webdox</strong>
+                    <p style="font-size:0.78125rem; color:var(--text-body); margin:0; line-height:1.45;">
+                      La brecha a 3 años entre Microsoft y Webdox es de USD 6.475 (USD 180 al mes). Con Microsoft habría que <em>programar todo desde cero</em>; <strong>Webdox ya trae de fábrica un 89% funcional</strong> con alertas 90/60/30, versionado y soporte oficial.
+                    </p>
+                  </div>
+                </div>
+
+                <div class="apb-tldr-item" style="background:#FFFFFF; padding:14px; border-radius:var(--radius-sm); border:1px solid var(--border-card);">
+                  <div class="apb-tldr-icon" style="background:#FEF3C7; color:#D97706;"><i class="fa-solid fa-coins"></i></div>
+                  <div>
+                    <strong style="color:var(--text-main); font-size:0.85rem; margin-bottom:4px;">3. El Retorno (ROI) Paga el Proyecto</strong>
+                    <p style="font-size:0.78125rem; color:var(--text-body); margin:0; line-height:1.45;">
+                      Casi el 50% del gasto (~USD 38.070) es base ineludible elija lo que elija. En Puerto Madero, 1 mes de vacancia cuesta entre USD 4.000 y USD 12.000: <strong>evitar una sola vacancia de local cada 2 años amortiza la totalidad del sistema</strong>.
+                    </p>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- STORYTELLING 01: EL CONJUNTO DE 3 COMPONENTES Y LA REGLA DE MEDICIÓN -->
             <article class="visual-slide-card">
-              <h2 class="visual-slide-title">8 Filtros Mínimos Obligatorios (Go / No-Go)</h2>
+              <span class="story-narrative-kicker"><i class="fa-solid fa-magnifying-glass-chart"></i> Desmitificando el Presupuesto</span>
+              <h2 class="visual-slide-title">Cuatro alternativas, una misma regla de medición</h2>
+              <div class="editorial-rhetorical-q">
+                <i class="fa-regular fa-circle-question"></i>
+                <span>¿Cómo medir objetivamente a cuatro proveedores bajo un pliego RFP riguroso de 77 criterios funcionales?</span>
+              </div>
               <p class="visual-lead-text">
-                Criterios excluyentes que cualquier proveedor debió superar para ser admitido en la comparativa:
+                Para comparar de manera objetiva, el equipo construyó un instrumento de evaluación multicriterio riguroso compuesto por <strong>4 aspectos ponderados, 24 categorías temáticas y 77 ítems calificados de 1 a 5</strong>, sujetos a <strong>8 condiciones excluyentes ineludibles</strong>:
               </p>
 
-              <!-- Clean Checklist Layout -->
-              <div class="clean-check-grid">
-                <div class="clean-check-item">
-                  <span class="clean-check-icon"><i class="fa-solid fa-check"></i></span>
-                  <span>Soporte legal y comercial en Argentina</span>
-                </div>
-                <div class="clean-check-item">
-                  <span class="clean-check-icon"><i class="fa-solid fa-check"></i></span>
-                  <span style="display:flex; align-items:center; gap:8px; flex-wrap:wrap; width:100%;">
-                    <span>Integración comprobable con Tango Gestión</span>
-                    <span class="vendor-inline-badge" title="Axoft Argentina"><img src="assets/logo-axoft-dark.png" alt="Logo Axoft"> Axoft</span>
+              <!-- Escala de Calificación y Regla Excluyente -->
+              <div style="background:#FFFBEB; border:1px solid #FDE68A; border-radius:var(--radius-sm); padding:14px 18px; margin:16px 0; display:flex; align-items:flex-start; gap:12px;">
+                <i class="fa-solid fa-scale-balanced" style="color:#D97706; font-size:1.15rem; margin-top:2px; flex-shrink:0;"></i>
+                <div style="font-size:0.8125rem; color:#92400E; line-height:1.55;">
+                  <strong>Regla de Calificación Homogénea (1 a 5):</strong><br>
+                  <span style="display:inline-block; margin-top:3px;">
+                    <strong>1:</strong> No cumple / Excluye &nbsp;|&nbsp; 
+                    <strong>2:</strong> Condicional / Cumplimiento parcial &nbsp;|&nbsp; 
+                    <strong>3:</strong> A verificar / Requiere validación &nbsp;|&nbsp; 
+                    <strong>4 y 5:</strong> Acreditado / Con soporte nativo demostrable.
+                  </span>
+                  <br>
+                  <span style="font-weight:700; color:#B45309; display:inline-block; margin-top:3px;">
+                    <i class="fa-solid fa-triangle-exclamation"></i> Regla de oro: Un puntaje de "1" en cualquiera de las 8 condiciones excluyentes deja a la alternativa fuera del proceso, sin importar su puntaje general.
                   </span>
                 </div>
-                <div class="clean-check-item">
-                  <span class="clean-check-icon"><i class="fa-solid fa-check"></i></span>
-                  <span>Cumplimiento Ley 25.326 de Protección de Datos</span>
+              </div>
+
+              <!-- Las 8 Condiciones Excluyentes del Pliego RFP -->
+              <div style="background:var(--bg-surface); border:1px solid var(--border-subtle); border-radius:var(--radius-md); padding:20px; margin:20px 0;">
+                <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px; margin-bottom:12px;">
+                  <h4 style="font-size:0.875rem; font-weight:800; color:var(--text-main); margin:0; text-transform:uppercase; letter-spacing:0.04em; display:flex; align-items:center; gap:8px;">
+                    <i class="fa-solid fa-shield-halved" style="color:var(--accent-terracotta);"></i> Las 8 Condiciones Excluyentes del Pliego RFP
+                  </h4>
+                  <span style="font-size:0.6875rem; font-weight:700; color:#DC2626; background:#FEE2E2; padding:3px 10px; border-radius:999px;">
+                    Hallazgo Crítico: Ninguna alternativa pasa incondicionalmente
+                  </span>
                 </div>
-                <div class="clean-check-item">
-                  <span class="clean-check-icon"><i class="fa-solid fa-check"></i></span>
-                  <span>Control de accesos basado en roles (RBAC)</span>
+                <p style="font-size:0.8125rem; color:var(--text-body); margin-bottom:14px; line-height:1.5;">
+                  La matriz RFP define ocho condiciones innegociables: su incumplimiento descalifica a la opción con independencia del puntaje general. Se evalúan tomando la calificación más baja (1: No cumple, 2: Condicionado por desarrollo, 3: A verificar con demo, 4-5: Acreditado):
+                </p>
+                
+                <div class="table-scroll-wrap">
+                  <table style="width:100%; min-width:680px; border-collapse:collapse; font-size:0.75rem; background:#FFFFFF;">
+                    <thead>
+                      <tr style="background:#F1F5F9; border-bottom:1px solid #CBD5E1; text-align:left;">
+                        <th style="padding:8px 10px;">Condición Excluyente</th>
+                        <th style="padding:8px 8px; text-align:center;">Ítem</th>
+                        <th style="padding:8px 8px; text-align:center;">Axoft (Tango)</th>
+                        <th style="padding:8px 8px; text-align:center; color:#16A34A;">Webdox</th>
+                        <th style="padding:8px 8px; text-align:center;">Calipso</th>
+                        <th style="padding:8px 8px; text-align:center;">Microsoft</th>
+                        <th style="padding:8px 12px;">Observación de Auditoría</th>
+                      </tr>
+                    </thead>
+                    <tbody>
+                      <tr style="border-bottom:1px solid #E2E8F0;">
+                        <td style="padding:8px 10px; font-weight:700;">1. Repositorio Centralizado Único</td>
+                        <td style="padding:8px 8px; text-align:center; color:var(--text-muted);">2.2.1</td>
+                        <td style="padding:8px 8px; text-align:center; color:#DC2626; font-weight:700;">2</td>
+                        <td style="padding:8px 8px; text-align:center; color:#16A34A; font-weight:700;">5</td>
+                        <td style="padding:8px 8px; text-align:center; color:#16A34A; font-weight:700;">5</td>
+                        <td style="padding:8px 8px; text-align:center; color:#16A34A; font-weight:700;">5</td>
+                        <td style="padding:8px 12px; color:var(--text-body);">Axoft requiere construirlo; Tango no provee gestor documental nativo.</td>
+                      </tr>
+                      <tr style="border-bottom:1px solid #E2E8F0;">
+                        <td style="padding:8px 10px; font-weight:700;">2. Perfiles Diferenciados (RBAC)</td>
+                        <td style="padding:8px 8px; text-align:center; color:var(--text-muted);">3.2.1</td>
+                        <td style="padding:8px 8px; text-align:center; color:#16A34A; font-weight:700;">4</td>
+                        <td style="padding:8px 8px; text-align:center; color:#16A34A; font-weight:700;">5</td>
+                        <td style="padding:8px 8px; text-align:center; color:#16A34A; font-weight:700;">4</td>
+                        <td style="padding:8px 8px; text-align:center; color:#16A34A; font-weight:700;">5</td>
+                        <td style="padding:8px 12px; color:var(--text-body);">Acreditado en todas; clave para eliminar el acceso amplio actual.</td>
+                      </tr>
+                      <tr style="border-bottom:1px solid #E2E8F0;">
+                        <td style="padding:8px 10px; font-weight:700;">3. Trazabilidad sobre Cambios y Operaciones</td>
+                        <td style="padding:8px 8px; text-align:center; color:var(--text-muted);">2.5.1</td>
+                        <td style="padding:8px 8px; text-align:center; color:#DC2626; font-weight:700;">2</td>
+                        <td style="padding:8px 8px; text-align:center; color:#16A34A; font-weight:700;">5</td>
+                        <td style="padding:8px 8px; text-align:center; color:#16A34A; font-weight:700;">4</td>
+                        <td style="padding:8px 8px; text-align:center; color:#16A34A; font-weight:700;">4</td>
+                        <td style="padding:8px 12px; color:var(--text-body);">Axoft exige desarrollo adicional. Las otras 3 lo traen de origen.</td>
+                      </tr>
+                      <tr style="border-bottom:1px solid #E2E8F0;">
+                        <td style="padding:8px 10px; font-weight:700;">4. Alertas Preventivas de Vencimientos</td>
+                        <td style="padding:8px 8px; text-align:center; color:var(--text-muted);">2.4.1</td>
+                        <td style="padding:8px 8px; text-align:center; color:#DC2626; font-weight:700;">2</td>
+                        <td style="padding:8px 8px; text-align:center; color:#16A34A; font-weight:700;">5</td>
+                        <td style="padding:8px 8px; text-align:center; color:#D97706; font-weight:700;">3</td>
+                        <td style="padding:8px 8px; text-align:center; color:#16A34A; font-weight:700;">4</td>
+                        <td style="padding:8px 12px; color:var(--text-body);">Webdox resuelve alertas a 90/60/30 de fábrica; Calipso sobre modelo genérico.</td>
+                      </tr>
+                      <tr style="border-bottom:1px solid #E2E8F0; background:#FFFBEB;">
+                        <td style="padding:8px 10px; font-weight:700; color:#92400E;">5. Intercambio de Datos con Tango ERP</td>
+                        <td style="padding:8px 8px; text-align:center; color:var(--text-muted);">3.1.1</td>
+                        <td style="padding:8px 8px; text-align:center; color:#16A34A; font-weight:800;">5</td>
+                        <td style="padding:8px 8px; text-align:center; color:#DC2626; font-weight:800;">2</td>
+                        <td style="padding:8px 8px; text-align:center; color:#D97706; font-weight:700;">3</td>
+                        <td style="padding:8px 8px; text-align:center; color:#D97706; font-weight:700;">3</td>
+                        <td style="padding:8px 12px; color:#78350F; font-weight:600;">Condición crítica: Solo Axoft es nativa; Webdox, Calipso y M365 requieren PoC.</td>
+                      </tr>
+                      <tr style="border-bottom:1px solid #E2E8F0;">
+                        <td style="padding:8px 10px; font-weight:700;">6. Servicios de Soporte y Capacitación</td>
+                        <td style="padding:8px 8px; text-align:center; color:var(--text-muted);">1.3.1</td>
+                        <td style="padding:8px 8px; text-align:center; color:#16A34A; font-weight:700;">4</td>
+                        <td style="padding:8px 8px; text-align:center; color:#D97706; font-weight:700;">3</td>
+                        <td style="padding:8px 8px; text-align:center; color:#16A34A; font-weight:700;">4</td>
+                        <td style="padding:8px 8px; text-align:center; color:#D97706; font-weight:700;">3</td>
+                        <td style="padding:8px 12px; color:var(--text-body);">M365 y Webdox exigen pactar por contrato horas de acompañamiento formal.</td>
+                      </tr>
+                      <tr style="border-bottom:1px solid #E2E8F0;">
+                        <td style="padding:8px 10px; font-weight:700;">7. Claridad de Costos Recurrentes</td>
+                        <td style="padding:8px 8px; text-align:center; color:var(--text-muted);">4.1.1</td>
+                        <td style="padding:8px 8px; text-align:center; color:#16A34A; font-weight:700;">5</td>
+                        <td style="padding:8px 8px; text-align:center; color:#16A34A; font-weight:700;">5</td>
+                        <td style="padding:8px 8px; text-align:center; color:#D97706; font-weight:700;">3</td>
+                        <td style="padding:8px 8px; text-align:center; color:#16A34A; font-weight:700;">5</td>
+                        <td style="padding:8px 12px; color:var(--text-body);">Calipso opera sobre ticket mínimo de USD 500/mes; M365 y TFactura son públicos.</td>
+                      </tr>
+                      <tr>
+                        <td style="padding:8px 10px; font-weight:700;">8. Requisitos de Seguridad y Respaldo</td>
+                        <td style="padding:8px 8px; text-align:center; color:var(--text-muted);">3.6.1</td>
+                        <td style="padding:8px 8px; text-align:center; color:#DC2626; font-weight:700;">2</td>
+                        <td style="padding:8px 8px; text-align:center; color:#16A34A; font-weight:700;">5</td>
+                        <td style="padding:8px 8px; text-align:center; color:#16A34A; font-weight:700;">4</td>
+                        <td style="padding:8px 8px; text-align:center; color:#16A34A; font-weight:700;">4</td>
+                        <td style="padding:8px 12px; color:var(--text-body);">Axoft requiere presupuesto externo; la nube (Webdox/M365) lo incluye de fábrica.</td>
+                      </tr>
+                    </tbody>
+                  </table>
                 </div>
-                <div class="clean-check-item">
-                  <span class="clean-check-icon"><i class="fa-solid fa-check"></i></span>
-                  <span>Alertas automáticas de vencimiento a 90, 60 y 30 días</span>
+                <div style="margin-top:14px; background:#F8FAFC; border-left:4px solid #64748B; padding:10px 14px; font-size:0.75rem; color:var(--text-body); line-height:1.45;">
+                  <strong>Lectura Ejecutiva:</strong> Axoft queda condicionada en 4 condiciones (repositorio, trazabilidad, alertas y respaldo) porque deben construirse desde cero. Webdox queda condicionada en <strong>una sola pero crítica: la interoperabilidad con Tango</strong>. Por ello, la PoC técnica previa no evalúa a Webdox: evalúa la capacidad de apertura de la instalación local de Tango de EIA.
                 </div>
-                <div class="clean-check-item">
-                  <span class="clean-check-icon"><i class="fa-solid fa-check"></i></span>
-                  <span>Log de auditoría inmutable de modificaciones</span>
+              </div>
+
+              <!-- Fichas de Antecedentes de los 4 Proveedores -->
+              <div style="background:#FFFFFF; border:1px solid var(--border-card); border-radius:var(--radius-md); padding:20px; margin:22px 0;">
+                <h4 style="font-size:0.875rem; font-weight:800; color:var(--text-main); margin:0 0 12px; text-transform:uppercase; letter-spacing:0.04em; display:flex; align-items:center; gap:8px;">
+                  <i class="fa-solid fa-building-circle-check" style="color:var(--primary-blue);"></i> Antecedentes Corporativos de las 4 Soluciones Evaluadas
+                </h4>
+                <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(240px, 1fr)); gap:12px; font-size:0.8125rem;">
+                  <div style="background:var(--bg-surface); padding:14px; border-radius:var(--radius-sm); border-top:3px solid #DC2626;">
+                    <strong style="color:var(--text-main); display:block; margin-bottom:4px;">Axoft Argentina S.A. (Tango)</strong>
+                    <p style="color:var(--text-body); margin:0; line-height:1.4; font-size:0.75rem;">
+                      <strong>Sede:</strong> CABA, Argentina (desde finales de 1980).<br>
+                      <strong>Producto:</strong> Tango Gestión + TFactura.io (nube).<br>
+                      <strong>Perfil:</strong> Líder indiscutido en PyMEs locales. Ventaja máxima en contabilidad y facturación, pero carencia total de repositorio contractual y ciclo de vida de contratos (debería construirse a medida).
+                    </p>
+                  </div>
+                  <div style="background:var(--bg-surface); padding:14px; border-radius:var(--radius-sm); border-top:3px solid #D97706;">
+                    <strong style="color:var(--text-main); display:block; margin-bottom:4px;">Calipso (Visma)</strong>
+                    <p style="color:var(--text-body); margin:0; line-height:1.4; font-size:0.75rem;">
+                      <strong>Sede:</strong> Vicente López, Bs. As. (Grupo Visma desde 2022).<br>
+                      <strong>Producto:</strong> Portal de Gestión Documental y Clientes.<br>
+                      <strong>Perfil:</strong> +30 años de experiencia, 122 empleados, respaldo noruego. Fuerte en repositorio y aprobaciones, pero ticket mínimo de USD 500/mes para empresas mayores y es competidor directo de Tango.
+                    </p>
+                  </div>
+                  <div style="background:var(--bg-surface); padding:14px; border-radius:var(--radius-sm); border-top:3px solid #16A34A;">
+                    <strong style="color:var(--text-main); display:block; margin-bottom:4px;">Webdox CLM (Recomendada)</strong>
+                    <p style="color:var(--text-body); margin:0; line-height:1.4; font-size:0.75rem;">
+                      <strong>Sede:</strong> Santiago de Chile, con operación regional (desde 2012).<br>
+                      <strong>Producto:</strong> Contract Lifecycle Management SaaS puro.<br>
+                      <strong>Perfil:</strong> Concebida 100% para el ciclo contractual (89% funcional). Alertas a 90/60/30 de fábrica, versionado y trazabilidad. Brecha: no tiene integración probada con Tango en Argentina.
+                    </p>
+                  </div>
+                  <div style="background:var(--bg-surface); padding:14px; border-radius:var(--radius-sm); border-top:3px solid #2563EB;">
+                    <strong style="color:var(--text-main); display:block; margin-bottom:4px;">Microsoft Corporation</strong>
+                    <p style="color:var(--text-body); margin:0; line-height:1.4; font-size:0.75rem;">
+                      <strong>Sede:</strong> Redmond, EE.UU. (30 años en Argentina).<br>
+                      <strong>Producto:</strong> SharePoint + Power Apps + Automate.<br>
+                      <strong>Perfil:</strong> Excelencia técnica (80,9%), licenciamiento económico, pero la solución de contratos se debe CONSTRUIR a medida (220 h de partner implementador sin soporte del fabricante).
+                    </p>
+                  </div>
                 </div>
-                <div class="clean-check-item">
-                  <span class="clean-check-icon"><i class="fa-solid fa-check"></i></span>
-                  <span>Licenciamiento escalable a 15 usuarios pyme</span>
+              </div>
+
+              <!-- Explicación de los 4 Aspectos Ponderados (Por qué pesan lo que pesan) -->
+              <div style="margin:20px 0;">
+                <h4 style="font-size:0.875rem; font-weight:800; color:var(--text-main); margin:0 0 10px; text-transform:uppercase; letter-spacing:0.04em;">
+                  <i class="fa-solid fa-chart-pie" style="color:var(--accent-terracotta); margin-right:6px;"></i> ¿Cómo se Ponderan los 77 Ítems?
+                </h4>
+                <p style="font-size:0.8125rem; color:var(--text-body); margin-bottom:12px; line-height:1.5;">
+                  Los 77 ítems se distribuyen en 24 categorías temáticas ponderadas estratégicamente según el contexto y las capacidades reales del equipo de EIA (7 colaboradores sin departamento de IT propio):
+                </p>
+                <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(210px, 1fr)); gap:10px;">
+                  <div style="background:var(--bg-surface); padding:14px; border-radius:var(--radius-sm); border-top:3px solid var(--accent-terracotta);">
+                    <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:4px;">
+                      <span style="font-size:0.8125rem; font-weight:800; color:var(--text-main);">1. Funcional</span>
+                      <strong style="font-size:1.15rem; color:var(--accent-terracotta);">35%</strong>
+                    </div>
+                    <p style="font-size:0.75rem; color:var(--text-body); margin:0; line-height:1.45;">
+                      <strong>El dolor principal:</strong> Gestión del ciclo contractual, alertas, repositorio y workflows. Decisivo para erradicar el trabajo manual.
+                    </p>
+                  </div>
+                  <div style="background:var(--bg-surface); padding:14px; border-radius:var(--radius-sm); border-top:3px solid var(--text-main);">
+                    <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:4px;">
+                      <span style="font-size:0.8125rem; font-weight:800; color:var(--text-main);">2. Proveedor</span>
+                      <strong style="font-size:1.15rem; color:var(--text-main);">30%</strong>
+                    </div>
+                    <p style="font-size:0.75rem; color:var(--text-body); margin:0; line-height:1.45;">
+                      <strong>Acompañamiento vital:</strong> Solidez financiera del partner, SLA, soporte local y horas de capacitación para evitar fatiga de adopción.
+                    </p>
+                  </div>
+                  <div style="background:var(--bg-surface); padding:14px; border-radius:var(--radius-sm); border-top:3px solid #2563EB;">
+                    <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:4px;">
+                      <span style="font-size:0.8125rem; font-weight:800; color:var(--text-main);">3. Técnico</span>
+                      <strong style="font-size:1.15rem; color:#2563EB);">20%</strong>
+                    </div>
+                    <p style="font-size:0.75rem; color:var(--text-body); margin:0; line-height:1.45;">
+                      <strong>Factibilidad e integración:</strong> Arquitectura SaaS cloud nativa, APIs abiertas para sincronización con Tango y seguridad perimetral.
+                    </p>
+                  </div>
+                  <div style="background:var(--bg-surface); padding:14px; border-radius:var(--radius-sm); border-top:3px solid #059669;">
+                    <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:4px;">
+                      <span style="font-size:0.8125rem; font-weight:800; color:var(--text-main);">4. Económico</span>
+                      <strong style="font-size:1.15rem; color:#059669);">15%</strong>
+                    </div>
+                    <p style="font-size:0.75rem; color:var(--text-body); margin:0; line-height:1.45;">
+                      <strong>Costo Total (TCO 3 años):</strong> Desembolso inicial de puesta en marcha + licencias anuales. Pesa 15% para priorizar la solución de fondo.
+                    </p>
+                  </div>
                 </div>
-                <div class="clean-check-item">
-                  <span class="clean-check-icon"><i class="fa-solid fa-check"></i></span>
-                  <span>Soporte técnico en español en huso horario local</span>
+              </div>
+
+              <!-- El Conjunto de 3 Componentes -->
+              <div style="background:var(--bg-surface); border:1px solid var(--border-subtle); border-radius:var(--radius-md); padding:20px; margin:20px 0;">
+                <h4 style="font-size:0.875rem; font-weight:800; color:var(--text-main); margin:0 0 10px; text-transform:uppercase; letter-spacing:0.04em;">
+                  <i class="fa-solid fa-layer-group" style="color:var(--accent-terracotta); margin-right:6px;"></i> La Selección Recae sobre un Conjunto de 3 Componentes
+                </h4>
+                <p style="font-size:0.8125rem; color:var(--text-body); margin-bottom:14px; line-height:1.5;">
+                  Leer el análisis como la compra de un producto aislado induce a error: <strong>casi la mitad de lo que EIA pagará (entre el 45% y el 53% del total) no corresponde a la decisión de software que este documento resuelve</strong>, sino a su infraestructura base ineludible:
+                </p>
+
+                <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(210px, 1fr)); gap:12px;">
+                  <div style="background:#FFFFFF; border:1px solid var(--border-card); border-radius:var(--radius-sm); padding:14px;">
+                    <span style="font-size:0.6875rem; font-weight:800; color:#2563EB; text-transform:uppercase; display:block; margin-bottom:4px;">1. Microsoft 365 Empresa Premium</span>
+                    <strong style="font-size:1.05rem; color:var(--text-main); display:block;">USD 2.688 / año</strong>
+                    <p style="font-size:0.75rem; color:var(--text-body); margin:4px 0 0;">Ofimática, Exchange, Teams, Defender e Intune. <em>Común a las 4 alternativas</em> (gasto nuevo indispensable).</p>
+                  </div>
+                  <div style="background:#FFFFFF; border:1px solid var(--border-card); border-radius:var(--radius-sm); padding:14px;">
+                    <span style="font-size:0.6875rem; font-weight:800; color:#059669; text-transform:uppercase; display:block; margin-bottom:4px;">2. Tango ERP (Axoft)</span>
+                    <strong style="font-size:1.05rem; color:var(--text-main); display:block;">USD 4.902 / año</strong>
+                    <p style="font-size:0.75rem; color:var(--text-body); margin:4px 0 0;">Gestión de ventas, compras, sueldos y contabilidad. <em>Ya contratado</em>, permanece como registro con cualquier opción.</p>
+                  </div>
+                  <div style="background:#FFFFFF; border:2px solid var(--accent-terracotta); border-radius:var(--radius-sm); padding:14px;">
+                    <span style="font-size:0.6875rem; font-weight:800; color:var(--accent-terracotta); text-transform:uppercase; display:block; margin-bottom:4px;">3. Webdox CLM (La Decisión)</span>
+                    <strong style="font-size:1.05rem; color:var(--accent-terracotta); display:block;">USD 6.840 / año</strong>
+                    <p style="font-size:0.75rem; color:var(--text-body); margin:4px 0 0;">Gestión contractual, alertas escalonadas a 90/60/30 días y repositorio. <em>Es la decisión a someter a votación</em>.</p>
+                  </div>
                 </div>
+              </div>
+            </article>
+
+            <!-- STORYTELLING 02: FRONTERA EFICIENTE Y DOMINANCIA -->
+            <article class="visual-slide-card">
+              <span class="story-narrative-kicker"><i class="fa-solid fa-chart-line"></i> Frontera de Eficiencia</span>
+              <h2 class="visual-slide-title">Solo dos opciones quedan en pie por dominancia</h2>
+              <div class="editorial-rhetorical-q">
+                <i class="fa-regular fa-circle-question"></i>
+                <span>¿Por qué quedan descartadas las opciones a medida y el ERP integral cuando se comparan costo versus beneficio?</span>
+              </div>
+              <p class="visual-lead-text">
+                Al cruzar el <strong>Cumplimiento Ponderado (%)</strong> contra el <strong>Costo Total a 3 años (USD)</strong>, la teoría de la decisión económica elimina automáticamente a dos de las cuatro opciones por quedar <em>estrictamente dominadas</em>:
+              </p>
+
+              <!-- Chart.js Canvas de Frontera Eficiente -->
+              <div class="chart-card-wrapper" style="margin:20px 0;">
+                <div class="chart-header">
+                  <h3 class="chart-title">Frontera Eficiente: Cumplimiento Ponderado vs. Costo Total a 3 Años</h3>
+                  <p class="chart-subtitle">Eje X: Costo a 3 años (miles USD · Menos es mejor) | Eje Y: Cumplimiento RFP (% · Más es mejor)</p>
+                </div>
+                <div class="chart-canvas-box" style="height:320px;">
+                  <canvas id="chartFronteraEficiente"></canvas>
+                </div>
+              </div>
+
+              <!-- Tabla de Resultados Comparativos RFP y CTP -->
+              <div class="table-scroll-hint">
+                <i class="fa-solid fa-arrows-left-right"></i>
+                <span>Desliza para ver la tabla completa</span>
+              </div>
+              <div class="table-scroll-wrap">
+                <table style="width:100%; min-width:640px; border-collapse:collapse; font-size:0.8125rem; background:#FFFFFF;">
+                  <thead>
+                    <tr style="background:var(--bg-surface); border-bottom:1px solid var(--border-subtle); text-align:left;">
+                      <th style="padding:10px 14px;">Alternativa Evaluada</th>
+                      <th style="padding:10px 14px;">Cumplimiento (%)</th>
+                      <th style="padding:10px 14px;">Puesta en Marcha</th>
+                      <th style="padding:10px 14px;">Costo Total 3 Años</th>
+                      <th style="padding:10px 14px;">Condición Económica</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr style="border-bottom:1px solid var(--border-subtle); background:#FFF5F5;">
+                      <td style="padding:10px 14px; font-weight:700;">Tango (Axoft + TFactura)</td>
+                      <td style="padding:10px 14px; color:#DC2626; font-weight:700;">53,4%</td>
+                      <td style="padding:10px 14px;">USD 29.683</td>
+                      <td style="padding:10px 14px;">USD 76.288</td>
+                      <td style="padding:10px 14px; color:#991B1B;"><i class="fa-solid fa-ban"></i> <strong>Estrictamente Dominada por Microsoft 365</strong> (cuesta $4.263 más y cumple 12,5 pts menos)</td>
+                    </tr>
+                    <tr style="border-bottom:1px solid var(--border-subtle); background:#FFF5F5;">
+                      <td style="padding:10px 14px; font-weight:700;">Calipso (Visma)</td>
+                      <td style="padding:10px 14px; color:#DC2626; font-weight:700;">64,8%</td>
+                      <td style="padding:10px 14px;">USD 27.825</td>
+                      <td style="padding:10px 14px;">USD 84.855</td>
+                      <td style="padding:10px 14px; color:#991B1B;"><i class="fa-solid fa-ban"></i> <strong>Estrictamente Dominada por Webdox</strong> (cuesta $6.355 más y cumple 7,4 pts menos)</td>
+                    </tr>
+                    <tr style="border-bottom:1px solid var(--border-subtle); background:#EFF6FF;">
+                      <td style="padding:10px 14px; font-weight:700;">Microsoft 365 (Power Apps / SharePoint)</td>
+                      <td style="padding:10px 14px; color:#2563EB; font-weight:700;">65,9%</td>
+                      <td style="padding:10px 14px;">USD 30.175</td>
+                      <td style="padding:10px 14px; font-weight:700;">USD 72.025</td>
+                      <td style="padding:10px 14px; color:#1E3A8A;"><i class="fa-solid fa-check"></i> <strong>Frontera Eficiente (Opción Menor Costo)</strong></td>
+                    </tr>
+                    <tr style="background:#F0FDF4;">
+                      <td style="padding:10px 14px; font-weight:800; color:#16A34A;">Webdox CLM (Recomendada)</td>
+                      <td style="padding:10px 14px; color:#16A34A; font-weight:800; font-size:0.9375rem;">72,2%</td>
+                      <td style="padding:10px 14px; font-weight:800; color:#16A34A;">USD 24.050 (Más bajo)</td>
+                      <td style="padding:10px 14px; font-weight:800;">USD 78.500</td>
+                      <td style="padding:10px 14px; color:#14532D;"><i class="fa-solid fa-trophy"></i> <strong>Frontera Eficiente (Líder Absoluto en Funcionalidad)</strong></td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+
+              <!-- Prueba de Robustez Econométrica -->
+              <div style="background:#FFFFFF; border:1px solid var(--border-card); border-radius:var(--radius-md); padding:20px; margin:22px 0;">
+                <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:12px; flex-wrap:wrap; gap:8px;">
+                  <h4 style="font-size:0.875rem; font-weight:800; color:var(--text-main); margin:0; text-transform:uppercase; letter-spacing:0.04em; display:flex; align-items:center; gap:8px;">
+                    <i class="fa-solid fa-scale-balanced" style="color:var(--primary-blue);"></i> Prueba de Robustez Metodológica: Neutralización del Aspecto Económico
+                  </h4>
+                  <span style="font-size:0.6875rem; font-weight:700; color:#16A34A; background:#DCFCE7; padding:3px 10px; border-radius:999px;">
+                    Confirmación de Dominancia
+                  </span>
+                </div>
+                <p style="font-size:0.8125rem; color:var(--text-body); margin-bottom:14px; line-height:1.5;">
+                  Dado que el criterio económico (15%) es el único valorado con base en presupuestos y estimaciones propias de consultoría, se aplicó una <strong>prueba de estrés econométrico eliminando el factor costo por completo</strong> (reponderando Funcional a 41,2%, Proveedor a 35,3% y Técnico a 23,5%):
+                </p>
+                <div class="table-scroll-wrap">
+                  <table style="width:100%; min-width:640px; border-collapse:collapse; font-size:0.75rem; background:#FFFFFF;">
+                    <thead>
+                      <tr style="background:#F1F5F9; border-bottom:1px solid #CBD5E1; text-align:left;">
+                        <th style="padding:8px 10px;">Solución Evaluada</th>
+                        <th style="padding:8px 8px; text-align:center;">Puntaje Estándar (con 15% Eco)</th>
+                        <th style="padding:8px 8px; text-align:center;">Puntaje sin Factor Costo</th>
+                        <th style="padding:8px 8px; text-align:center;">Variación Neta</th>
+                        <th style="padding:8px 12px;">Impacto en la Decisión</th>
+                      </tr>
+                    </thead>
+                    <tbody>
+                      <tr style="border-bottom:1px solid #E2E8F0;">
+                        <td style="padding:8px 10px; font-weight:700;">Axoft (Tango + TFactura)</td>
+                        <td style="padding:8px 8px; text-align:center;">53,4%</td>
+                        <td style="padding:8px 8px; text-align:center; color:#DC2626; font-weight:700;">50,0%</td>
+                        <td style="padding:8px 8px; text-align:center; color:#DC2626;">-3,4 pts</td>
+                        <td style="padding:8px 12px; color:var(--text-body);">Cae a la mitad exacta de cumplimiento; su posición dependía de su relativo bajo costo.</td>
+                      </tr>
+                      <tr style="border-bottom:1px solid #E2E8F0;">
+                        <td style="padding:8px 10px; font-weight:700;">Calipso (Visma)</td>
+                        <td style="padding:8px 8px; text-align:center;">64,8%</td>
+                        <td style="padding:8px 8px; text-align:center; color:#2563EB; font-weight:700;">67,4%</td>
+                        <td style="padding:8px 8px; text-align:center; color:#16A34A;">+2,6 pts</td>
+                        <td style="padding:8px 12px; color:var(--text-body);">Sube levemente al liberarse del castigo de su ticket mínimo de USD 500/mes.</td>
+                      </tr>
+                      <tr style="border-bottom:1px solid #E2E8F0;">
+                        <td style="padding:8px 10px; font-weight:700;">Microsoft 365 (Power Platform)</td>
+                        <td style="padding:8px 8px; text-align:center;">65,9%</td>
+                        <td style="padding:8px 8px; text-align:center; color:#2563EB; font-weight:700;">67,0%</td>
+                        <td style="padding:8px 8px; text-align:center; color:#16A34A;">+1,1 pts</td>
+                        <td style="padding:8px 12px; color:var(--text-body);">Se mantiene estable, superada ahora levemente por Calipso en aspecto técnico/proveedor.</td>
+                      </tr>
+                      <tr style="background:#F0FDF4;">
+                        <td style="padding:8px 10px; font-weight:800; color:#16A34A;">Webdox CLM</td>
+                        <td style="padding:8px 8px; text-align:center; font-weight:700;">72,2%</td>
+                        <td style="padding:8px 8px; text-align:center; color:#16A34A; font-weight:800; font-size:0.875rem;">75,6%</td>
+                        <td style="padding:8px 8px; text-align:center; color:#16A34A; font-weight:800;">+3,4 pts</td>
+                        <td style="padding:8px 12px; color:#14532D; font-weight:600;"><strong>La ventaja sobre el 2° puesto se amplía de 6,3 a 8,6 puntos.</strong> Demuestra que la recomendación no está forzada por el modelo de costos.</td>
+                      </tr>
+                    </tbody>
+                  </table>
+                </div>
+              </div>
+
+              <!-- Cashflow Desglosado Rubro por Rubro a 3 Años -->
+              <div style="background:#FFFFFF; border:1px solid var(--border-card); border-radius:var(--radius-md); padding:20px; margin:22px 0;">
+                <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:12px; flex-wrap:wrap; gap:8px;">
+                  <h4 style="font-size:0.875rem; font-weight:800; color:var(--text-main); margin:0; text-transform:uppercase; letter-spacing:0.04em; display:flex; align-items:center; gap:8px;">
+                    <i class="fa-solid fa-file-invoice-dollar" style="color:var(--accent-terracotta);"></i> Estructura de Costos Detallada a 3 Años por Rubro
+                  </h4>
+                  <span style="font-size:0.6875rem; font-weight:700; color:#1E3A8A; background:#DBEAFE; padding:3px 10px; border-radius:999px;">
+                    Base Moneda: USD
+                  </span>
+                </div>
+                <p style="font-size:0.8125rem; color:var(--text-body); margin-bottom:14px; line-height:1.5;">
+                  Desglose formal de la totalidad de partidas presupuestarias requeridas para cada solución, distinguiendo la inversión inicial de puesta en marcha (Año 1) de los gastos recurrentes anuales (Años 1 al 3):
+                </p>
+                <div class="table-scroll-wrap">
+                  <table style="width:100%; min-width:760px; border-collapse:collapse; font-size:0.75rem; background:#FFFFFF;">
+                    <thead>
+                      <tr style="background:#0F172A; color:#FFFFFF; text-align:left;">
+                        <th style="padding:8px 10px;">Partida Presupuestaria / Rubro</th>
+                        <th style="padding:8px 8px; text-align:right;">Axoft (Tango)</th>
+                        <th style="padding:8px 8px; text-align:right;">Calipso</th>
+                        <th style="padding:8px 8px; text-align:right;">Microsoft</th>
+                        <th style="padding:8px 8px; text-align:right; color:#86EFAC;">Webdox CLM</th>
+                        <th style="padding:8px 10px;">Justificación Metodológica</th>
+                      </tr>
+                    </thead>
+                    <tbody>
+                      <tr style="background:#F8FAFC; font-weight:700; border-bottom:1px solid #E2E8F0;">
+                        <td colspan="6" style="padding:6px 10px; color:#1E293B; text-transform:uppercase; font-size:0.6875rem; letter-spacing:0.05em;">A. Inversión Inicial de Puesta en Marcha (Desembolso Año 1)</td>
+                      </tr>
+                      <tr style="border-bottom:1px solid #E2E8F0;">
+                        <td style="padding:6px 10px;">1. Consultoría en procesos y cambio organizacional</td>
+                        <td style="padding:6px 8px; text-align:right;">USD 6.000</td>
+                        <td style="padding:6px 8px; text-align:right;">USD 6.000</td>
+                        <td style="padding:6px 8px; text-align:right;">USD 6.000</td>
+                        <td style="padding:6px 8px; text-align:right; font-weight:700;">USD 6.000</td>
+                        <td style="padding:6px 10px; color:var(--text-muted);">Común: redefinición de procesos de control de 40 contratos.</td>
+                      </tr>
+                      <tr style="border-bottom:1px solid #E2E8F0;">
+                        <td style="padding:6px 10px;">2. Carga inicial y depuración de datos (40 contratos)</td>
+                        <td style="padding:6px 8px; text-align:right;">USD 1.200</td>
+                        <td style="padding:6px 8px; text-align:right;">USD 1.200</td>
+                        <td style="padding:6px 8px; text-align:right;">USD 1.200</td>
+                        <td style="padding:6px 8px; text-align:right; font-weight:700;">USD 1.200</td>
+                        <td style="padding:6px 10px; color:var(--text-muted);">Común: horas dedicadas a auditar carpetas físicas y digitales.</td>
+                      </tr>
+                      <tr style="border-bottom:1px solid #E2E8F0;">
+                        <td style="padding:6px 10px;">3. Parametrización y configuración de la solución</td>
+                        <td style="padding:6px 8px; text-align:right;">USD 3.500</td>
+                        <td style="padding:6px 8px; text-align:right;">USD 4.800</td>
+                        <td style="padding:6px 8px; text-align:right;">USD 6.200</td>
+                        <td style="padding:6px 8px; text-align:right; font-weight:700; color:#16A34A;">USD 3.000</td>
+                        <td style="padding:6px 10px; color:var(--text-body);">Webdox incluye onboarding estructurado; MS requiere 220 h partner.</td>
+                      </tr>
+                      <tr style="border-bottom:1px solid #E2E8F0;">
+                        <td style="padding:6px 10px;">4. Desarrollo e integraciones complementarias (APIs)</td>
+                        <td style="padding:6px 8px; text-align:right;">USD 4.200</td>
+                        <td style="padding:6px 8px; text-align:right;">USD 2.500</td>
+                        <td style="padding:6px 8px; text-align:right;">USD 3.800</td>
+                        <td style="padding:6px 8px; text-align:right; font-weight:700; color:#16A34A;">USD 1.500</td>
+                        <td style="padding:6px 10px; color:var(--text-body);">Axoft requiere programar gestor; Webdox solo conector base Tango.</td>
+                      </tr>
+                      <tr style="border-bottom:1px solid #E2E8F0;">
+                        <td style="padding:6px 10px;">5. Migración histórica de archivos y escaneos</td>
+                        <td style="padding:6px 8px; text-align:right;">USD 1.800</td>
+                        <td style="padding:6px 8px; text-align:right;">USD 1.500</td>
+                        <td style="padding:6px 8px; text-align:right;">USD 1.500</td>
+                        <td style="padding:6px 8px; text-align:right; font-weight:700;">USD 1.500</td>
+                        <td style="padding:6px 10px; color:var(--text-muted);">Indexación de contratos históricos y actas anexas.</td>
+                      </tr>
+                      <tr style="border-bottom:1px solid #E2E8F0;">
+                        <td style="padding:6px 10px;">6. Adquisición/Upgrade de Hardware y puestos</td>
+                        <td style="padding:6px 8px; text-align:right;">USD 2.200</td>
+                        <td style="padding:6px 8px; text-align:right;">USD 2.200</td>
+                        <td style="padding:6px 8px; text-align:right;">USD 2.200</td>
+                        <td style="padding:6px 8px; text-align:right; font-weight:700;">USD 2.200</td>
+                        <td style="padding:6px 10px; color:var(--text-muted);">Común: renovación de puestos de trabajo de administración.</td>
+                      </tr>
+                      <tr style="border-bottom:1px solid #E2E8F0;">
+                        <td style="padding:6px 10px;">7. Seguridad perimetral, firewall y segmentación LAN</td>
+                        <td style="padding:6px 8px; text-align:right;">USD 1.600</td>
+                        <td style="padding:6px 8px; text-align:right;">USD 1.600</td>
+                        <td style="padding:6px 8px; text-align:right;">USD 1.600</td>
+                        <td style="padding:6px 8px; text-align:right; font-weight:700;">USD 1.600</td>
+                        <td style="padding:6px 10px; color:var(--text-muted);">Común: erradicación de red de invitados insegura e instalación de firewall.</td>
+                      </tr>
+                      <tr style="border-bottom:1px solid #CBD5E1;">
+                        <td style="padding:6px 10px;">8. Fondo de contingencia y desvíos (10% proyecto)</td>
+                        <td style="padding:6px 8px; text-align:right;">USD 983</td>
+                        <td style="padding:6px 8px; text-align:right;">USD 825</td>
+                        <td style="padding:6px 8px; text-align:right;">USD 1.175</td>
+                        <td style="padding:6px 8px; text-align:right; font-weight:700; color:#16A34A;">USD 800</td>
+                        <td style="padding:6px 10px; color:var(--text-muted);">Reserva presupuestaria ante horas adicionales imprevistas.</td>
+                      </tr>
+                      <tr style="background:#F1F5F9; font-weight:800; border-bottom:2px solid #94A3B8;">
+                        <td style="padding:7px 10px; color:var(--text-main);">SUBTOTAL PUESTA EN MARCHA (Año 1)</td>
+                        <td style="padding:7px 8px; text-align:right;">USD 29.683</td>
+                        <td style="padding:7px 8px; text-align:right;">USD 27.825</td>
+                        <td style="padding:7px 8px; text-align:right;">USD 30.175</td>
+                        <td style="padding:7px 8px; text-align:right; color:#16A34A; font-size:0.8125rem;">USD 24.050 (Mínimo)</td>
+                        <td style="padding:7px 10px; color:#16A34A;">Webdox tiene la menor barrera de entrada de las 4 opciones.</td>
+                      </tr>
+                      <tr style="background:#F8FAFC; font-weight:700; border-bottom:1px solid #E2E8F0;">
+                        <td colspan="6" style="padding:6px 10px; color:#1E293B; text-transform:uppercase; font-size:0.6875rem; letter-spacing:0.05em;">B. Costos Recurrentes de Operación (Por Año - Años 1 al 3)</td>
+                      </tr>
+                      <tr style="border-bottom:1px solid #E2E8F0;">
+                        <td style="padding:6px 10px;">9. Licenciamiento del Software Principal evaluado</td>
+                        <td style="padding:6px 8px; text-align:right;">USD 2.400</td>
+                        <td style="padding:6px 8px; text-align:right;">USD 6.000</td>
+                        <td style="padding:6px 8px; text-align:right;">USD 1.080</td>
+                        <td style="padding:6px 8px; text-align:right; font-weight:700; color:#D97706;">USD 6.840</td>
+                        <td style="padding:6px 10px; color:var(--text-body);">Webdox SaaS anual completo; Calipso $500/mes; MS licencias Power Apps.</td>
+                      </tr>
+                      <tr style="border-bottom:1px solid #E2E8F0;">
+                        <td style="padding:6px 10px;">10. Soporte técnico superior / evolutivo del proveedor</td>
+                        <td style="padding:6px 8px; text-align:right;">USD 1.200</td>
+                        <td style="padding:6px 8px; text-align:right;">USD 1.800</td>
+                        <td style="padding:6px 8px; text-align:right;">USD 1.200</td>
+                        <td style="padding:6px 8px; text-align:right; font-weight:700; color:#16A34A;">USD 0</td>
+                        <td style="padding:6px 10px; color:#16A34A;">Incluido en la suscripción SaaS de Webdox sin fee extra.</td>
+                      </tr>
+                      <tr style="border-bottom:1px solid #E2E8F0;">
+                        <td style="padding:6px 10px;">11. Microsoft 365 Empresa Premium (7 licencias)</td>
+                        <td style="padding:6px 8px; text-align:right;">USD 2.688</td>
+                        <td style="padding:6px 8px; text-align:right;">USD 2.688</td>
+                        <td style="padding:6px 8px; text-align:right;">USD 2.688</td>
+                        <td style="padding:6px 8px; text-align:right; font-weight:700;">USD 2.688</td>
+                        <td style="padding:6px 10px; color:var(--text-muted);">Común: estándar ofimático, correo corporativo, Intune y Defender.</td>
+                      </tr>
+                      <tr style="border-bottom:1px solid #E2E8F0;">
+                        <td style="padding:6px 10px;">12. Tango Gestión (Mantenimiento y actualizaciones)</td>
+                        <td style="padding:6px 8px; text-align:right;">USD 4.080</td>
+                        <td style="padding:6px 8px; text-align:right;">USD 4.080</td>
+                        <td style="padding:6px 8px; text-align:right;">USD 4.080</td>
+                        <td style="padding:6px 8px; text-align:right; font-weight:700;">USD 4.080</td>
+                        <td style="padding:6px 10px; color:var(--text-muted);">Común: abono anual actual ($6.120.180 ARS al cambio oficial).</td>
+                      </tr>
+                      <tr style="border-bottom:1px solid #E2E8F0;">
+                        <td style="padding:6px 10px;">13. Tango Sueldos (Mantenimiento laboral)</td>
+                        <td style="padding:6px 8px; text-align:right;">USD 822</td>
+                        <td style="padding:6px 8px; text-align:right;">USD 822</td>
+                        <td style="padding:6px 8px; text-align:right;">USD 822</td>
+                        <td style="padding:6px 8px; text-align:right; font-weight:700;">USD 822</td>
+                        <td style="padding:6px 10px; color:var(--text-muted);">Común: abono anual actual ($1.232.990 ARS al cambio oficial).</td>
+                      </tr>
+                      <tr style="border-bottom:1px solid #E2E8F0;">
+                        <td style="padding:6px 10px;">14. Mantenimiento y renovación de hardware (10%)</td>
+                        <td style="padding:6px 8px; text-align:right;">USD 220</td>
+                        <td style="padding:6px 8px; text-align:right;">USD 220</td>
+                        <td style="padding:6px 8px; text-align:right;">USD 220</td>
+                        <td style="padding:6px 8px; text-align:right; font-weight:700;">USD 220</td>
+                        <td style="padding:6px 10px; color:var(--text-muted);">Común: reposición preventiva de equipos y periféricos.</td>
+                      </tr>
+                      <tr style="border-bottom:1px solid #E2E8F0;">
+                        <td style="padding:6px 10px;">15. Capacitación continua y onboarding de personal</td>
+                        <td style="padding:6px 8px; text-align:right;">USD 625</td>
+                        <td style="padding:6px 8px; text-align:right;">USD 625</td>
+                        <td style="padding:6px 8px; text-align:right;">USD 625</td>
+                        <td style="padding:6px 8px; text-align:right; font-weight:700;">USD 625</td>
+                        <td style="padding:6px 10px; color:var(--text-muted);">Común: refuerzo anual de buenas prácticas y seguridad.</td>
+                      </tr>
+                      <tr style="border-bottom:1px solid #E2E8F0;">
+                        <td style="padding:6px 10px;">16. Auditoría de seguridad y certificación anual</td>
+                        <td style="padding:6px 8px; text-align:right;">USD 400</td>
+                        <td style="padding:6px 8px; text-align:right;">USD 400</td>
+                        <td style="padding:6px 8px; text-align:right;">USD 400</td>
+                        <td style="padding:6px 8px; text-align:right; font-weight:700;">USD 400</td>
+                        <td style="padding:6px 10px; color:var(--text-muted);">Común: control externo de accesos y copias de seguridad.</td>
+                      </tr>
+                      <tr style="border-bottom:1px solid #CBD5E1;">
+                        <td style="padding:6px 10px;">17. Enlace dedicado de conectividad con SLA</td>
+                        <td style="padding:6px 8px; text-align:right;">USD 1.500</td>
+                        <td style="padding:6px 8px; text-align:right;">USD 1.500</td>
+                        <td style="padding:6px 8px; text-align:right;">USD 1.500</td>
+                        <td style="padding:6px 8px; text-align:right; font-weight:700;">USD 1.500</td>
+                        <td style="padding:6px 10px; color:var(--text-muted);">Común: enlace simétrico corporativo con redundancia móvil.</td>
+                      </tr>
+                      <tr style="background:#F1F5F9; font-weight:800; border-bottom:2px solid #94A3B8;">
+                        <td style="padding:7px 10px; color:var(--text-main);">SUBTOTAL RECURRENTE ANUAL (Por año)</td>
+                        <td style="padding:7px 8px; text-align:right;">USD 15.535 / año</td>
+                        <td style="padding:7px 8px; text-align:right;">USD 19.010 / año</td>
+                        <td style="padding:7px 8px; text-align:right;">USD 13.950 / año</td>
+                        <td style="padding:7px 8px; text-align:right; font-weight:800;">USD 18.150 / año</td>
+                        <td style="padding:7px 10px; color:var(--text-body);">El 65% de este gasto (USD 11.310) es ineludible sea cual fuere el software.</td>
+                      </tr>
+                      <tr style="background:#FEF2F2; font-weight:900; border-top:2px solid #DC2626; border-bottom:2px solid #DC2626; font-size:0.8125rem;">
+                        <td style="padding:10px 10px; color:#991B1B;">COSTO TOTAL PROYECTADO A 3 AÑOS (TCO)</td>
+                        <td style="padding:10px 8px; text-align:right; color:#991B1B;">USD 76.288</td>
+                        <td style="padding:10px 8px; text-align:right; color:#991B1B;">USD 84.855</td>
+                        <td style="padding:10px 8px; text-align:right; color:#1E3A8A;">USD 72.025</td>
+                        <td style="padding:10px 8px; text-align:right; color:#14532D; font-size:0.875rem;">USD 78.500</td>
+                        <td style="padding:10px 10px; color:var(--text-main); font-weight:700;">Brecha de solo USD 6.475 vs. Microsoft (+USD 180/mes) por 89% funcional.</td>
+                      </tr>
+                    </tbody>
+                  </table>
+                </div>
+              </div>
+
+              <!-- Marco Conceptual para el Retorno de Inversión (ROI) -->
+              <div style="background:#FFFFFF; border:1px solid var(--border-card); border-radius:var(--radius-md); padding:20px; margin:22px 0;">
+                <h4 style="font-size:0.875rem; font-weight:800; color:var(--text-main); margin:0 0 12px; text-transform:uppercase; letter-spacing:0.04em; display:flex; align-items:center; gap:8px;">
+                  <i class="fa-solid fa-coins" style="color:var(--accent-terracotta);"></i> Marco Conceptual de Retorno de Inversión (ROI) en EIA
+                </h4>
+                <p style="font-size:0.8125rem; color:var(--text-body); margin-bottom:14px; line-height:1.5;">
+                  En empresas de gestión patrimonial inmobiliaria de 40 contratos de alta gama, el retorno del software no proviene del ahorro en licencias, sino de la <strong>evitación de pérdidas patrimoniales y lucro cesante</strong>. Syntra definió 7 dimensiones de recupero:
+                </p>
+                <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(260px, 1fr)); gap:12px; font-size:0.8125rem;">
+                  <div style="background:var(--bg-surface); padding:14px; border-radius:var(--radius-sm); border-left:4px solid #16A34A;">
+                    <strong style="color:var(--text-main); display:block; margin-bottom:4px;">1. Reducción de Vacancia Comercial (El Gran Beneficio)</strong>
+                    <p style="color:var(--text-body); margin:0; font-size:0.75rem; line-height:1.45;">
+                      En locales comerciales de Diques 2 y 3, un mes de vacancia por falta de preaviso a 90 días significa perder entre <strong>USD 4.000 y USD 12.000 de canon mensual</strong>:
+                      <code style="display:block; background:#E2E8F0; padding:3px 6px; border-radius:4px; margin-top:4px; font-size:0.6875rem;">Impacto = Superficie (m²) × Canon mensual/m² × Meses desocupado</code>
+                      <em>Con evitar una sola vacancia innecesaria cada 2 años, el proyecto Webdox se financia al 100%.</em>
+                    </p>
+                  </div>
+                  <div style="background:var(--bg-surface); padding:14px; border-radius:var(--radius-sm); border-left:4px solid #2563EB;">
+                    <strong style="color:var(--text-main); display:block; margin-bottom:4px;">2. Erradicación del Retrabajo Administrativo</strong>
+                    <p style="color:var(--text-body); margin:0; font-size:0.75rem; line-height:1.45;">
+                      Se estiman entre <strong>15 y 20 horas mensuales</strong> dedicadas a revisar carpetas, buscar contratos extraviados y calcular ajustes de IPC/UVA manualmente. Valor equivalente: <strong>USD 3.600 anuales</strong> en tiempo recuperado para tareas comerciales.
+                    </p>
+                  </div>
+                  <div style="background:var(--bg-surface); padding:14px; border-radius:var(--radius-sm); border-left:4px solid #D97706;">
+                    <strong style="color:var(--text-main); display:block; margin-bottom:4px;">3. Aceleración del Ciclo de Cobro y Facturación</strong>
+                    <p style="color:var(--text-body); margin:0; font-size:0.75rem; line-height:1.45;">
+                      La emisión puntual de liquidaciones y ajustes pactados reduce los días de cuentas por cobrar (DSO) en 5 a 10 días, mitigando la pérdida del poder adquisitivo por costo de oportunidad e inflación en Argentina.
+                    </p>
+                  </div>
+                  <div style="background:var(--bg-surface); padding:14px; border-radius:var(--radius-sm); border-left:4px solid #DC2626;">
+                    <strong style="color:var(--text-main); display:block; margin-bottom:4px;">4. Blindaje del Conocimiento (Riesgo Personas Clave)</strong>
+                    <p style="color:var(--text-body); margin:0; font-size:0.75rem; line-height:1.45;">
+                      Hoy la historia contractual reside en la memoria de Dora Poceiro y la administradora. La centralización en Webdox transfiere el activo de conocimiento al patrimonio institucional de la empresa sin depender de individuos.
+                    </p>
+                  </div>
+                  <div style="background:var(--bg-surface); padding:14px; border-radius:var(--radius-sm); border-left:4px solid #7C3AED;">
+                    <strong style="color:var(--text-main); display:block; margin-bottom:4px;">5. Cumplimiento Contractual y Evitación de Litigios</strong>
+                    <p style="color:var(--text-body); margin:0; font-size:0.75rem; line-height:1.45;">
+                      Alertas automáticas sobre pólizas de seguro e inspecciones obligatorias vencidas de los locatarios. Evita que la empresa quede expuesta civilmente por siniestros en locales de Puerto Madero.
+                    </p>
+                  </div>
+                  <div style="background:var(--bg-surface); padding:14px; border-radius:var(--radius-sm); border-left:4px solid #0891B2;">
+                    <strong style="color:var(--text-main); display:block; margin-bottom:4px;">6. Estándar de Imagen Clase A para Locatarios</strong>
+                    <p style="color:var(--text-body); margin:0; font-size:0.75rem; line-height:1.45;">
+                      Los locatarios de Puerto Madero son corporaciones exigentes. Notificaciones automáticas de renovación y portales estandarizados posicionan a EIA al nivel de competidores como IRSA o RAGHSA.
+                    </p>
+                  </div>
+                </div>
+              </div>
+
+              <!-- El Dilema de la Frontera -->
+              <div class="story-narrative-card focus-blue" style="margin:20px 0;">
+                <h4 style="font-size:0.9375rem; font-weight:800; color:#1E3A8A; margin:0 0 8px;">
+                  El Dilema de la Frontera: ¿Qué significan estos números y por qué pagar la diferencia de USD 6.475?
+                </h4>
+                <p style="font-size:0.8125rem; color:var(--text-body); margin:0; line-height:1.6;">
+                  <strong>1. ¿Por qué se descartan Tango y Calipso por "Dominancia Estricta"?</strong><br>
+                  En evaluación económica multicriterio, una opción está <em>estrictamente dominada</em> cuando existe otra alternativa que cuesta menos dinero y al mismo tiempo ofrece mayor cumplimiento. 
+                  <strong>Tango (USD 76.288 · 53,4%)</strong> es dominada por Microsoft 365 (cuesta $4.263 menos y entrega 12,5 puntos porcentuales más). 
+                  <strong>Calipso (USD 84.855 · 64,8%)</strong> es la más cara de todas y es dominada por Webdox (cuesta $6.355 menos y entrega 7,4 puntos porcentuales más). Ambas quedan descartadas matemáticamente.
+                  <br><br>
+                  <strong>2. El Duelo Final en la Frontera Eficiente: Microsoft 365 vs. Webdox CLM</strong><br>
+                  Solo sobreviven dos opciones en la frontera: la de <em>menor costo total</em> (Microsoft 365 a USD 72.025) y la de <em>máximo cumplimiento funcional</em> (Webdox a USD 78.500). La brecha entre ambas a 3 años es de <strong>USD 6.475 (aproximadamente USD 180 adicionales al mes)</strong> a cambio de <strong>6,3 puntos más de cumplimiento global</strong> y un rotundo <strong>89,0% en cobertura funcional pura</strong>.
+                  <br><br>
+                  <strong>3. ¿Qué se compra exactamente con esos USD 6.475?</strong><br>
+                  Se compra <em>tiempo y viabilidad operativa</em>: evitar construir, programar y mantener una aplicación de gestión de contratos a medida sobre SharePoint en una empresa de solo 7 personas sin programadores ni departamento de IT. Webdox ya viene resuelto de fábrica con repositorio indexado, alertas automáticas escalonadas (90/60/30 días), versionado inmutable y metadatos nativos; en Microsoft 365, todo eso debe construirse a mano con consultores externos y contratos de mantenimiento permanentes.
+                  <br><br>
+                  <strong>4. El Desembolso Inicial Más Bajo: USD 24.050</strong><br>
+                  A pesar de tener un costo a 3 años ligeramente mayor por el SaaS recurrente, <strong>Webdox tiene la barrera de entrada más baja de las 4 opciones (USD 24.050 en el Año 1)</strong>, requiriendo menos inversión inicial en consultoría y horas de puesta en marcha frente a los desarrollos a medida.
+                </p>
               </div>
 
               <!-- Collapsible Annex 01 -->
@@ -373,102 +1116,162 @@
                 </button>
                 <div class="annex-body">
                   <div class="annex-header">
-                    <span><i class="fa-solid fa-file-lines"></i> Anexo Metodológico · Tabla de Filtros Excluyentes (T-05)</span>
-                    <a href="https://drive.google.com/file/d/1MgpI-A8JGkHfZsujiFMVpsnwCygrLYsE/view?usp=drive_link" target="_blank" rel="noopener noreferrer" class="annex-pdf-link" title="Abrir T-05 Alcance y Análisis del Mercado de Soluciones en Google Drive">
-                      <i class="fa-solid fa-file-pdf"></i> T-05 PDF <i class="fa-solid fa-arrow-up-right-from-square" style="font-size:0.7rem;"></i>
-                    </a>
+                    <span><i class="fa-solid fa-file-lines"></i> Anexo Metodológico · Matriz RFP, Mercado y TCO (T-05, T-06 & T-07)</span>
+                    <div style="display:flex; gap:8px; flex-wrap:wrap;">
+                      <a href="https://drive.google.com/file/d/1MgpI-A8JGkHfZsujiFMVpsnwCygrLYsE/view?usp=drive_link" target="_blank" rel="noopener noreferrer" class="annex-pdf-link" title="Abrir T-05 Alcance y Mercado en Google Drive">
+                        <i class="fa-solid fa-file-pdf"></i> T-05 Mercado <i class="fa-solid fa-arrow-up-right-from-square" style="font-size:0.7rem;"></i>
+                      </a>
+                      <a href="https://drive.google.com/file/d/1p5A-mVoy6tTK9Mrm7tmYqtLY2yZFYm6U/view?usp=drive_link" target="_blank" rel="noopener noreferrer" class="annex-pdf-link" title="Abrir T-06 Matriz RFP en Google Drive">
+                        <i class="fa-solid fa-file-pdf"></i> T-06 RFP <i class="fa-solid fa-arrow-up-right-from-square" style="font-size:0.7rem;"></i>
+                      </a>
+                      <a href="https://drive.google.com/file/d/1w2uN3pG497MqkxEXVgAj5OaAyS11CuZV/view?usp=drive_link" target="_blank" rel="noopener noreferrer" class="annex-pdf-link" title="Abrir T-07 Comparación y TCO en Google Drive">
+                        <i class="fa-solid fa-file-pdf"></i> T-07 TCO <i class="fa-solid fa-arrow-up-right-from-square" style="font-size:0.7rem;"></i>
+                      </a>
+                    </div>
                   </div>
-                  <p><strong>Justificación de Exclusión:</strong> Aquellas soluciones internacionales que carecían de facturación en moneda local o que no ofrecían conectores estandarizados para el ERP Tango Gestión quedaron descartadas de inmediato en esta primera fase de tamizado.</p>
+                  <p><strong>Prueba de Robustez Metodológica:</strong> El aspecto Económico pesa 15% y es el único calificado sobre estimaciones propias del equipo. Al neutralizarlo por completo, la ventaja de Webdox se amplía de 6,3 a 8,6 puntos. La recomendación no está sostenida por los números de costo, sino por el cumplimiento funcional y técnico.</p>
                 </div>
               </div>
             </article>
 
-            <!-- Card 2: Leaderboard RFP (77 Ítems) -->
+            <!-- STORYTELLING 03: LA DECISIÓN ESTRATÉGICA -->
             <article class="visual-slide-card">
-              <h2 class="visual-slide-title">Scoring Ponderado de Soluciones</h2>
+              <span class="story-narrative-kicker"><i class="fa-solid fa-hand-holding-hand"></i> Recomendación Ejecutiva</span>
+              <h2 class="visual-slide-title">Avanzar con Webdox, pero NO firmar todavía</h2>
+              <div class="editorial-rhetorical-q">
+                <i class="fa-regular fa-circle-question"></i>
+                <span>¿Por qué no conviene firmar la contratación de la plataforma elegida de forma inmediata?</span>
+              </div>
               <p class="visual-lead-text">
-                Evaluación multicriterio (Funcionalidad 35%, Tecnología 30%, Costo 20%, Proveedor 15%):
+                La recomendación del producto es firme; lo que no está maduro es el proceso de compra. Avanzar significa ejecutar 3 pasos en este orden exacto antes de comprometer fondos:
               </p>
 
-              <!-- Graphical Progress Bars -->
-              <div class="visual-progress-list">
-                
-                <div class="visual-progress-item winner">
-                  <div class="visual-progress-header">
-                    <div class="visual-progress-name">
-                      <span class="scoring-logo-badge winner-badge" title="Webdox CLM">
-                        <img src="assets/Webdox.png" alt="Logo Webdox" class="scoring-vendor-img">
-                      </span>
-                      <div class="scoring-text-block">
-                        <strong>1. Webdox CLM (SaaS Especializado)</strong>
-                        <span class="scoring-status-tag winner"><i class="fa-solid fa-trophy"></i> Seleccionada</span>
-                      </div>
-                    </div>
-                    <div class="visual-progress-score">72,2%</div>
-                  </div>
-                  <div class="visual-progress-track">
-                    <div class="visual-progress-bar" style="width: 72.2%;"></div>
-                  </div>
-                  <p style="font-size:0.75rem; color:var(--text-muted); margin:8px 0 0;">89% de cumplimiento nativo en contratos corporativos sin necesidad de programar código.</p>
+              <!-- 3 Pasos Ejecutivos -->
+              <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(230px, 1fr)); gap:14px; margin:20px 0;">
+                <div style="background:var(--bg-surface); border:1px solid var(--border-subtle); border-radius:var(--radius-md); padding:18px;">
+                  <span style="font-size:1.75rem; font-weight:800; color:var(--accent-terracotta); line-height:1; display:block; margin-bottom:8px;">1</span>
+                  <h4 style="font-size:0.9375rem; font-weight:800; color:var(--text-main); margin:0 0 6px;">PoC de Integración con Tango</h4>
+                  <p style="font-size:0.8125rem; color:var(--text-body); margin:0; line-height:1.5;">
+                    Condición Excluyente #4. Evaluar si la instalación de Tango de EIA es capaz de recibir datos vía API o Power Automate con un tercero. Sin esto verificado, no se avanza.
+                  </p>
                 </div>
 
-                <div class="visual-progress-item neutral">
-                  <div class="visual-progress-header">
-                    <div class="visual-progress-name">
-                      <span class="scoring-logo-badge" title="Microsoft 365">
-                        <img src="assets/microsoft-365.png" alt="Logo Microsoft 365" class="scoring-vendor-img">
-                      </span>
-                      <div class="scoring-text-block">
-                        <span>2. Microsoft 365 (SharePoint + Power Automate)</span>
-                        <span class="scoring-status-tag contingency">Contingencia</span>
-                      </div>
-                    </div>
-                    <div class="visual-progress-score">65,9%</div>
-                  </div>
-                  <div class="visual-progress-track">
-                    <div class="visual-progress-bar" style="width: 65.9%;"></div>
-                  </div>
-                  <p style="font-size:0.75rem; color:var(--text-muted); margin:8px 0 0;">Licencias directas accesibles pero exige $30.775 USD en desarrollo a medida para armar flujos.</p>
+                <div style="background:var(--bg-surface); border:1px solid var(--border-subtle); border-radius:var(--radius-md); padding:18px;">
+                  <span style="font-size:1.75rem; font-weight:800; color:var(--accent-terracotta); line-height:1; display:block; margin-bottom:8px;">2</span>
+                  <h4 style="font-size:0.9375rem; font-weight:800; color:var(--text-main); margin:0 0 6px;">RFI / RFP Formal</h4>
+                  <p style="font-size:0.8125rem; color:var(--text-body); margin:0; line-height:1.5;">
+                    Cursar pedido formal con la matriz de 10 brechas como pliego de negociación: pactar SLA de soporte, precio escalonado por usuarios nominados y horas de acompañamiento.
+                  </p>
                 </div>
 
-                <div class="visual-progress-item neutral">
-                  <div class="visual-progress-header">
-                    <div class="visual-progress-name">
-                      <span class="scoring-logo-badge" title="Calipso Corporate ERP">
-                        <img src="assets/calipso-clean.png" alt="Logo Calipso" class="scoring-vendor-img">
-                      </span>
-                      <div class="scoring-text-block">
-                        <span>3. Calipso Corporate ERP</span>
-                        <span class="scoring-status-tag discarded">Descartado</span>
-                      </div>
-                    </div>
-                    <div class="visual-progress-score">64,8%</div>
-                  </div>
-                  <div class="visual-progress-track">
-                    <div class="visual-progress-bar" style="width: 64.8%;"></div>
-                  </div>
-                  <p style="font-size:0.75rem; color:var(--text-muted); margin:8px 0 0;">Rigidez en ciclo contractual y costo sobredimensionado para una pyme de 15 personas.</p>
+                <div style="background:var(--bg-surface); border:1px solid var(--border-subtle); border-radius:var(--radius-md); padding:18px;">
+                  <span style="font-size:1.75rem; font-weight:800; color:var(--accent-terracotta); line-height:1; display:block; margin-bottom:8px;">3</span>
+                  <h4 style="font-size:0.9375rem; font-weight:800; color:var(--text-main); margin:0 0 6px;">Decidir y Firmar</h4>
+                  <p style="font-size:0.8125rem; color:var(--text-body); margin:0; line-height:1.5;">
+                    Con propuestas firmes sobre la mesa e implantación modular. <strong>Webdox CLM: USD 6.840 anuales</strong> es la cifra específica que se somete a aprobación final de la Dirección.
+                  </p>
                 </div>
+              </div>
 
-                <div class="visual-progress-item neutral">
-                  <div class="visual-progress-header">
-                    <div class="visual-progress-name">
-                      <span class="scoring-logo-badge" title="Axoft Tango">
-                        <img src="assets/logo-axoft-dark.png" alt="Logo Axoft" class="scoring-vendor-img">
-                      </span>
-                      <div class="scoring-text-block">
-                        <span>4. Axoft Tango (Módulos Adicionales)</span>
-                        <span class="scoring-status-tag core">ERP Núcleo</span>
-                      </div>
-                    </div>
-                    <div class="visual-progress-score">53,4%</div>
-                  </div>
-                  <div class="visual-progress-track">
-                    <div class="visual-progress-bar" style="width: 53.4%;"></div>
-                  </div>
-                  <p style="font-size:0.75rem; color:var(--text-muted); margin:8px 0 0;">Excelente como núcleo contable, pero sin módulo de gestión documental ni alertas avanzadas.</p>
+              <!-- Matriz Completa de las 10 Brechas de Negociación con Webdox -->
+              <div style="background:#FFFFFF; border:1px solid var(--border-card); border-radius:var(--radius-md); padding:20px; margin:22px 0;">
+                <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:12px; flex-wrap:wrap; gap:8px;">
+                  <h4 style="font-size:0.875rem; font-weight:800; color:var(--text-main); margin:0; text-transform:uppercase; letter-spacing:0.04em; display:flex; align-items:center; gap:8px;">
+                    <i class="fa-solid fa-handshake-angle" style="color:var(--accent-terracotta);"></i> Matriz de las 10 Brechas de Negociación Previa con Webdox
+                  </h4>
+                  <span style="font-size:0.6875rem; font-weight:700; color:#D97706; background:#FEF3C7; padding:3px 10px; border-radius:999px;">
+                    Pliego Estratégico de Compra
+                  </span>
                 </div>
+                <p style="font-size:0.8125rem; color:var(--text-body); margin-bottom:14px; line-height:1.5;">
+                  De las 10 brechas detectadas en la evaluación de Webdox, <strong>ninguna requiere desarrollo de software adicional y 7 se resuelven exclusivamente mediante negociación contractual previa</strong>. Este pliego constituye el mayor activo transferible de la consultoría para proteger el patrimonio de EIA:
+                </p>
 
+                <div class="table-scroll-wrap">
+                  <table style="width:100%; min-width:760px; border-collapse:collapse; font-size:0.75rem; background:#FFFFFF;">
+                    <thead>
+                      <tr style="background:#0F172A; color:#FFFFFF; text-align:left;">
+                        <th style="padding:8px 8px; text-align:center;">#</th>
+                        <th style="padding:8px 10px;">Brecha Detectada</th>
+                        <th style="padding:8px 10px;">Riesgo para EIA</th>
+                        <th style="padding:8px 10px;">Mecanismo de Resolución</th>
+                        <th style="padding:8px 12px; color:#FCD34D;">Cláusula / Exigencia a Imponer</th>
+                      </tr>
+                    </thead>
+                    <tbody>
+                      <tr style="border-bottom:1px solid #E2E8F0; background:#FFFBEB;">
+                        <td style="padding:8px 8px; text-align:center; font-weight:700; color:#B45309;">01</td>
+                        <td style="padding:8px 10px; font-weight:700; color:#92400E;">Integración con Tango ERP</td>
+                        <td style="padding:8px 10px; color:var(--text-body);">Incompatibilidad técnica con base de datos local on-premise de Tango.</td>
+                        <td style="padding:8px 10px; font-weight:600; color:#1E3A8A;">Técnica / PoC previa</td>
+                        <td style="padding:8px 12px; color:#78350F; font-weight:600;">Exigir Prueba de Concepto (PoC) vinculante de 10 días antes del anticipo de implantación.</td>
+                      </tr>
+                      <tr style="border-bottom:1px solid #E2E8F0;">
+                        <td style="padding:8px 8px; text-align:center; font-weight:700;">02</td>
+                        <td style="padding:8px 10px; font-weight:700;">Parámetros de Ajuste Financiero</td>
+                        <td style="padding:8px 10px; color:var(--text-body);">Doble carga operativa si ambos sistemas pretenden calcular ajustes.</td>
+                        <td style="padding:8px 10px; font-weight:600; color:#059669;">Definición Funcional</td>
+                        <td style="padding:8px 12px; color:var(--text-body);">Tango se ratifica como "Maestro Financiero de Facturación"; Webdox es "Maestro Contractual".</td>
+                      </tr>
+                      <tr style="border-bottom:1px solid #E2E8F0;">
+                        <td style="padding:8px 8px; text-align:center; font-weight:700;">03</td>
+                        <td style="padding:8px 10px; font-weight:700;">Escalabilidad por Usuarios Nominados</td>
+                        <td style="padding:8px 10px; color:var(--text-body);">Costos ocultos si se requiere dar acceso de consulta a locatarios o letrados.</td>
+                        <td style="padding:8px 10px; font-weight:600; color:#D97706;">Negociación Comercial</td>
+                        <td style="padding:8px 12px; color:var(--text-body);">Pactar usuarios de consulta/aprobación externa ilimitados o a tarifa marginal plana.</td>
+                      </tr>
+                      <tr style="border-bottom:1px solid #E2E8F0;">
+                        <td style="padding:8px 8px; text-align:center; font-weight:700;">04</td>
+                        <td style="padding:8px 10px; font-weight:700;">Horas de Consultoría Fuera de Alcance</td>
+                        <td style="padding:8px 10px; color:var(--text-body);">Sobrecostos imprevisibles durante la puesta en marcha inicial.</td>
+                        <td style="padding:8px 10px; font-weight:600; color:#D97706;">Negociación Contractual</td>
+                        <td style="padding:8px 12px; color:var(--text-body);">Fijar "Bolsa de 40 horas" de soporte funcional de contingencia con tope de tarifa congelada.</td>
+                      </tr>
+                      <tr style="border-bottom:1px solid #E2E8F0;">
+                        <td style="padding:8px 8px; text-align:center; font-weight:700;">05</td>
+                        <td style="padding:8px 10px; font-weight:700;">Referencias y Cláusula de Escrow</td>
+                        <td style="padding:8px 10px; color:var(--text-body);">Proveedor extranjero sin personería física en la Ciudad de Buenos Aires.</td>
+                        <td style="padding:8px 10px; font-weight:600; color:#D97706;">Garantía Jurídica</td>
+                        <td style="padding:8px 12px; color:var(--text-body);">Solicitar 3 referencias activas en Argentina e incluir cláusula de depósito de código fuente / exportación.</td>
+                      </tr>
+                      <tr style="border-bottom:1px solid #E2E8F0;">
+                        <td style="padding:8px 8px; text-align:center; font-weight:700;">06</td>
+                        <td style="padding:8px 10px; font-weight:700;">SLA de Soporte por Severidad</td>
+                        <td style="padding:8px 10px; color:var(--text-body);">Demora en la resolución de incidentes críticos durante cierres de mes.</td>
+                        <td style="padding:8px 10px; font-weight:600; color:#D97706;">Acuerdo de Servicio</td>
+                        <td style="padding:8px 12px; color:var(--text-body);">Definir SLA estricto: Severidad 1 (caída total) < 2 hs; Severidad 2 < 6 hs, con penalidades.</td>
+                      </tr>
+                      <tr style="border-bottom:1px solid #E2E8F0;">
+                        <td style="padding:8px 8px; text-align:center; font-weight:700;">07</td>
+                        <td style="padding:8px 10px; font-weight:700;">Convivencia y Fecha de Corte (Cut-Over)</td>
+                        <td style="padding:8px 10px; color:var(--text-body);">Personal administrativo continúa guardando contratos en carpetas compartidas.</td>
+                        <td style="padding:8px 10px; font-weight:600; color:#1E3A8A;">Gobernanza Interna</td>
+                        <td style="padding:8px 12px; color:var(--text-body);">Establecer "Cut-over date": bloqueo de permisos de escritura en carpetas locales al día 60.</td>
+                      </tr>
+                      <tr style="border-bottom:1px solid #E2E8F0;">
+                        <td style="padding:8px 8px; text-align:center; font-weight:700;">08</td>
+                        <td style="padding:8px 10px; font-weight:700;">Extracción Total de Datos (Anti Lock-in)</td>
+                        <td style="padding:8px 10px; color:var(--text-body);">Imposibilidad de recuperar contratos y metadatos si se rescinde el servicio.</td>
+                        <td style="padding:8px 10px; font-weight:600; color:#D97706;">Negociación Contractual</td>
+                        <td style="padding:8px 12px; color:var(--text-body);">Compromiso por contrato de exportar base completa en formato JSON y PDFs sin arancel de salida.</td>
+                      </tr>
+                      <tr style="border-bottom:1px solid #E2E8F0;">
+                        <td style="padding:8px 8px; text-align:center; font-weight:700;">09</td>
+                        <td style="padding:8px 10px; font-weight:700;">Validez Jurídica de Firma Electrónica</td>
+                        <td style="padding:8px 10px; color:var(--text-body);">Cuestionamientos legales en tribunales locales sobre contratos firmados digitalmente.</td>
+                        <td style="padding:8px 10px; font-weight:600; color:#2563EB;">Cumplimiento Regulatorio</td>
+                        <td style="padding:8px 12px; color:var(--text-body);">Acreditar cumplimiento estricto con la Ley Argentina N° 25.506 de Firma Digital y trazabilidad de IP.</td>
+                      </tr>
+                      <tr>
+                        <td style="padding:8px 8px; text-align:center; font-weight:700;">10</td>
+                        <td style="padding:8px 10px; font-weight:700;">Capacitación con Contenido Editable</td>
+                        <td style="padding:8px 10px; color:var(--text-body);">Pérdida de conocimiento operativo ante rotación de empleados en EIA.</td>
+                        <td style="padding:8px 10px; font-weight:600; color:#059669;">Transferencia Metodológica</td>
+                        <td style="padding:8px 12px; color:var(--text-body);">Exigir entrega de manuales de procedimientos editables y videos grabados con datos ficticios de EIA.</td>
+                      </tr>
+                    </tbody>
+                  </table>
+                </div>
               </div>
 
               <!-- Collapsible Annex 02 -->
@@ -480,105 +1283,42 @@
                 </button>
                 <div class="annex-body">
                   <div class="annex-header">
-                    <span><i class="fa-solid fa-file-lines"></i> Anexo Metodológico · Ponderaciones del Pliego RFP (T-06)</span>
-                    <a href="https://drive.google.com/file/d/1p5A-mVoy6tTK9Mrm7tmYqtLY2yZFYm6U/view?usp=drive_link" target="_blank" rel="noopener noreferrer" class="annex-pdf-link" title="Abrir T-06 Matriz RFP en Google Drive">
-                      <i class="fa-solid fa-file-pdf"></i> T-06 PDF <i class="fa-solid fa-arrow-up-right-from-square" style="font-size:0.7rem;"></i>
+                    <span><i class="fa-solid fa-file-lines"></i> Anexo Metodológico · Análisis de Propuesta Comercial y Conclusiones (T-08)</span>
+                    <a href="https://drive.google.com/file/d/1JVddnU0EIidlyHJ_1dhOEwk_L9ar26qf/view?usp=drive_link" target="_blank" rel="noopener noreferrer" class="annex-pdf-link" title="Abrir T-08 Propuesta Comercial y Selección en Google Drive">
+                      <i class="fa-solid fa-file-pdf"></i> T-08 PDF <i class="fa-solid fa-arrow-up-right-from-square" style="font-size:0.7rem;"></i>
                     </a>
                   </div>
-                  <p><strong>Análisis de Dominancia:</strong> Webdox CLM dominó el proceso gracias a su especialización en contratos de oficinas AAA, plantillas inteligentes y workflow de firma electrónica. Microsoft 365 penalizó por los elevados costos y riesgos de programar y mantener soluciones custom sobre SharePoint.</p>
+                  <p><strong>Tratamiento de la Integración con Tango ERP:</strong> Si la prueba de concepto fallase por una limitación infranqueable de la instalación local de Tango, el análisis de frontera eficiente vuelve a abrirse y Tango pasa a ser la única opción técnicamente viable, a costa de resignar 18,8 puntos de funcionalidad.</p>
                 </div>
               </div>
             </article>
 
-            <!-- Card 3: Desglose de TCO a 3 Años -->
-            <article class="visual-slide-card">
-              <h2 class="visual-slide-title">Costo Total de Propiedad a 3 Años (TCO)</h2>
-              <p class="visual-lead-text">
-                Webdox resulta apenas $138 USD/mes más costoso que Microsoft, pero <strong>elimina $30.775 USD en riesgo de desarrollo a medida</strong>:
+            <!-- Transición Narrativa del Hilo Conductor hacia Fase 04 -->
+            <div class="hilo-transition-card reveal-on-scroll">
+              <div class="hilo-transition-header">
+                <i class="fa-solid fa-link"></i>
+                <span>Hilo Conductor hacia la Fase 04</span>
+              </div>
+              <h4 class="hilo-transition-title">De la Evaluación de Opciones a la Automatización Asistida</h4>
+              <p class="hilo-transition-text">
+                La comparativa técnica posiciona a Webdox como la opción más robusta si la Gerencia decide implementar un CLM. No obstante, surge un interrogante clave: aun con un sistema contratado, ¿cómo se resuelve la transcripción de contratos complejos de 40 páginas con fórmulas UVA e indexaciones variables?
               </p>
-
-              <!-- Visual Split Cards -->
-              <div class="visual-split-cards">
-                
-                <div class="visual-split-card winner">
-                  <div style="display:flex; justify-content:space-between; align-items:center;">
-                    <strong style="font-size:1rem; color:var(--primary-blue);">
-                      Webdox CLM (SaaS)
-                    </strong>
-                    <span style="font-size:0.75rem; font-weight:700; color:#16A34A; text-transform:uppercase;">Recomendado</span>
-                  </div>
-                  <div class="visual-split-price">$71.036 <span style="font-size:1rem; font-weight:600; color:var(--text-muted);">USD</span></div>
-                  <p style="font-size:0.8125rem; color:var(--text-muted); margin-bottom:16px;">TCO Total a 3 años · Listo en 6–8 semanas</p>
-                  
-                  <ul class="spec-bullet-list" style="font-size:0.8125rem; gap:8px;">
-                    <li><i class="fa-solid fa-check" style="color:#16A34A; margin-right:6px;"></i> Licencias SaaS (3 años): $43.200 USD</li>
-                    <li><i class="fa-solid fa-check" style="color:#16A34A; margin-right:6px;"></i> Implementación estándar: $6.000 USD</li>
-                    <li><i class="fa-solid fa-check" style="color:#16A34A; margin-right:6px;"></i> Mantenimiento y conectores: $12.500 USD</li>
-                    <li><i class="fa-solid fa-check" style="color:#16A34A; margin-right:6px;"></i> Cero riesgo de desarrollo propio</li>
-                  </ul>
-                </div>
-
-                <div class="visual-split-card">
-                  <div style="display:flex; justify-content:space-between; align-items:center;">
-                    <strong style="font-size:1rem; color:var(--text-main);">
-                      Microsoft 365 Custom
-                    </strong>
-                    <span style="font-size:0.75rem; font-weight:700; color:#64748B; text-transform:uppercase;">Contingencia</span>
-                  </div>
-                  <div class="visual-split-price" style="color:var(--text-body);">$66.073 <span style="font-size:1rem; font-weight:600; color:var(--text-muted);">USD</span></div>
-                  <p style="font-size:0.8125rem; color:var(--text-muted); margin-bottom:16px;">TCO Total a 3 años · Demora 6–9 meses</p>
-                  
-                  <ul class="spec-bullet-list" style="font-size:0.8125rem; gap:8px;">
-                    <li><i class="fa-solid fa-check" style="color:#16A34A; margin-right:6px;"></i> Licencias M365 (3 años): $10.800 USD</li>
-                    <li style="color:#DC2626; font-weight:700;"><i class="fa-solid fa-triangle-exclamation" style="color:#DC2626; margin-right:6px;"></i> Desarrollo Custom Inicial: $30.775 USD</li>
-                    <li><i class="fa-solid fa-check" style="color:#16A34A; margin-right:6px;"></i> Mantenimiento evolutivo: $14.400 USD</li>
-                    <li><i class="fa-solid fa-check" style="color:#16A34A; margin-right:6px;"></i> Horas internas de supervisión: $10.098 USD</li>
-                  </ul>
-                </div>
-
+              <div class="hilo-transition-takeaway">
+                <i class="fa-solid fa-lightbulb"></i>
+                <span><strong>El siguiente paso en la historia:</strong> En la <strong>Fase 04</strong>, Syntra explora un prototipo de Inteligencia Artificial Generativa para automatizar la extracción de las 18 variables críticas del contrato con estricta supervisión humana.</span>
               </div>
-
-              <!-- Collapsible Annex 03 -->
-              <div class="annex-box">
-                <button type="button" class="annex-toggle-btn" aria-expanded="false">
-                  <i class="fa-solid fa-book-open"></i>
-                  <span class="toggle-label">Ver anexo documental y detalles</span>
-                  <i class="fa-solid fa-chevron-down chevron-icon"></i>
-                </button>
-                <div class="annex-body">
-                  <div class="annex-header">
-                    <span><i class="fa-solid fa-file-lines"></i> Anexo Metodológico · Base Compartida y Dictamen de Selección (T-07 & T-08)</span>
-                    <div style="display:flex; gap:8px; flex-wrap:wrap;">
-                      <a href="https://drive.google.com/file/d/1w2uN3pG497MqkxEXVgAj5OaAyS11CuZV/view?usp=drive_link" target="_blank" rel="noopener noreferrer" class="annex-pdf-link" title="Abrir T-07 Comparación y Evaluación Económica en Google Drive">
-                        <i class="fa-solid fa-file-pdf"></i> T-07 PDF <i class="fa-solid fa-arrow-up-right-from-square" style="font-size:0.7rem;"></i>
-                      </a>
-                      <a href="https://drive.google.com/file/d/1JVddnU0EIidlyHJ_1dhOEwk_L9ar26qf/view?usp=drive_link" target="_blank" rel="noopener noreferrer" class="annex-pdf-link" title="Abrir T-08 Propuesta Comercial y Conclusiones en Google Drive">
-                        <i class="fa-solid fa-file-pdf"></i> T-08 PDF <i class="fa-solid fa-arrow-up-right-from-square" style="font-size:0.7rem;"></i>
-                      </a>
-                    </div>
-                  </div>
-                  <p><strong>Base Compartida Inamovible:</strong> En ambos escenarios se mantiene constante la inversión existente en Tango Gestión ($4.902 USD/año de soporte y actualización) y la consultoría inicial de procesos ($7.200 USD).</p>
-                  <p><strong>Veredicto:</strong> Se recomienda Webdox por otorgar certidumbre de plazos y soporte especializado. Si la negociación económica final no se ajustara a los topes de presupuesto de EIA, se activa el Plan B (Microsoft 365 / Power Automate).</p>
-                </div>
-              </div>
-            </article>
+            </div>
 
             <!-- Navigation Dock with Previous and Next Phase -->
-            <div class="next-phase-dock" style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:16px;">
-              <a href="2-definir-el-cambio.html" class="btn-secondary" style="padding:10px 20px; font-size:0.875rem;">
-                <span class="arrow" style="margin-right:6px;"><i class="fa-solid fa-arrow-left"></i></span>
+            <div class="phase-nav-bar">
+              <a href="2-definir-el-cambio.html" class="phase-nav-btn prev">
+                <i class="fa-solid fa-arrow-left"></i>
                 <span>Volver a Fase 02</span>
               </a>
-              <div style="display:flex; align-items:center; gap:18px; flex-wrap:wrap; margin-left:auto;">
-                <div class="next-phase-info" style="text-align:right;">
-                  <span class="next-phase-label">Siguiente Etapa</span>
-                  <span class="next-phase-title">4. Explorando innovación · Automatización y PoC</span>
-                </div>
-                <a href="4-explorar-innovacion.html" class="btn-primary">
-                  <span>Ir a Fase 04</span>
-                  <span class="arrow"><i class="fa-solid fa-arrow-right"></i></span>
-                </a>
-              </div>
+              <a href="4-explorar-innovacion.html" class="phase-nav-btn next">
+                <span>Avanzar a Fase 04: Explorando innovación</span>
+                <i class="fa-solid fa-arrow-right"></i>
+              </a>
             </div>
 
           </div>
@@ -588,84 +1328,213 @@
       </div>
     </section>
 
-    </div>
-    <!-- End EIA Protected Content Wrapper -->
+    <!-- Mega Midnight Blue Footer -->
+    <footer class="mega-footer" role="contentinfo">
+      <div class="footer-watermark">SYNTRA</div>
+      <div class="container">
+        
+        <div class="footer-grid">
+          
+          <div class="footer-brand-col">
+            <a href="index.html" class="brand-logo" style="color:#FFFFFF;">
+              <span class="footer-logo-wrap">
+                <img src="assets/logo-crop.png" alt="Syntra Consulting" class="footer-logo-img">
+              </span>
+            </a>
+            <p class="footer-desc">
+              Syntra Consulting es una firma de consultoría especializada creada para impulsar a las organizaciones mediante arquitectura estructurada, tecnología inteligente y ejecución pragmática.
+            </p>
+            <div class="footer-social-row">
+              <a href="#" class="social-circle-link" aria-label="LinkedIn"><i class="fa-brands fa-linkedin-in"></i></a>
+              <a href="#" class="social-circle-link" aria-label="Twitter"><i class="fa-brands fa-x-twitter"></i></a>
+              <a href="#" class="social-circle-link" aria-label="Facebook"><i class="fa-brands fa-facebook-f"></i></a>
+              <a href="#" class="social-circle-link" aria-label="Instagram"><i class="fa-brands fa-instagram"></i></a>
+            </div>
+          </div>
+
+          <div>
+            <h4 class="footer-col-title">Caso EIA</h4>
+            <ul class="footer-links-list">
+              <li class="footer-link-item"><a href="eia.html"><strong>Resumen</strong></a></li>
+              <li class="footer-link-item"><a href="1-entender-la-organizacion.html">1. Entendiendo la organización</a></li>
+              <li class="footer-link-item"><a href="2-definir-el-cambio.html">2. Definiendo el cambio</a></li>
+              <li class="footer-link-item"><a href="3-evaluar-opciones.html">3. Evaluando opciones</a></li>
+              <li class="footer-link-item"><a href="4-explorar-innovacion.html">4. Explorando innovación</a></li>
+              <li class="footer-link-item"><a href="5-cierre.html">5. Cierre & Hoja de Ruta</a></li>
+            </ul>
+          </div>
+
+          <div>
+            <h4 class="footer-col-title">Metodología Syntra</h4>
+            <ul class="footer-links-list">
+              <li class="footer-link-item"><a href="1-entender-la-organizacion.html">Diagnóstico Operativo & CMM</a></li>
+              <li class="footer-link-item"><a href="2-definir-el-cambio.html">Análisis de Brechas & Escenarios</a></li>
+              <li class="footer-link-item"><a href="3-evaluar-opciones.html">Matriz RFP Multicriterio</a></li>
+              <li class="footer-link-item"><a href="4-explorar-innovacion.html">Innovación Asistida con IA</a></li>
+              <li class="footer-link-item"><a href="5-cierre.html">Roadmap de Implementación</a></li>
+            </ul>
+          </div>
+
+          <div>
+            <h4 class="footer-col-title">Equipo Consultor</h4>
+            <p class="footer-desc" style="margin-bottom:12px;">
+              Actuación Profesional del Licenciado en Sistemas de Información · FCE - UBA.
+            </p>
+            <ul class="footer-links-list" style="font-size:0.8125rem; color:#94A3B8;">
+              <li>Germán Miño · Nicolás A. Galarza</li>
+              <li>Alan Robledo · Gustavo Vergara</li>
+              <li>Diego Escobar</li>
+            </ul>
+          </div>
+
+        </div>
+
+        <div class="footer-bottom-bar">
+          <div>Copyright 2026 · Todos los derechos reservados · Syntra Consulting</div>
+          <div class="footer-legal-links">
+            <a href="eia.html">Resumen EIA</a>
+            <a href="index.html">Inicio Syntra</a>
+          </div>
+        </div>
+
+      </div>
+    </footer>
+
+    </div><!-- End Protected Content Wrapper -->
 
   </main>
 
-  <!-- Mega Midnight Blue Footer -->
-  <footer class="mega-footer" role="contentinfo">
-    <div class="footer-watermark">SYNTRA</div>
-    <div class="container">
-      
-      <div class="footer-grid">
-        
-        <div class="footer-brand-col">
-          <a href="index.html" class="brand-logo" style="color:#FFFFFF;">
-            <span class="footer-logo-wrap">
-              <img src="assets/logo-crop.png" alt="Syntra Consulting" class="footer-logo-img">
-            </span>
-          </a>
-          <p class="footer-desc">
-            Syntra Consulting es una firma de consultoría especializada creada para impulsar a las organizaciones mediante arquitectura estructurada, tecnología inteligente y ejecución pragmática.
-          </p>
-          <div class="footer-social-row">
-            <a href="#" class="social-circle-link" aria-label="LinkedIn"><i class="fa-brands fa-linkedin-in"></i></a>
-            <a href="#" class="social-circle-link" aria-label="Twitter"><i class="fa-brands fa-x-twitter"></i></a>
-            <a href="#" class="social-circle-link" aria-label="Facebook"><i class="fa-brands fa-facebook-f"></i></a>
-            <a href="#" class="social-circle-link" aria-label="Instagram"><i class="fa-brands fa-instagram"></i></a>
-          </div>
-        </div>
+  <!-- Botón Flotante: Brújula del Caso / Guía Rápida APB -->
+  <button type="button" class="apb-compass-fab" id="apbCompassFab" aria-label="Abrir guía de navegación y glosario del caso" title="¿Cómo recorrer este caso? Abrir guía y glosario">
+    <i class="fa-solid fa-compass"></i>
+    <span>Guía del Caso</span>
+  </button>
 
-        <div>
-          <h4 class="footer-col-title">Caso EIA</h4>
-          <ul class="footer-links-list">
-            <li class="footer-link-item"><a href="eia.html"><strong>Índice General EIA</strong></a></li>
-            <li class="footer-link-item"><a href="1-entender-la-organizacion.html">1. Entendiendo la organización</a></li>
-            <li class="footer-link-item"><a href="2-definir-el-cambio.html">2. Definiendo el cambio</a></li>
-            <li class="footer-link-item"><a href="3-evaluar-opciones.html">3. Evaluando opciones</a></li>
-            <li class="footer-link-item"><a href="4-explorar-innovacion.html">4. Explorando innovación</a></li>
-            <li class="footer-link-item"><a href="5-cierre.html">5. Cierre & Hoja de Ruta</a></li>
-          </ul>
+  <!-- Modal Drawer: Brújula y Glosario APB -->
+  <div class="apb-modal-overlay" id="apbCompassModal" aria-hidden="true" role="dialog" aria-modal="true">
+    <div class="apb-modal-card">
+      <div class="apb-modal-header">
+        <div class="apb-modal-title">
+          <i class="fa-solid fa-compass" style="color:var(--accent-terracotta);"></i>
+          <span>Guía Rápida del Caso · El Hilo Conductor</span>
         </div>
-
-        <div>
-          <h4 class="footer-col-title">Metodología</h4>
-          <ul class="footer-links-list">
-            <li class="footer-link-item"><a href="1-entender-la-organizacion.html">Diagnóstico Operativo</a></li>
-            <li class="footer-link-item"><a href="2-definir-el-cambio.html">Análisis de Brechas</a></li>
-            <li class="footer-link-item"><a href="3-evaluar-opciones.html">Matriz RFP Multicriterio</a></li>
-            <li class="footer-link-item"><a href="4-explorar-innovacion.html">Casos de Uso de IA</a></li>
-            <li class="footer-link-item"><a href="5-cierre.html">Hoja de Ruta</a></li>
-          </ul>
-        </div>
-
-        <div>
-          <h4 class="footer-col-title">Newsletter</h4>
-          <p class="footer-desc" style="margin-bottom:12px;">
-            Reciba análisis ejecutivos sobre tecnología corporativa y arquitectura empresarial.
-          </p>
-          <div class="footer-newsletter-wrap">
-            <form class="newsletter-form">
-              <input type="email" class="newsletter-input" placeholder="Correo electrónico" required>
-              <button type="submit" class="newsletter-btn" aria-label="Suscribirme"><i class="fa-solid fa-arrow-right"></i></button>
-            </form>
-          </div>
-        </div>
-
+        <button type="button" class="apb-modal-close" aria-label="Cerrar guía">
+          <i class="fa-solid fa-xmark"></i>
+        </button>
       </div>
 
-      <div class="footer-bottom-bar">
-        <div>Copyright 2026 · Todos los derechos reservados · Syntra Consulting</div>
-        <div class="footer-legal-links">
-          <a href="#">Términos y Condiciones</a>
-          <a href="#">Política de Privacidad</a>
+      <p style="font-size:0.875rem; color:var(--text-body); line-height:1.55; margin-bottom:18px;">
+        Este trabajo documenta la transformación integral de <strong>Emprendimientos Inmobiliarios Arenales S.A. (Madero Este)</strong>. Para recorrerlo sin perderse, siga la secuencia lógica de preguntas:
+      </p>
+
+      <div class="apb-journey-list">
+        <a href="eia.html" class="apb-journey-item">
+          <div class="apb-journey-item-left">
+            <span class="apb-journey-num">00</span>
+            <div>
+              <span class="apb-journey-name">Resumen · Storytelling Completo</span>
+              <span class="apb-journey-sub">¿De qué se trata el caso? Visión integral de punta a punta</span>
+            </div>
+          </div>
+          <i class="fa-solid fa-chevron-right" style="font-size:0.75rem; color:var(--text-muted);"></i>
+        </a>
+
+        <a href="1-entender-la-organizacion.html" class="apb-journey-item">
+          <div class="apb-journey-item-left">
+            <span class="apb-journey-num">01</span>
+            <div>
+              <span class="apb-journey-name">Fase 1 · Entendiendo la Organización</span>
+              <span class="apb-journey-sub">¿Cuál era la oportunidad de mejora? Madurez CMM 1 y fricción en contratos</span>
+            </div>
+          </div>
+          <i class="fa-solid fa-chevron-right" style="font-size:0.75rem; color:var(--text-muted);"></i>
+        </a>
+
+        <a href="2-definir-el-cambio.html" class="apb-journey-item">
+          <div class="apb-journey-item-left">
+            <span class="apb-journey-num">02</span>
+            <div>
+              <span class="apb-journey-name">Fase 2 · Definiendo el Cambio</span>
+              <span class="apb-journey-sub">¿Cómo debería funcionar? Arquitectura To-Be en 4 capas</span>
+            </div>
+          </div>
+          <i class="fa-solid fa-chevron-right" style="font-size:0.75rem; color:var(--text-muted);"></i>
+        </a>
+
+        <a href="3-evaluar-opciones.html" class="apb-journey-item is-current">
+          <div class="apb-journey-item-left">
+            <span class="apb-journey-num">03</span>
+            <div>
+              <span class="apb-journey-name">Fase 3 · Evaluando Opciones (Estás aquí)</span>
+              <span class="apb-journey-sub">¿Qué software comprar? Matriz RFP de 77 criterios y costos TCO</span>
+            </div>
+          </div>
+          <i class="fa-solid fa-check" style="font-size:0.75rem; color:var(--accent-terracotta);"></i>
+        </a>
+
+        <a href="4-explorar-innovacion.html" class="apb-journey-item">
+          <div class="apb-journey-item-left">
+            <span class="apb-journey-num">04</span>
+            <div>
+              <span class="apb-journey-name">Fase 4 · Explorando Innovación con IA</span>
+              <span class="apb-journey-sub">¿Cómo ayuda la IA? Asistente para carga de contratos con supervisión</span>
+            </div>
+          </div>
+          <i class="fa-solid fa-chevron-right" style="font-size:0.75rem; color:var(--text-muted);"></i>
+        </a>
+
+        <a href="5-cierre.html" class="apb-journey-item">
+          <div class="apb-journey-item-left">
+            <span class="apb-journey-num">05</span>
+            <div>
+              <span class="apb-journey-name">Fase 5 · Síntesis, Cierre y Hoja de Ruta</span>
+              <span class="apb-journey-sub">¿Cuánto cuesta y cómo se ejecuta? Plan de 11 meses y 3 recomendaciones</span>
+            </div>
+          </div>
+          <i class="fa-solid fa-chevron-right" style="font-size:0.75rem; color:var(--text-muted);"></i>
+        </a>
+      </div>
+
+      <!-- Sección Desplegable: Glosario Rápido para No Expertos -->
+      <div style="border-top:1px solid var(--border-subtle); padding-top:16px;">
+        <button type="button" id="apbGlossaryToggle" style="background:none; border:none; color:var(--accent-terracotta); font-weight:700; font-size:0.8125rem; cursor:pointer; display:flex; align-items:center; gap:8px;">
+          <i class="fa-solid fa-book-bookmark"></i>
+          <span>Ver Glosario de Términos (ERP, CLM, RFP, TCO...)</span>
+        </button>
+
+        <div id="apbGlossaryContent" class="apb-glossary-grid" style="display:none;">
+          <div class="apb-glossary-item">
+            <div class="apb-glossary-term"><i class="fa-solid fa-receipt"></i> ERP (Tango Gestión)</div>
+            <p class="apb-glossary-def">Sistema contable y administrativo para emitir facturas, liquidar sueldos y llevar impuestos.</p>
+          </div>
+          <div class="apb-glossary-item">
+            <div class="apb-glossary-term"><i class="fa-solid fa-file-signature"></i> CLM (Webdox)</div>
+            <p class="apb-glossary-def">Software especializado para redactar contratos, avisar vencimientos y resguardar versiones.</p>
+          </div>
+          <div class="apb-glossary-item">
+            <div class="apb-glossary-term"><i class="fa-solid fa-scale-balanced"></i> RFP (Matriz Técnica)</div>
+            <p class="apb-glossary-def">Pliego con 77 preguntas y requerimientos para evaluar objetivamente a los proveedores.</p>
+          </div>
+          <div class="apb-glossary-item">
+            <div class="apb-glossary-term"><i class="fa-solid fa-coins"></i> TCO (Costo Total)</div>
+            <p class="apb-glossary-def">El costo real acumulado a 3 años (licencias + servidores + horas de consultoría + soporte).</p>
+          </div>
+          <div class="apb-glossary-item">
+            <div class="apb-glossary-term"><i class="fa-solid fa-layer-group"></i> CMMI / Madurez</div>
+            <p class="apb-glossary-def">Nivel 1 = tareas a ojo dependientes de la memoria. Nivel 3 = procesos estandarizados y medibles.</p>
+          </div>
+          <div class="apb-glossary-item">
+            <div class="apb-glossary-term"><i class="fa-solid fa-user-check"></i> Human-in-the-Loop</div>
+            <p class="apb-glossary-def">La IA solo lee y sugiere datos de contratos; un humano siempre valida y aprueba antes de guardar.</p>
+          </div>
         </div>
       </div>
 
     </div>
-  </footer>
+  </div>
 
   <script src="script.js"></script>
+  <script src="eia-charts.js"></script>
 </body>
 </html>
+
