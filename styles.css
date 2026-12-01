@@ -2742,30 +2742,6 @@ ul, ol {
   max-width: 300px;
 }
 
-.footer-social-row {
-  display: flex;
-  align-items: center;
-  gap: 12px;
-}
-
-.social-circle-link {
-  width: 36px;
-  height: 36px;
-  border-radius: 50%;
-  background-color: rgba(255, 255, 255, 0.08);
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  color: #FFFFFF;
-  font-size: 0.875rem;
-  transition: all 0.2s ease;
-}
-
-.social-circle-link:hover {
-  background-color: var(--primary-blue);
-  transform: translateY(-2px);
-}
-
 .footer-col-title {
   font-size: 0.9375rem;
   font-weight: 700;
