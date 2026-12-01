@@ -1590,29 +1590,16 @@ ul, ol {
 
 .popover-header {
   display: flex;
-  align-items: center;
+  align-items: flex-start;
   justify-content: space-between;
   gap: 16px;
-  margin-bottom: 12px;
-}
-
-.popover-badge-tag {
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-  background: #FEF3C7;
-  color: #B45309;
-  border-radius: 100px;
-  padding: 4px 14px;
-  font-size: 0.75rem;
-  font-weight: 700;
-  text-transform: uppercase;
-  letter-spacing: 0.04em;
+  margin-bottom: 20px;
 }
 
 .popover-close-btn {
   width: 34px;
   height: 34px;
+  flex-shrink: 0;
   border-radius: 50%;
   border: 1px solid #E2E8F0;
   background: #F8FAFC;
@@ -1637,7 +1624,7 @@ ul, ol {
   font-weight: 700;
   color: var(--text-main);
   line-height: 1.35;
-  margin: 0 0 20px;
+  margin: 0;
 }
 
 /* Pedagogical 3-Card Explanation Grid */
