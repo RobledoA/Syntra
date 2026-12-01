@@ -3715,22 +3715,6 @@ ul, ol {
     padding: 18px 14px;
   }
 
-  .apb-auth-helper {
-    flex-direction: column !important;
-    align-items: stretch !important;
-    text-align: center !important;
-  }
-
-  .apb-auth-helper-text {
-    justify-content: center !important;
-    flex-wrap: wrap !important;
-  }
-
-  .apb-auth-autofill-btn {
-    width: 100% !important;
-    justify-content: center !important;
-  }
-
   .footer-bottom-bar {
     flex-direction: column;
     align-items: center;
@@ -5315,57 +5299,6 @@ html.eia-auth-denied .nav-dropdown-logout {
   font-size: 0.6875rem;
   color: var(--text-light-muted);
   display: block;
-}
-
-/* 7. Guía de Desbloqueo Rápido en Pantalla Auth */
-.apb-auth-helper {
-  background: var(--bg-surface);
-  border: 1px solid var(--border-card);
-  border-radius: var(--radius-md);
-  padding: 12px 16px;
-  margin-top: 14px;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  flex-wrap: wrap;
-  gap: 10px;
-}
-
-.apb-auth-helper-text {
-  font-size: 0.78rem;
-  color: var(--text-body);
-  display: flex;
-  align-items: center;
-  gap: 8px;
-}
-
-.apb-auth-helper-text code {
-  background: #FFFFFF;
-  padding: 2px 8px;
-  border-radius: 4px;
-  border: 1px solid var(--border-subtle);
-  font-weight: 700;
-  color: var(--accent-terracotta);
-  font-size: 0.8125rem;
-}
-
-.apb-auth-autofill-btn {
-  background: var(--accent-terracotta);
-  color: #FFFFFF;
-  border: none;
-  border-radius: 6px;
-  padding: 5px 12px;
-  font-size: 0.75rem;
-  font-weight: 700;
-  cursor: pointer;
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-  transition: background 0.2s ease;
-}
-
-.apb-auth-autofill-btn:hover {
-  background: var(--accent-terracotta-hover);
 }
 
 /* ==========================================================================

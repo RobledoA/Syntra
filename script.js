@@ -19,7 +19,6 @@ document.addEventListener('DOMContentLoaded', () => {
   initScrollReveal();
   initStatCounters();
   initApbCompass();
-  initApbAuthAutofill();
 });
 
 /* Hero Background Video Autoplay Safety */
@@ -990,24 +989,5 @@ function initApbCompass() {
         : '<i class="fa-solid fa-book-bookmark"></i> Ver Glosario de Términos (ERP, CLM, RFP, TCO...)';
     });
   }
-}
-
-/* 5. Autocompletar Contraseña de Evaluación en Pantalla de Acceso */
-function initApbAuthAutofill() {
-  const autofillBtns = document.querySelectorAll('.apb-auth-autofill-btn');
-  const pwdInput = document.getElementById('eiaPasswordInput');
-  const authForm = document.getElementById('eiaAuthForm');
-
-  if (!autofillBtns.length || !pwdInput) return;
-
-  autofillBtns.forEach(btn => {
-    btn.addEventListener('click', (e) => {
-      e.preventDefault();
-      pwdInput.value = 'Sog5ztjxyoYL@';
-      if (authForm) {
-        authForm.dispatchEvent(new Event('submit', { cancelable: true }));
-      }
-    });
-  });
 }
 
